@@ -2,7 +2,8 @@
 /* =========================================================
    Syncpiece リニューアル TOP
    - デザインカンプは 1366px。PCは 1366px 基準、768px 未満をSPとする
-   - 欧文：Avenir（入っていない環境は Nunito Sans で代替）
+   - 欧文：Avenir（Adobe Fonts の avenir-lt-pro。読み込めないときは Nunito Sans で代替）
+     太さ：200=Light / 300=Book / 400=Roman / 500=Medium / 600・700=Heavy / 800=Black
    - 和文：ゴシック体（Zen Kaku Gothic New）
    ========================================================= */
 
@@ -15,7 +16,7 @@
   --c-text: #111;
   --c-line: rgba(0, 0, 0, .35);
 
-  --ff-en: "Avenir Next", "Avenir", "Nunito Sans", sans-serif;
+  --ff-en: "avenir-lt-pro", "Avenir", "Nunito Sans", sans-serif;
   --ff-ja: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   --ff-mix: var(--ff-en), var(--ff-ja);
 
@@ -72,7 +73,7 @@ body {
 .c-sec-head__label {
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .12em;
   line-height: 1.4;
 }
@@ -203,7 +204,7 @@ body {
 .l-header__nav a {
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .02em;
   position: relative;
 }
@@ -314,7 +315,7 @@ body {
   letter-spacing: .14em;
   line-height: 1.6;
 }
-.p-concept__label .c-en { font-family: var(--ff-en); font-weight: 600; }
+.p-concept__label .c-en { font-family: var(--ff-en); font-weight: 500; }
 .p-concept__title {
   margin-top: 26px;
   font-size: clamp(22px, 2.6vw, 35px);
@@ -350,7 +351,7 @@ body {
 .p-challenge__num {
   font-family: var(--ff-en);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .12em;
 }
 .p-challenge__title {
@@ -507,7 +508,7 @@ body {
 .p-works__cat {
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .14em;
   line-height: 1.6;
 }
@@ -605,7 +606,7 @@ body {
 .p-beyond__en {
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .16em;
   line-height: 1.4;
 }
@@ -630,7 +631,7 @@ body {
   bottom: 40px;
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .14em;
 }
 
@@ -654,7 +655,7 @@ body {
   width: 18px;
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .1em;
 }
 .p-services__body { display: flex; flex-direction: column; }
@@ -722,7 +723,7 @@ body {
   border-bottom: 1px solid var(--c-line);
   font-family: var(--ff-en);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .12em;
 }
 .p-blog__title {
@@ -790,7 +791,7 @@ body {
 .l-footer__main a, .l-footer__nav-head a {
   font-family: var(--ff-en);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .14em;
   line-height: 1.75;
 }
@@ -800,16 +801,16 @@ body {
 .l-footer__sub a {
   font-family: var(--ff-en);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .16em;
   color: #555;
   line-height: 2;
 }
 .l-footer a:hover { opacity: .6; }
 .l-footer__bottom { display: flex; align-items: flex-end; margin-top: 40px; }
-.l-footer__copy { font-family: var(--ff-en); font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+.l-footer__copy { font-family: var(--ff-en); font-size: 12px; font-weight: 500; letter-spacing: .1em; }
 .l-footer__links { display: flex; gap: 86px; margin-left: calc(44.7% - 200px); }
-.l-footer__links a { font-family: var(--ff-en); font-size: 12px; font-weight: 600; letter-spacing: .16em; }
+.l-footer__links a { font-family: var(--ff-en); font-size: 12px; font-weight: 500; letter-spacing: .16em; }
 .l-footer__group {
   display: grid;
   grid-template-columns: auto auto;
@@ -817,7 +818,7 @@ body {
   column-gap: 12px;
   margin-left: auto;
 }
-.l-footer__group-label { grid-column: 1; font-family: var(--ff-en); font-size: 11px; font-weight: 600; letter-spacing: .14em; }
+.l-footer__group-label { grid-column: 1; font-family: var(--ff-en); font-size: 11px; font-weight: 500; letter-spacing: .14em; }
 .l-footer__group-logo { grid-column: 1; font-family: "Times New Roman", serif; font-size: 40px; font-weight: 900; letter-spacing: -.02em; line-height: 1; }
 .l-footer__group .c-btn__arrow { grid-column: 2; grid-row: 2; width: 58px; }
 

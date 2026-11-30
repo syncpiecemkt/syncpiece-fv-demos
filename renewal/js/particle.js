@@ -58,6 +58,14 @@ const ring = (r, tiltX = 0, tiltZ = 0) => {
   const m = new THREE.Matrix4().makeRotationX(tiltX).multiply(new THREE.Matrix4().makeRotationZ(tiltZ));
   return (t, v) => v.set(Math.cos(t * Math.PI * 2) * r, Math.sin(t * Math.PI * 2) * r, 0).applyMatrix4(m);
 };
+// 正円を、幅の均一な二重線に（内と外に 1 本ずつ、同じ中心の円を引く）
+function doubleRing(out, n, r, tiltX, tiltZ, gap = 0.04) {
+  const inner = ring(r - gap, tiltX, tiltZ), outer = ring(r + gap, tiltX, tiltZ), v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    (i % 2 ? outer : inner)((i + Math.random()) / n, v);
+    out.push(v.x, v.y, v.z);
+  }
+}
 const torusKnot = (p, q, R = 1, r = 0.38) => (t, v) => {
   const a = t * Math.PI * 2 * 1;
   const u = a * p, w = a * q;
@@ -77,14 +85,11 @@ function build(parts) {
   return new Float32Array(out);
 }
 
+// FV・ABOUT の円の傾き（1 つの数値が、円 1 本）
+const RING_TILTS = [0.15, 0.75, 1.35, 1.95, 2.6];
 const SHAPES = [
-  // 0 FV：ジャイロ（傾いた3つの輪）＋ 外側をめぐる結び目
-  build([
-    [3, (o, n) => doubleCurve(o, n, torusKnot(2, 3, 1.05, 0.42), 0.045)],
-    [1, (o, n) => doubleCurve(o, n, ring(1.55, 0.35, 0.2), 0.045)],
-    [1, (o, n) => doubleCurve(o, n, ring(1.55, 1.25, -0.6), 0.045)],
-    [1, (o, n) => doubleCurve(o, n, ring(1.55, 2.2, 1.1), 0.045)],
-  ]),
+  // 0 FV・ABOUT：傾きの違う、同じ大きさの正円だけ
+  build(RING_TILTS.map((a) => [1, (o, n) => doubleRing(o, n, 1.55, a, 0)])),
   // 1 CONCEPT：正二十面体の骨組み ＋ 内側の輪
   build([
     [4, (o, n) => wirePolyhedron(o, n, new THREE.IcosahedronGeometry(1.45, 0), 1, 0.045)],

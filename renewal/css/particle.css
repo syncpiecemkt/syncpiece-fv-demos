@@ -132,7 +132,7 @@ main section > :not(.p-works__lines),
   transform: translateX(-50%);
   font-family: var(--ff-en);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .06em;
   font-variant-numeric: tabular-nums;
   transition: opacity .6s ease;

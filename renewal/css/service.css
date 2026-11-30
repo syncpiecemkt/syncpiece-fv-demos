@@ -19,7 +19,7 @@
 .c-heading {
   font-family: var(--ff-en);
   font-size: clamp(40px, 5.9vw, 81px);
-  font-weight: 300;
+  font-weight: 200;
   letter-spacing: .05em;
   line-height: 1.12;
 }
@@ -46,7 +46,7 @@
   margin-top: 14px;
   font-family: var(--ff-en);
   font-size: clamp(48px, 8.4vw, 115px);
-  font-weight: 300;
+  font-weight: 200;
   letter-spacing: .04em;
   line-height: .98;
 }
