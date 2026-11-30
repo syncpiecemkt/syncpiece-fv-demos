@@ -15,16 +15,29 @@
 </head>
 <body class="is-service">
 
+<!-- 背景：光と影の立体 -->
+<canvas class="c-space" id="js-space-branding" aria-hidden="true"></canvas>
+
 <header class="l-header" id="js-header">
-  <a class="l-header__logo" href="index.html"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <a class="l-header__logo" href="index-particle.html"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
   <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
-  <nav class="l-header__nav" id="js-nav" aria-label="グローバルナビゲーション">
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
     <ul>
-      <li><a href="index.html#service">SERVICE</a></li>
-      <li><a href="index.html#works">WORKS</a></li>
-      <li><a href="index.html#about">COMPANY</a></li>
-      <li><a href="index.html#blog">BLOG</a></li>
-      <li><a href="index.html#contact">CONTACT</a></li>
+      <li class="l-header__has-sub">
+        <a href="index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="service-web.html">WEB&amp;EC</a></li>
+          <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">PHOTO&amp;MOVIE</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="#">WORKS</a></li>
+      <li><a href="#">COMPANY</a></li>
+      <li><a href="#">BLOG</a></li>
+      <li><a href="#">CONTACT</a></li>
     </ul>
   </nav>
 </header>
@@ -58,7 +71,16 @@
           <p class="p-brand-approach__desc">企画からデザイン、媒体展開まで、<br>一貫した視点でブランドの価値を<br class="u-sp-only">カタチにします。</p>
           <!-- 3つの工程が1つの円でつながる図 -->
           <div class="p-brand-cycle" aria-hidden="true">
-            <svg class="p-brand-cycle__ring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="145" /></svg>
+            <svg class="p-brand-cycle__ring" viewBox="0 0 300 300">
+              <!-- 文字のところだけ、円の線を切る -->
+              <mask id="brand-cycle-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="320">
+                <rect x="-10" y="-10" width="320" height="320" fill="#fff" />
+                <rect x="-20" y="63" width="92" height="32" fill="#000" />
+                <rect x="250" y="167" width="80" height="32" fill="#000" />
+                <rect x="20" y="249" width="80" height="32" fill="#000" />
+              </mask>
+              <g mask="url(#brand-cycle-mask)"><circle cx="150" cy="150" r="145" transform="rotate(-90 150 150)" /></g>
+            </svg>
             <span class="p-brand-cycle__center">BRANDING</span>
             <span class="p-brand-cycle__label p-brand-cycle__label--discover">DISCOVER</span>
             <span class="p-brand-cycle__label p-brand-cycle__label--define">DEFINE</span>
@@ -97,7 +119,7 @@
     <div class="l-container">
       <div class="c-works__head js-fade">
         <h2 class="c-heading">SELECTED<br>WORKS.</h2>
-        <a class="c-link-arrow" href="index.html#works">VIEW ALL WORKS<span class="c-btn__arrow" aria-hidden="true"></span></a>
+        <a class="c-link-arrow" href="#">VIEW ALL WORKS<span class="c-btn__arrow" aria-hidden="true"></span></a>
       </div>
       <ul class="c-works__list">
         <li class="js-fade"><a class="c-works__card" href="#">
@@ -152,7 +174,7 @@
   <section class="c-cta">
     <div class="l-container js-fade">
       <p class="c-cta__text">何から始めるか<br class="u-sp-only">決まっていなくても、ご相談ください。</p>
-      <a class="c-btn-line" href="index.html#contact">ブランディング・デザインについて相談する<span class="c-btn__arrow" aria-hidden="true"></span></a>
+      <a class="c-btn-line" href="#">ブランディング・デザインについて相談する<span class="c-btn__arrow" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -160,19 +182,19 @@
 
 <footer class="l-footer">
   <div class="l-footer__inner">
-    <a class="l-footer__logo" href="index.html"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <a class="l-footer__logo" href="index-particle.html"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
     <div class="l-footer__menus">
       <nav class="l-footer__nav" aria-label="フッターメニュー">
         <p class="l-footer__nav-label">menu</p>
         <ul class="l-footer__main">
-          <li><a href="index.html#works">WORKS</a></li>
-          <li><a href="index.html#about">COMPANY</a></li>
-          <li><a href="index.html#blog">BLOG</a></li>
-          <li><a href="index.html#contact">CONTACT</a></li>
+          <li><a href="#">WORKS</a></li>
+          <li><a href="#">COMPANY</a></li>
+          <li><a href="#">BLOG</a></li>
+          <li><a href="#">CONTACT</a></li>
         </ul>
       </nav>
       <nav class="l-footer__nav" aria-label="サービス">
-        <p class="l-footer__nav-head"><a href="index.html#service">SERVICE</a></p>
+        <p class="l-footer__nav-head"><a href="index-particle.html#service">SERVICE</a></p>
         <ul class="l-footer__sub">
           <li><a href="service-web.html">WEB&amp;EC</a></li>
           <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
@@ -202,5 +224,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/service-bg-branding.js"></script>
 </body>
 </html>

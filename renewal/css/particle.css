@@ -45,6 +45,11 @@ main section > :not(.p-works__lines),
   .p-beyond { --beyond-text-gap: 40px; --beyond-text-h: 170px; }
 }
 
+/* ---------- 04 SERVICES：上の余白を 03 BEYOND とそろえる（スマホはもともと同じ 90px） ---------- */
+@media (min-width: 768px) {
+  .p-services { padding-top: 150px; }
+}
+
 /* ---------- ローディング ---------- */
 .p-loader {
   --ease: cubic-bezier(.76, 0, .18, 1);

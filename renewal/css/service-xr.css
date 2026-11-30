@@ -275,11 +275,9 @@
   font-size: 17px;
   letter-spacing: .04em;
   white-space: nowrap;
-  transition: background .4s, color .4s;
 }
 .p-xr-cta__btn .c-btn__arrow { width: 40px; height: 8px; }
 .p-xr-cta__btn .c-btn__arrow::after { width: 10px; }
-.p-xr-cta__btn:hover { background: var(--c-white); color: var(--c-black); }
 .p-xr-cta__btn:hover .c-btn__arrow { transform: translateX(6px); }
 
 /* =========================================================

@@ -137,11 +137,14 @@ const SHAPES = [
    x：画面の中心を 0、端を ±1 とした横位置
    y：セクションの中心を 0、上下に画面の高さの半分を ±1 とした縦位置
    s：大きさ / shape：図形の番号 / color：色
-   bloom：画面に入ってきたときに、中心からブワッと花開くように現れる
+   bloom：画面に入ってきたときに、中心からブワッと花開くように現れる / bloomSec：開ききるまでの秒数 / spinSpeed：回る速さ（書かなければ標準の 1）
+   opacity・size：図形の濃さ・粒の大きさ（書かなければ標準）
    clip：描く範囲（そのセクションからはみ出さない）。FVと考え方は 1 枚の黒い背景なので、2 つ合わせた範囲
    --------------------------------------------------------- */
 const LIGHT = '#6f6f6f', WHITE = '#9a9a9a';
-const ABOUT_C = '#a9a9a9'; // 05 の背景（#bcbcbc）に溶け込むくらいのグレー
+// 05 の図形の色：2 案（URL の末尾に ?about=white / ?about=gray を付けると切り替わる。何も付けないと gray）
+//   white：白 / gray：背景（#bcbcbc）と同系色の、濃いグレー
+const ABOUT_C = { white: '#ffffff', gray: '#6c6c6c' }[params.get('about')] || '#6c6c6c';
 const CONFIG = [
   // FV：図形は画面に固定して追いかけ、考え方のセクションに近づくと、左へ移りながら二十面体に組み替わって考え方に収まる
   { sel: '.p-fv',        kind: 'shape', x: 0.42,  y: 0.02, s: 1.05, shape: 0, color: WHITE, clip: '.p-hero', intro: true, fixed: true,
@@ -154,8 +157,8 @@ const CONFIG = [
   { sel: '.p-beyond__stage', kind: 'floor', color: '#5c5c5c', horizon: '.p-beyond__track' },
   // 04：項目の区切り線が埋もれないよう、背景色（#e4e2e2）に溶け込むくらい薄いグレー
   { sel: '.p-services',  kind: 'field', style: 'mesh', color: '#cfcdcd', lines: 2, lineA: 2.6 }, // 線の本数は約 2 倍で存在感を出す
-  { sel: '.p-about',     kind: 'shape', x: 0.45,  y: 0.0,  s: 1.0,  shape: 0, color: ABOUT_C, bloom: true,
-    sp: { x: 0.3, y: 0.3, s: 0.6 } },
+  { sel: '.p-about',     kind: 'shape', x: 0.45,  y: 0.0,  s: 1.0,  shape: 0, color: ABOUT_C, bloom: true, bloomSec: 0.7, spinSpeed: 2.5, opacity: 1.35, size: 2,
+    sp: { x: 0.6, y: 0.3, s: 0.42 } }, // スマホは文字に重ならないよう、右上の空きに小さめに
   // 07：図形ではなく、霧散した背景
   // 07：線の束でできた大きなリボン。色は背景色に近づけて、文字の邪魔をしない
   { sel: '.p-contact',   kind: 'field', style: 'ribbon', color: '#5c5c5c', lineA: 5.5 },
@@ -646,8 +649,8 @@ const instances = CONFIG.map((c, idx) => {
     if (c.to) inst.toEl = document.querySelector(c.to.sel);
     inst.uniforms = {
       uTime: shared.uTime, uPixel: shared.uPixel, uRes: shared.uRes, uGrid: shared.uGrid,
-      uSize: { value: 1.7 }, uScatter: { value: 0 }, uBloom: { value: inst.bloomT }, uMorph: { value: 0 },
-      uColor: { value: inst.color3 }, uOpacity: { value: 1 },
+      uSize: { value: c.size || 1.7 }, uScatter: { value: 0 }, uBloom: { value: inst.bloomT }, uMorph: { value: 0 },
+      uColor: { value: inst.color3 }, uOpacity: { value: c.opacity || 1 },
     };
     const mat = new THREE.ShaderMaterial({ uniforms: inst.uniforms, vertexShader: SHAPE_VS, fragmentShader: POINT_FS, transparent: true, depthWrite: false, depthTest: false });
     inst.group = new THREE.Group();   // 置き場所・大きさ
@@ -765,7 +768,7 @@ function tick(now) {
     // 花開く図形：セクションが画面の 7 割の高さまで入ってきたら開き始める。画面の下に出たら閉じた状態に戻す
     if (inst.bloom) {
       if (r.top > H) inst.bloomT = 0;
-      else if (r.top < H * 0.7) inst.bloomT = Math.min(1, inst.bloomT + (reduceMotion ? 1 : dt / 2.2));
+      else if (r.top < H * 0.7) inst.bloomT = Math.min(1, inst.bloomT + (reduceMotion ? 1 : dt / inst.bloomSec));
       inst.uniforms.uBloom.value = inst.bloomT;
     }
     if (bottom <= top) continue; // 画面に入っていない
@@ -797,9 +800,10 @@ function tick(now) {
       inst.group.scale.setScalar(inst.intro ? s * (0.85 + 0.15 * introK) : s);
       if (inst.intro) inst.uniforms.uScatter.value = reduceMotion ? 0 : (1 - introK) * 2.2;
       if (!reduceMotion) {
-        inst.spin.rotation.y += dt * 0.12;
-        inst.spin.rotation.x = Math.sin(t * 0.17 + conf.shape) * 0.45 + pointer.y * 0.4;
-        inst.spin.rotation.z = Math.sin(t * 0.11 + 2.0) * 0.35;
+        const sp = inst.spinSpeed || 1;
+        inst.spin.rotation.y += dt * 0.12 * sp;
+        inst.spin.rotation.x = Math.sin(t * 0.17 * sp + conf.shape) * 0.45 + pointer.y * 0.4;
+        inst.spin.rotation.z = Math.sin(t * 0.11 * sp + 2.0) * 0.35;
         inst.group.rotation.y = pointer.x * 0.5;
       }
     } else if (inst.kind === 'floor') {

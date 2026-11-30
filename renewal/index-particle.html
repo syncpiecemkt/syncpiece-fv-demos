@@ -29,15 +29,25 @@
 <canvas class="p-particles" id="js-particles" aria-hidden="true"></canvas>
 
 <header class="l-header" id="js-header">
-  <a class="l-header__logo" href="./"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <a class="l-header__logo" href="index-particle.html"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
   <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
-  <nav class="l-header__nav" id="js-nav" aria-label="グローバルナビゲーション">
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
     <ul>
-      <li><a href="#service">SERVICE</a></li>
-      <li><a href="#works">WORKS</a></li>
-      <li><a href="#about">COMPANY</a></li>
-      <li><a href="#blog">BLOG</a></li>
-      <li><a href="#contact">CONTACT</a></li>
+      <li class="l-header__has-sub">
+        <a href="#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="service-web.html">WEB&amp;EC</a></li>
+          <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">PHOTO&amp;MOVIE</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="#">WORKS</a></li>
+      <li><a href="#">COMPANY</a></li>
+      <li><a href="#">BLOG</a></li>
+      <li><a href="#">CONTACT</a></li>
     </ul>
   </nav>
 </header>
@@ -381,15 +391,15 @@
 
 <footer class="l-footer">
   <div class="l-footer__inner">
-    <a class="l-footer__logo" href="./"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <a class="l-footer__logo" href="index-particle.html"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
     <div class="l-footer__menus">
       <nav class="l-footer__nav" aria-label="フッターメニュー">
         <p class="l-footer__nav-label">menu</p>
         <ul class="l-footer__main">
-          <li><a href="#works">WORKS</a></li>
-          <li><a href="#about">COMPANY</a></li>
-          <li><a href="#blog">BLOG</a></li>
-          <li><a href="#contact">CONTACT</a></li>
+          <li><a href="#">WORKS</a></li>
+          <li><a href="#">COMPANY</a></li>
+          <li><a href="#">BLOG</a></li>
+          <li><a href="#">CONTACT</a></li>
         </ul>
       </nav>
       <nav class="l-footer__nav" aria-label="サービス">

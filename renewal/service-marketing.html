@@ -15,16 +15,29 @@
 </head>
 <body class="is-service">
 
+<!-- 背景：うねって伸びる柱 -->
+<canvas class="c-space" id="js-space-marketing" aria-hidden="true"></canvas>
+
 <header class="l-header" id="js-header">
-  <a class="l-header__logo" href="index.html"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <a class="l-header__logo" href="index-particle.html"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
   <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
-  <nav class="l-header__nav" id="js-nav" aria-label="グローバルナビゲーション">
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
     <ul>
-      <li><a href="index.html#service">SERVICE</a></li>
-      <li><a href="index.html#works">WORKS</a></li>
-      <li><a href="index.html#about">COMPANY</a></li>
-      <li><a href="index.html#blog">BLOG</a></li>
-      <li><a href="index.html#contact">CONTACT</a></li>
+      <li class="l-header__has-sub">
+        <a href="index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="service-web.html">WEB&amp;EC</a></li>
+          <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">PHOTO&amp;MOVIE</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="#">WORKS</a></li>
+      <li><a href="#">COMPANY</a></li>
+      <li><a href="#">BLOG</a></li>
+      <li><a href="#">CONTACT</a></li>
     </ul>
   </nav>
 </header>
@@ -163,7 +176,7 @@
       <p class="p-mkt-cta__en">LET’S MOVE FORWARD</p>
       <p class="p-mkt-cta__catch">次の一手を、<br class="u-sp-only">一緒に考える。</p>
       <p class="p-mkt-cta__text">構想段階から、お気軽にご相談ください。</p>
-      <a class="c-btn-line" href="index.html#contact">マーケティングについて相談する<span class="c-btn__arrow" aria-hidden="true"></span></a>
+      <a class="c-btn-line" href="#">マーケティングについて相談する<span class="c-btn__arrow" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -172,19 +185,19 @@
 
 <footer class="l-footer">
   <div class="l-footer__inner">
-    <a class="l-footer__logo" href="index.html"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <a class="l-footer__logo" href="index-particle.html"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
     <div class="l-footer__menus">
       <nav class="l-footer__nav" aria-label="フッターメニュー">
         <p class="l-footer__nav-label">menu</p>
         <ul class="l-footer__main">
-          <li><a href="index.html#works">WORKS</a></li>
-          <li><a href="index.html#about">COMPANY</a></li>
-          <li><a href="index.html#blog">BLOG</a></li>
-          <li><a href="index.html#contact">CONTACT</a></li>
+          <li><a href="#">WORKS</a></li>
+          <li><a href="#">COMPANY</a></li>
+          <li><a href="#">BLOG</a></li>
+          <li><a href="#">CONTACT</a></li>
         </ul>
       </nav>
       <nav class="l-footer__nav" aria-label="サービス">
-        <p class="l-footer__nav-head"><a href="index.html#service">SERVICE</a></p>
+        <p class="l-footer__nav-head"><a href="index-particle.html#service">SERVICE</a></p>
         <ul class="l-footer__sub">
           <li><a href="service-web.html">WEB&amp;EC</a></li>
           <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
@@ -214,5 +227,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/service-bg-marketing.js"></script>
 </body>
 </html>

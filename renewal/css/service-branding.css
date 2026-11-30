@@ -79,7 +79,6 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  transform: rotate(-90deg);
 }
 .p-brand-cycle__ring circle {
   fill: none;
@@ -107,10 +106,9 @@
   font-weight: 400;
   letter-spacing: .1em;
 }
-/* 文字の背景を塗って、円の線を切ったように見せる */
+/* 円の線は、HTML 側の mask で文字のところだけ切っている */
 .p-brand-cycle__label {
   padding: 4px 6px;
-  background: var(--c-bg);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: .08em;

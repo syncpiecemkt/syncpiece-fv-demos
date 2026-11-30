@@ -22,6 +22,7 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
+      if (id === '#') { e.preventDefault(); return; } // リンク先のページが未制作のものは、どこにも飛ばない
       var target = id === '#top' ? 0 : document.querySelector(id);
       if (target === null) return;
       e.preventDefault();

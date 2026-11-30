@@ -121,7 +121,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 24px;
-  padding: 8px 40px 8px 24px;
+  padding: 7px 39px 7px 23px;
+  border: 1px solid var(--c-black);
   background: var(--c-black);
   color: var(--c-white);
   font-family: var(--ff-en);
@@ -130,12 +131,52 @@ body {
   letter-spacing: .14em;
   line-height: 1.6;
   white-space: nowrap;
-  transition: background .3s;
 }
 .c-btn .c-btn__arrow { width: 36px; height: 8px; }
 .c-btn .c-btn__arrow::after { width: 9px; }
-.c-btn:hover { background: #333; }
 .c-btn:hover .c-btn__arrow { transform: translateX(6px); }
+
+/* ボタンのホバー：斜めの帯がぎゅいんと流れて、通ったところから色が反転する（離すと、そのまま右へ抜ける）
+   白い帯を「差の絶対値」で重ねているので、文字の途中でも帯の境目できれいに反転する */
+.c-btn,
+.c-btn-line,
+.p-contact__circle,
+.p-xr-cta__btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.c-btn::before,
+.c-btn-line::before,
+.p-contact__circle::before,
+.p-xr-cta__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 -20%;
+  z-index: 1;
+  background: var(--c-white);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: skewX(-24deg) scaleX(0);
+  transform-origin: right;
+  transition: transform .6s cubic-bezier(.75, 0, .08, 1);
+}
+@media (hover: hover) {
+  .c-btn:hover::before,
+  .c-btn-line:hover::before,
+  .p-contact__circle:hover::before,
+  .p-xr-cta__btn:hover::before {
+    transform: skewX(-24deg) scaleX(1);
+    transform-origin: left;
+  }
+}
+.c-btn:focus-visible::before,
+.c-btn-line:focus-visible::before,
+.p-contact__circle:focus-visible::before,
+.p-xr-cta__btn:focus-visible::before {
+  transform: skewX(-24deg) scaleX(1);
+  transform-origin: left;
+}
 
 /* ---------------------------------------------------------
    ヘッダー
@@ -178,6 +219,40 @@ body {
 }
 .l-header__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .l-header__burger { display: none; }
+
+/* SERVICE にマウスを乗せると出る、下層ページのメニュー */
+.l-header__has-sub { position: relative; }
+@media (min-width: 768px) {
+  .l-header__sub {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    padding-top: 26px; /* ヘッダーの下端まで。ここもマウスの通り道になる */
+    transform: translate(-50%, -6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, transform .3s, visibility .3s;
+  }
+  .l-header__has-sub:hover .l-header__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  /* キーボードで移動してきたときも開く（上とまとめると、:has が使えない環境で両方効かなくなる） */
+  .l-header__has-sub:has(:focus-visible) .l-header__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  .l-header__nav .l-header__sub ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 18px 32px;
+    background: rgba(26, 26, 26, .97);
+  }
+  .l-header__sub li { padding: 7px 0; }
+  .l-header__nav .l-header__sub a { display: inline-block; letter-spacing: .1em; line-height: 1.6; white-space: nowrap; }
+}
 
 /* ---------------------------------------------------------
    FV ＋ 考え方（1枚の写真を背景に通す）
@@ -696,24 +771,11 @@ body {
   font-weight: 700;
   letter-spacing: .3em;
   white-space: nowrap;
-  overflow: hidden;
-  isolation: isolate;
-  transition: color .5s;
 }
-.p-contact__circle::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  background: var(--c-white);
-  transform: scale(0);
-  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
-}
+.p-contact__circle::before { inset: 0 -30%; } /* 縦に長いので、斜めの帯が端まで届くように広げる */
 .p-contact__circle .c-btn__arrow { width: 36px; height: 8px; }
 .p-contact__circle .c-btn__arrow::after { width: 9px; }
-.p-contact__circle:hover { color: var(--c-black); }
-.p-contact__circle:hover::before { transform: scale(1); }
+.p-contact__circle:hover .c-btn__arrow { transform: translateX(6px); }
 
 /* ---------------------------------------------------------
    フッター
@@ -806,7 +868,8 @@ body {
     inset: 0;
     display: flex;
     align-items: center;
-    padding: 0 40px;
+    padding: 72px 40px 32px;
+    overflow-y: auto;
     background: var(--c-black);
     opacity: 0;
     visibility: hidden;
@@ -815,7 +878,10 @@ body {
   .is-menu-open .l-header { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .is-menu-open .l-header__nav { opacity: 1; visibility: visible; }
   .l-header__nav ul { flex-direction: column; gap: 22px; }
+  .l-header__nav > ul { margin-block: auto; }
   .l-header__nav a { font-size: 24px; letter-spacing: .14em; }
+  .l-header__nav .l-header__sub ul { gap: 4px; margin-top: 8px; padding-left: 2px; }
+  .l-header__nav .l-header__sub a { font-size: 13px; letter-spacing: .12em; }
 
   .c-sec-head { display: block; }
   .c-sec-head__label { font-size: 11px; }

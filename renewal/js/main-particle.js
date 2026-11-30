@@ -25,6 +25,7 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
+      if (id === '#') { e.preventDefault(); return; } // リンク先のページが未制作のものは、どこにも飛ばない
       var target = id === '#top' ? 0 : document.querySelector(id);
       if (target === null) return;
       e.preventDefault();
@@ -139,7 +140,9 @@
 
   var params = new URLSearchParams(location.search);
   // ?nointro でローディングを飛ばす（確認用）
-  if (loader && !reduceMotion && !params.has('nointro')) {
+  // 下層ページの「SERVICE」などから #〜 付きで来たときも、ローディングを飛ばしてその位置を表示する
+  var hashTarget = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (loader && !reduceMotion && !hashTarget && !params.has('nointro')) {
     window.scrollTo(0, 0);
     if (lenis) lenis.stop();
     runLoader().then(onLoaderDone);
@@ -293,5 +296,9 @@
     });
   }
 
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () {
+    ScrollTrigger.refresh();
+    if (!hashTarget) return;
+    if (lenis) { lenis.resize(); lenis.scrollTo(hashTarget, { immediate: true, force: true }); } else { hashTarget.scrollIntoView(); }
+  });
 })();
