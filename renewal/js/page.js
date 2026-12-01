@@ -60,6 +60,36 @@
     render();
   }
 
+  /* ---------- COMPANY の 10 pieces：画面に固定し、スクロールで 1 項目ずつ送る ---------- */
+  var agenda = document.getElementById('js-agenda');
+  if (agenda) {
+    var sec = agenda.closest('.p-agenda');
+    var rows = Array.prototype.slice.call(agenda.children);
+    var ticks = document.createElement('div');   // 右端の目盛り（現在地）
+    ticks.className = 'p-agenda__ticks';
+    ticks.setAttribute('aria-hidden', 'true');
+    ticks.innerHTML = rows.map(function () { return '<i></i>'; }).join('');
+    agenda.parentNode.appendChild(ticks);
+    sec.classList.add('is-pin');
+    var nowRow = -1;
+    var go = function () {
+      var box = sec.getBoundingClientRect();
+      var t = Math.max(0, Math.min(.9999, -box.top / Math.max(1, box.height - window.innerHeight)));
+      var n = Math.floor(t * rows.length);
+      if (n === nowRow) return;
+      nowRow = n;
+      [rows, Array.prototype.slice.call(ticks.children)].forEach(function (g) {
+        g.forEach(function (el, i) {
+          el.classList.toggle('is-now', i === n);
+          el.classList.toggle('is-past', i < n);
+        });
+      });
+    };
+    window.addEventListener('scroll', go, { passive: true });
+    window.addEventListener('resize', go);
+    go();
+  }
+
   /* ---------- 記事の目次：スマホでは閉じておく。今読んでいる見出しを太字にする ---------- */
   var toc = document.getElementById('js-toc');
   if (toc) {

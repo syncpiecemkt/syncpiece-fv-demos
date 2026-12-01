@@ -15,8 +15,9 @@ const isSP = matchMedia('(max-width: 767px)').matches;
 /* ---------- 調整用の設定 ---------- */
 const SET = {
   depth: 46,                          // 空間の奥行き
-  windows: isSP ? 12 : 18,            // 浮かぶ画面の数
-  windowAlpha: isSP ? 0.2 : 0.25,      // 画面の線の濃さ
+  windows: isSP ? 8 : 12,             // 浮かぶ画面の数
+  windowAlpha: isSP ? 0.09 : 0.12,     // 画面の線の濃さ
+  windowFill: 0.3,                    // 画面の面の濃さ
   gridAlpha: isSP ? 0.11 : 0.13,      // 床・天井の線の濃さ
   dust: isSP ? 260 : 620,             // 粒子の数
   scroll: 0.0052,                     // スクロール 1px で進む距離
@@ -162,7 +163,7 @@ for (let i = 0; i < SET.windows; i++) {
   scene.add(group);
   windows.push({
     group, line, side, fill, objs,
-    x: dir * (3.4 + rnd(i, 1) * 4.2),        // 画面の中央は空けて、文字の邪魔をしない
+    x: dir * (4.4 + rnd(i, 1) * 4.2),        // 画面の中央は空けて、文字の邪魔をしない
     y: (rnd(i, 2) - 0.5) * 5.2,
     z: (i / SET.windows) * SET.depth,
     ry: -dir * (0.35 + rnd(i, 3) * 0.4),     // 通り道のほうへ少し向ける
@@ -221,7 +222,7 @@ function frame(now) {
     const a = (1 - smooth(SET.depth * 0.3, SET.depth * 0.95, d)) * smooth(1.5, 6, d);
     w.line.opacity = a * SET.windowAlpha;
     w.side.opacity = a * SET.windowAlpha * 0.5;
-    w.fill.opacity = a * 0.72;
+    w.fill.opacity = a * SET.windowFill;
     const order = 10 + Math.round((SET.depth - d) * 20) * 3;          // 奥から順に描く
     w.objs.forEach((o, k) => { o.renderOrder = order + k; });
   });

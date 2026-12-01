@@ -53,7 +53,7 @@
 .c-page-hero__visual {
   position: relative;
   margin-top: 26px;
-  aspect-ratio: 1366 / 770;
+  aspect-ratio: 2000 / 1126;
   overflow: hidden;
 }
 .c-page-hero__visual img {
@@ -61,8 +61,17 @@
   height: 100%;
   object-fit: cover;
 }
+/* 写真の上の文字が読めるよう、左側だけ暗くする */
+.c-page-hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(100deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .32) 26%, transparent 52%);
+}
 .c-page-hero__copy {
   position: absolute;
+  z-index: 2;
   top: 7.4%;
   left: 0;
   right: 0;
@@ -105,7 +114,7 @@
 }
 .c-link-arrow .c-btn__arrow { width: 54px; height: 10px; }
 .c-link-arrow .c-btn__arrow::after { width: 14px; }
-.c-link-arrow:hover .c-btn__arrow { transform: translateX(6px); }
+@media (hover: hover) { .c-link-arrow:hover .c-btn__arrow { transform: translateX(6px); } }
 .c-works__list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -120,7 +129,7 @@
   object-fit: cover;
   transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .4s;
 }
-.c-works__card:hover .c-works__thumb img { transform: scale(1.04); opacity: .85; }
+@media (hover: hover) { .c-works__card:hover .c-works__thumb img { transform: scale(1.04); opacity: .85; } }
 .c-works__name {
   display: block;
   margin-top: 40px;
@@ -147,7 +156,7 @@
 }
 .c-btn-line .c-btn__arrow { width: 38px; height: 8px; }
 .c-btn-line .c-btn__arrow::after { width: 10px; }
-.c-btn-line:hover .c-btn__arrow { transform: translateX(6px); }
+@media (hover: hover) { .c-btn-line:hover .c-btn__arrow { transform: translateX(6px); } }
 
 /* ---------- 相談への誘導（中央ぞろえ） ---------- */
 .c-cta { padding: 150px 0 140px; text-align: center; }
@@ -171,6 +180,8 @@
 }
 .c-space ~ main,
 .c-space ~ .l-footer { position: relative; z-index: 1; }
+/* タイトル部分（写真まで）は背景色を敷いて、背景の装飾を見せない */
+.c-space ~ main .c-page-hero { background: var(--c-bg); }
 
 /* ---------- 見出し横の小さな番号付きテキスト ---------- */
 .c-num {
@@ -205,12 +216,16 @@
   .c-heading-lead { font-size: 14px; line-height: 2; }
 
   .c-page-hero { padding-top: 110px; }
+  /* 写真の下の文章の終わりで、背景の装飾へなめらかにつなぐ */
+  .c-space ~ main .c-page-hero { padding-bottom: 60px; background: linear-gradient(var(--c-bg) calc(100% - 100px), transparent); }
+  .c-space ~ main .c-page-hero + .c-section { padding-top: 60px; }
   .c-page-hero__label { font-size: 13px; }
   .c-page-hero__title { font-size: 46px; }
   /* 写真の下に文字を置くので、比率は画像側に持たせて切り抜かない */
   .c-page-hero__visual { margin-top: 20px; aspect-ratio: auto; overflow: visible; }
   .c-page-hero__visual img { height: auto; aspect-ratio: 4 / 3; object-position: 70% center; }
   /* SPは写真の上に文字を載せず、写真の下に置く */
+  .c-page-hero__visual::before { display: none; }
   .c-page-hero__copy { position: static; margin-top: 28px; }
   .c-page-hero__catch { font-size: 19px; }
   .c-page-hero__desc { margin-top: 14px; font-size: 13px; }

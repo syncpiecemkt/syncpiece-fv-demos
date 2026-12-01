@@ -14,11 +14,20 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSP = matchMedia('(max-width: 767px)').matches;
 
 /* ---------- 調整用の設定 ---------- */
+// 濃さは 2 案（URL の末尾に ?bg=strong を付けると、前の濃さに切り替わる）
+const STRONG = new URLSearchParams(location.search).get('bg') === 'strong';
 const SET = {
-  key: 1.1,             // 主な照明の明るさ
-  rim: 0.6,             // 輪郭を浮かび上がらせる、横からの光の明るさ
-  color: 0x383838,      // 立体の色
-  wall: 0x1d1d1d,       // 壁の色
+  ...(STRONG ? {
+    key: 1.1,           // 主な照明の明るさ
+    rim: 0.6,           // 輪郭を浮かび上がらせる、横からの光の明るさ
+    color: 0x383838,    // 立体の色
+    wall: 0x1d1d1d,     // 壁の色
+  } : {
+    key: 0.85,
+    rim: 0.28,
+    color: 0x212121,
+    wall: 0x161616,
+  }),
   scroll: 0.6,          // スクロールに対して流れる速さ（1 で中身と同じ速さ）
   spin: 1,              // 立体がゆっくり回る速さ
 };

@@ -135,7 +135,7 @@ body {
 }
 .c-btn .c-btn__arrow { width: 36px; height: 8px; }
 .c-btn .c-btn__arrow::after { width: 9px; }
-.c-btn:hover .c-btn__arrow { transform: translateX(6px); }
+@media (hover: hover) { .c-btn:hover .c-btn__arrow { transform: translateX(6px); } }
 
 /* ボタンのホバー：斜めの帯がぎゅいんと流れて、通ったところから色が反転する（離すと、そのまま右へ抜ける）
    白い帯を「差の絶対値」で重ねているので、文字の途中でも帯の境目できれいに反転する */
@@ -153,15 +153,16 @@ body {
 .p-xr-cta__btn::before {
   content: "";
   position: absolute;
-  inset: 0 -20%;
+  inset: 0 -14px;
   z-index: 1;
   background: var(--c-white);
   mix-blend-mode: difference;
   pointer-events: none;
   transform: skewX(-24deg) scaleX(0);
   transform-origin: right;
-  transition: transform .6s cubic-bezier(.75, 0, .08, 1);
+  transition: transform .5s cubic-bezier(.2, .85, .25, 1); /* 乗せた瞬間から勢いよく流れる */
 }
+.p-contact__circle::before { inset: 0 -24%; }
 @media (hover: hover) {
   .c-btn:hover::before,
   .c-btn-line:hover::before,
@@ -218,7 +219,7 @@ body {
   transform-origin: right;
   transition: transform .4s;
 }
-.l-header__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+@media (hover: hover) { .l-header__nav a:hover::after { transform: scaleX(1); transform-origin: left; } }
 .l-header__burger { display: none; }
 
 /* SERVICE にマウスを乗せると出る、下層ページのメニュー */
@@ -370,8 +371,8 @@ body {
   opacity: .9;
 }
 .p-challenge__card .c-arrow { margin-top: auto; align-self: flex-end; }
-.p-challenge__card:hover { background: var(--c-white); color: var(--c-black); }
-.p-challenge__card:hover .c-arrow { transform: translateX(8px); }
+@media (hover: hover) { .p-challenge__card:hover { background: var(--c-white); color: var(--c-black); } }
+@media (hover: hover) { .p-challenge__card:hover .c-arrow { transform: translateX(8px); } }
 
 /* ---------------------------------------------------------
    02 WORKS（スクロール固定で実績が入れ替わる）
@@ -466,7 +467,7 @@ body {
   transition: background .4s, border-color .4s;
 }
 .p-works__dots button.is-active::before { background: var(--c-black); border-color: var(--c-black); }
-.p-works__dots button:hover::before { border-color: var(--c-black); }
+@media (hover: hover) { .p-works__dots button:hover::before { border-color: var(--c-black); } }
 .p-works__gallery {
   position: relative;
   width: 100%;
@@ -492,7 +493,7 @@ body {
   object-fit: cover;
   transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
 }
-.p-works__gallery a:hover img { transform: scale(1.04); }
+@media (hover: hover) { .p-works__gallery a:hover img { transform: scale(1.04); } }
 /* 上下に20vhの余白：最初と最後のテキストの中心が、固定中の画像の中心（画面の中央）にそろう */
 .p-works__list { flex: 1; padding: 20vh 72px 20vh 0; }
 .p-works__item {
@@ -680,8 +681,8 @@ body {
   width: 115px;
   color: rgba(0,0,0,.6);
 }
-.p-services__item:hover { background: rgba(255,255,255,.45); padding-left: 18px; }
-.p-services__item:hover .c-arrow { transform: translateX(8px); color: var(--c-black); }
+@media (hover: hover) { .p-services__item:hover { background: rgba(255,255,255,.45); padding-left: 18px; } }
+@media (hover: hover) { .p-services__item:hover .c-arrow { transform: translateX(8px); color: var(--c-black); } }
 
 /* ---------------------------------------------------------
    05 ABOUT
@@ -715,7 +716,7 @@ body {
   background: var(--c-black) center / cover no-repeat;
   transition: opacity .4s;
 }
-.p-blog__card:hover .p-blog__thumb { opacity: .8; }
+@media (hover: hover) { .p-blog__card:hover .p-blog__thumb { opacity: .8; } }
 .p-blog__cat {
   display: block;
   margin-top: 18px;
@@ -776,7 +777,7 @@ body {
 .p-contact__circle::before { inset: 0 -30%; } /* 縦に長いので、斜めの帯が端まで届くように広げる */
 .p-contact__circle .c-btn__arrow { width: 36px; height: 8px; }
 .p-contact__circle .c-btn__arrow::after { width: 9px; }
-.p-contact__circle:hover .c-btn__arrow { transform: translateX(6px); }
+@media (hover: hover) { .p-contact__circle:hover .c-btn__arrow { transform: translateX(6px); } }
 
 /* ---------------------------------------------------------
    フッター
@@ -806,7 +807,7 @@ body {
   color: #555;
   line-height: 2;
 }
-.l-footer a:hover { opacity: .6; }
+@media (hover: hover) { .l-footer a:hover { opacity: .6; } }
 .l-footer__bottom { display: flex; align-items: flex-end; margin-top: 40px; }
 .l-footer__copy { font-family: var(--ff-en); font-size: 12px; font-weight: 500; letter-spacing: .1em; }
 .l-footer__links { display: flex; gap: 86px; margin-left: calc(44.7% - 200px); }
@@ -915,7 +916,20 @@ body {
   /* CHALLENGE */
   .p-challenge { padding: 90px 0 90px; }
   .p-challenge__list { grid-template-columns: 1fr; gap: 10px; margin-top: 48px; }
-  .p-challenge__card { aspect-ratio: auto; padding: 16px 20px 20px; }
+  .p-challenge__card { aspect-ratio: auto; padding: 16px 20px 20px; transition: color .35s .08s; }
+  /* 画面の中央に来たカードが、順に白く反転する（main-particle.js が .is-center を付ける） */
+  .p-challenge__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--c-white);
+    transform: scaleY(0);
+    transform-origin: var(--fill-origin, top);
+    transition: transform .5s cubic-bezier(.3, .8, .25, 1);
+  }
+  .p-challenge__card > * { position: relative; }
+  .p-challenge__card.is-center { color: var(--c-black); }
+  .p-challenge__card.is-center::before { transform: none; }
   .p-challenge__num { font-size: 11px; }
   .p-challenge__title { margin-top: 24px; font-size: 19px; letter-spacing: .16em; }
   .p-challenge__tags { margin-top: 12px; font-size: 12px; letter-spacing: .12em; }
@@ -955,7 +969,7 @@ body {
   .p-services { padding: 90px 0 70px; }
   .p-services__list { margin-top: 44px; }
   .p-services__item { display: block; padding: 26px 0 48px; }
-  .p-services__item:hover { padding-left: 0; }
+  @media (hover: hover) { .p-services__item:hover { padding-left: 0; } }
   .p-services__num { display: block; font-size: 11px; }
   .p-services__name { margin-top: 6px; font-size: 18px; letter-spacing: .12em; }
   .p-services__desc { margin-top: 8px; font-size: 12px; letter-spacing: .1em; }

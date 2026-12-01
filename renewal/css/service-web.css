@@ -130,27 +130,76 @@
   letter-spacing: .02em;
 }
 
-/* WORK FLOW */
-.p-web-flow { overflow-x: clip; }
+/* WORK FLOW
+   画面に入ると、線が左から伸びる → 丸と文字が順に現れる → 右端に「・・・」
+   そのあとは、光の粒が線の上を流れ、通った丸が光って「・・・」へ消えていく（くり返し） */
+.p-web-flow { --draw: 2.4s; --loop: 6s; overflow-x: clip; }
+.p-web-flow__body { position: relative; margin-top: 120px; }
+.p-web-flow__body.js-fade { opacity: 1; transform: none; }
 .p-web-flow__list {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: 120px;
   padding-top: 48px;
 }
-/* 丸をつなぐ線（画面の右端まで伸ばす） */
-.p-web-flow__list::before {
-  content: "";
+/* 丸をつなぐ線 */
+.p-web-flow__line {
   position: absolute;
   left: 12px;
-  right: calc((100vw - 100%) / -2 - 20px);
+  right: 74px;
   top: 11px;
   height: 2px;
-  background: var(--c-white);
+  background: rgba(255, 255, 255, .6);
+  transform: scaleX(0);
+  transform-origin: left;
 }
+.is-shown .p-web-flow__line { transform: none; transition: transform var(--draw) .25s linear; }
+/* 線の上を流れる光 */
+.p-web-flow__light { position: absolute; left: 12px; right: 74px; top: 12px; height: 0; opacity: 0; }
+.p-web-flow__light::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-white);
+  box-shadow: 0 0 14px 3px rgba(255, 255, 255, .75), 0 0 34px 8px rgba(255, 255, 255, .28);
+}
+.is-shown .p-web-flow__light { animation: flow-light var(--loop) 3.4s linear infinite; }
+@keyframes flow-light {
+  0% { opacity: 0; transform: none; }
+  3% { opacity: 1; }
+  66% { opacity: 1; }
+  70% { opacity: 0; transform: translateX(100%); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+/* 右端の「・・・」（まだ続いていく、という含み） */
+.p-web-flow__dots { position: absolute; right: 0; top: 9px; display: flex; gap: 18px; }
+.p-web-flow__dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--c-white); opacity: 0; transform: scale(0); }
+.is-shown .p-web-flow__dots i {
+  opacity: var(--o);
+  transform: none;
+  transition: opacity .5s calc(2.65s + var(--i) * .22s), transform .6s calc(2.65s + var(--i) * .22s) cubic-bezier(.3, 1.6, .5, 1);
+  animation: flow-dot var(--loop) calc(3.4s + var(--loop) * .68 + var(--i) * .22s) infinite;
+}
+.p-web-flow__dots i:nth-child(1) { --i: 0; --o: .8; }
+.p-web-flow__dots i:nth-child(2) { --i: 1; --o: .55; }
+.p-web-flow__dots i:nth-child(3) { --i: 2; --o: .3; }
+@keyframes flow-dot {
+  0% { box-shadow: none; }
+  4% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 14px 3px rgba(255, 255, 255, .7); }
+  16% { opacity: var(--o); transform: none; box-shadow: none; }
+}
+
 .p-web-flow__item { position: relative; padding-right: 20px; }
-.p-web-flow__item::before {
+.p-web-flow__item:nth-child(1) { --p: 0; }
+.p-web-flow__item:nth-child(2) { --p: .27; }
+.p-web-flow__item:nth-child(3) { --p: .54; }
+.p-web-flow__item:nth-child(4) { --p: .81; }
+.p-web-flow__item::before,
+.p-web-flow__item::after {
   content: "";
   position: absolute;
   left: 0;
@@ -159,7 +208,32 @@
   height: 24px;
   border: 2px solid var(--c-white);
   border-radius: 50%;
-  background: var(--c-bg);
+}
+.p-web-flow__item::before { background: var(--c-bg); transform: scale(0); }
+.is-shown .p-web-flow__item::before {
+  transform: none;
+  transition: transform .7s calc(.2s + var(--draw) * var(--p)) cubic-bezier(.3, 1.7, .5, 1);
+  animation: flow-fill var(--loop) calc(3.4s + var(--loop) * .7 * var(--p)) infinite;
+}
+/* 光が通ったときに広がる輪 */
+.p-web-flow__item::after { border-width: 1px; opacity: 0; }
+.is-shown .p-web-flow__item::after {
+  animation: flow-ring 1.1s calc(.35s + var(--draw) * var(--p)) ease-out, flow-ring-loop var(--loop) calc(3.4s + var(--loop) * .7 * var(--p)) ease-out infinite;
+}
+@keyframes flow-fill {
+  0% { background: var(--c-bg); }
+  4% { background: var(--c-white); box-shadow: 0 0 22px 3px rgba(255, 255, 255, .45); }
+  20% { background: var(--c-bg); box-shadow: none; }
+}
+@keyframes flow-ring { 0% { opacity: .8; transform: none; } 100% { opacity: 0; transform: scale(2.8); } }
+@keyframes flow-ring-loop { 0% { opacity: .8; transform: none; } 20%, 100% { opacity: 0; transform: scale(2.8); } }
+/* 文字は、丸のあとから順に */
+.p-web-flow__item > * { opacity: 0; transform: translateY(16px); }
+.is-shown .p-web-flow__item > * { opacity: 1; transform: none; transition: opacity .8s calc(.4s + var(--draw) * var(--p)), transform .9s calc(.4s + var(--draw) * var(--p)) cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .p-web-flow__line, .p-web-flow__item::before, .p-web-flow__item > * { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+  .p-web-flow__dots i { opacity: var(--o) !important; transform: none !important; transition: none !important; animation: none !important; }
+  .p-web-flow__item::after, .p-web-flow__light { display: none; }
 }
 .p-web-flow__title {
   margin-top: 12px;
@@ -215,9 +289,20 @@
   .p-web-support__tags { font-size: 13px; }
 
   /* 流れは縦のタイムラインにする */
-  .p-web-flow__list { grid-template-columns: 1fr; gap: 36px; margin-top: 52px; padding: 0 0 0 44px; }
-  .p-web-flow__list::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; }
+  .p-web-flow__body { margin-top: 52px; padding: 0 0 60px 44px; }
+  .p-web-flow__list { grid-template-columns: 1fr; gap: 36px; padding: 0; }
+  .p-web-flow__line { left: 11px; right: auto; top: 12px; bottom: 54px; width: 2px; height: auto; transform: scaleY(0); transform-origin: top; }
+  .p-web-flow__light { left: 12px; right: auto; top: 12px; bottom: 54px; width: 0; height: auto; animation-name: flow-light-y !important; }
+  .p-web-flow__dots { left: 9px; right: auto; top: auto; bottom: 0; flex-direction: column; gap: 12px; }
+  .p-web-flow__item::after { left: -44px; top: 0; }
   .p-web-flow__item::before { left: -44px; top: 0; }
   .p-web-flow__item .c-num { line-height: 24px; }
   .p-web-flow__title { margin-top: 4px; font-size: 20px; }
+}
+@keyframes flow-light-y {
+  0% { opacity: 0; transform: none; }
+  3% { opacity: 1; }
+  66% { opacity: 1; }
+  70% { opacity: 0; transform: translateY(100%); }
+  100% { opacity: 0; transform: translateY(100%); }
 }

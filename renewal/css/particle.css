@@ -62,6 +62,7 @@ main section > :not(.p-works__lines),
   background: var(--c-black);
   color: var(--c-white);
 }
+.is-skip-intro .p-loader { display: none; }
 .p-loader.is-out {
   opacity: 0;
   visibility: hidden;

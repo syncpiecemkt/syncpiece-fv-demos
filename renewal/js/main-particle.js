@@ -30,11 +30,24 @@
       if (target === null) return;
       e.preventDefault();
       if (document.body.classList.contains('is-menu-open')) burger.click();
+      // メニューの「SERVICE」は、途中のセクションを通らずにパッと表示する
+      var quick = target !== 0 && !!a.closest('.l-header, .l-footer');
       if (lenis) {
-        lenis.scrollTo(target, { offset: 0 });
+        lenis.scrollTo(target, quick ? { immediate: true, force: true } : { offset: 0 });
+        if (quick) ScrollTrigger.update();
       } else {
         window.scrollTo({ top: target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY });
       }
+    });
+  });
+
+  /* TOPでロゴを押したときは、読み込み直さずに先頭へ戻る */
+  document.querySelectorAll('.l-header__logo, .l-footer__logo').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || a.pathname !== location.pathname) return;
+      e.preventDefault();
+      if (document.body.classList.contains('is-menu-open')) burger.click();
+      if (lenis) { lenis.scrollTo(0, { immediate: true, force: true }); ScrollTrigger.update(); } else { window.scrollTo(0, 0); }
     });
   });
 
@@ -140,12 +153,19 @@
 
   var params = new URLSearchParams(location.search);
   // ?nointro でローディングを飛ばす（確認用）
-  // 下層ページの「SERVICE」などから #〜 付きで来たときも、ローディングを飛ばしてその位置を表示する
-  var hashTarget = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
-  if (loader && !reduceMotion && !hashTarget && !params.has('nointro')) {
+  // ほかのページから戻ってきたとき・#〜 付きで来たときも飛ばす（判定は index-particle.html の先頭で行い、html に is-skip-intro を付けている）
+  var skipIntro = document.documentElement.classList.contains('is-skip-intro');
+  var hashTarget = skipIntro && location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search); // 更新したときは、先頭から始める
+  if (loader && !reduceMotion && !skipIntro && !params.has('nointro')) {
     window.scrollTo(0, 0);
     if (lenis) lenis.stop();
-    runLoader().then(onLoaderDone);
+    runLoader().then(function () {
+      // ローディングの間に前の位置へ戻されていても、先頭から始める
+      if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else window.scrollTo(0, 0);
+      history.scrollRestoration = 'auto';
+      onLoaderDone();
+    });
   } else {
     if (loader) loader.style.display = 'none';
     onLoaderDone();
@@ -161,6 +181,36 @@
       });
     });
   }
+
+  /* ---------- 01 CHALLENGE（スマホ）：画面の中央に来たカードが、順に白く反転する ---------- */
+  var cards = gsap.utils.toArray('.p-challenge__card');
+  var spMedia = window.matchMedia('(max-width: 767px)');
+  var centered = null;
+  var centerCard = function () {
+    var mid = window.innerHeight / 2;
+    var next = null;
+    if (spMedia.matches) {
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        if (r.top - 5 <= mid && r.bottom + 5 > mid) next = c; // すき間（10px）も前後のカードで分け合い、途切れないように
+      });
+    }
+    if (next === centered) return;
+    // 白は、進む向きに流れる（下へ進むときは上から塗られ、下へ抜ける）
+    var from = cards.indexOf(centered), to = cards.indexOf(next);
+    var down = next ? (centered ? to > from : next.getBoundingClientRect().top + next.offsetHeight / 2 > mid) : centered.getBoundingClientRect().bottom < mid;
+    if (centered) {
+      centered.style.setProperty('--fill-origin', down ? 'bottom' : 'top');
+      centered.classList.remove('is-center');
+    }
+    if (next) {
+      next.style.setProperty('--fill-origin', down ? 'top' : 'bottom');
+      next.classList.add('is-center');
+    }
+    centered = next;
+  };
+  window.addEventListener('scroll', centerCard, { passive: true });
+  window.addEventListener('resize', centerCard);
 
   /* ---------- WORKS：背景のラインを、セクションが画面に入ったら描く ---------- */
   if (document.getElementById('works')) {
@@ -296,9 +346,15 @@
     });
   }
 
-  window.addEventListener('load', function () {
-    ScrollTrigger.refresh();
+  // #〜 付きで来たときは、すぐにその位置を表示する（画像などの読み込みが終わったら、位置を合わせ直す）
+  var toHash = function () {
     if (!hashTarget) return;
     if (lenis) { lenis.resize(); lenis.scrollTo(hashTarget, { immediate: true, force: true }); } else { hashTarget.scrollIntoView(); }
+    ScrollTrigger.update();
+  };
+  toHash();
+  window.addEventListener('load', function () {
+    ScrollTrigger.refresh();
+    toHash();
   });
 })();

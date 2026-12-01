@@ -1,0 +1,188 @@
+@charset "UTF-8";
+/* =========================================================
+   SERVICE 05 BUSINESS SUPPORT
+   ========================================================= */
+
+/* ヒーロー：見出しの下端が写真に少し重なる */
+.p-biz-hero__head { position: relative; z-index: 2; }
+.p-biz-hero .c-page-hero__title {
+  font-size: clamp(44px, 6.6vw, 90px);
+  line-height: 1.02;
+}
+.p-biz-hero .c-page-hero__visual {
+  aspect-ratio: 2000 / 1126;
+  margin-top: -24px;
+}
+.p-biz-hero .c-page-hero__copy { top: 8%; }
+.p-biz-hero .c-page-hero__catch { font-size: clamp(20px, 2vw, 28px); letter-spacing: .04em; line-height: 1.75; }
+
+/* OUR APPROACH */
+.p-biz-approach__catch,
+.p-biz-consult__catch {
+  margin-top: 56px;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.95;
+}
+.p-biz-approach__desc,
+.p-biz-consult__desc {
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 2;
+}
+
+/* OUR BUSINESS：3 つの事業を、左・右・左とずらして置く */
+.p-biz-do__lead {
+  margin-top: 40px;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.8;
+}
+.p-biz-do__list { margin-top: 76px; }
+.p-biz-do__item { display: flex; width: 680px; }
+.p-biz-do__item:nth-child(2) { margin-left: 43%; }
+.p-biz-do__item + .p-biz-do__item { margin-top: 56px; }
+.p-biz-do__item .c-num { flex-shrink: 0; width: 58px; padding-top: 72px; }
+.p-biz-do__item:nth-child(n + 2) .c-num { padding-top: 22px; }
+.p-biz-do__body { min-width: 0; }
+.p-biz-do__head { position: relative; }
+.p-biz-do__item:nth-child(1) .p-biz-do__head { padding-top: 52px; }
+.p-biz-do__title {
+  font-family: var(--ff-en);
+  font-size: clamp(30px, 3.1vw, 42px);
+  font-weight: 800;
+  letter-spacing: .07em;
+  line-height: 1.46;
+  white-space: nowrap;
+}
+.p-biz-do__head .c-sub { margin-top: 6px; font-size: 15px; color: inherit; }
+.p-biz-do__icon { position: absolute; display: block; height: auto; overflow: visible; }
+.p-biz-do__icon--call { left: 268px; top: 0; width: 212px; }
+.p-biz-do__icon--sales { left: 344px; top: 0; width: 216px; }
+.p-biz-do__icon--grant { left: 452px; top: 2px; width: 184px; }
+.p-biz-do__text {
+  margin-top: 46px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 2;
+}
+.p-biz-do__flow { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 30px; }
+.p-biz-do__flow li {
+  position: relative;
+  padding: 2px 16px;
+  border: 1px solid currentColor;
+  font-size: 13px;
+  letter-spacing: .04em;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+/* 項目の間の「>」 */
+.p-biz-do__flow li + li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+.p-biz-do__note { margin-top: 18px; font-size: 12px; letter-spacing: .02em; line-height: 1.8; color: var(--c-sub); }
+
+/* 線画：画面に入ったら、線が描かれる */
+.p-biz-do__icon :is(path, circle, rect) {
+  fill: none;
+  stroke: var(--c-white);
+  stroke-width: 1.3px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.p-biz-do__icon .is-dot { fill: var(--c-white); stroke: none; }
+.p-biz-do__icon > * { opacity: 0; clip-path: inset(0 0 100% 0); transition: opacity .5s, clip-path 1.6s cubic-bezier(.4, 0, .2, 1); }
+.is-shown .p-biz-do__icon > * { opacity: 1; clip-path: inset(-5% -5% -5% -5%); }
+.is-shown .p-biz-do__icon > :nth-child(2) { transition-delay: .35s; }
+.is-shown .p-biz-do__icon > :nth-child(n + 3) { transition-delay: .6s; }
+@media (prefers-reduced-motion: reduce) {
+  .p-biz-do__icon > * { opacity: 1; clip-path: none; transition: none; }
+}
+
+/* CONSULTATION */
+.p-biz-consult__list { margin-top: 84px; }
+.p-biz-consult__list li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 541px);
+  align-items: center;
+  padding: 24px 0 34px;
+  border-bottom: 2px solid var(--c-white);
+}
+.p-biz-consult__list .c-num { padding-top: 14px; }
+.p-biz-consult__title { margin-top: 2px; font-size: clamp(20px, 2.1vw, 28px); font-weight: 400; letter-spacing: .05em; line-height: 1.5; }
+.p-biz-consult__text { font-size: 15px; font-weight: 400; letter-spacing: .04em; line-height: 2; }
+
+/* 相談への誘導 */
+.p-biz-cta { padding-top: 200px; }
+.p-biz-cta__en { font-family: var(--ff-en); font-size: 19px; font-weight: 400; letter-spacing: .06em; line-height: 1.4; }
+.p-biz-cta__catch { margin-top: 16px; font-size: clamp(30px, 3.9vw, 54px); font-weight: 400; letter-spacing: .06em; line-height: 1.5; }
+.p-biz-cta__text { margin-top: 30px; font-size: clamp(16px, 1.45vw, 20px); font-weight: 400; letter-spacing: .04em; line-height: 1.8; }
+.p-biz-cta .c-btn-line { min-width: 350px; margin-top: 42px; }
+
+/* ---------- タブレット ---------- */
+@media (min-width: 768px) and (max-width: 1240px) {
+  .p-biz-do__item:nth-child(2) { margin-left: auto; }
+  .p-biz-consult__list li { grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 16px; }
+  .p-biz-do__item { width: 100%; max-width: 660px; }
+  .p-biz-do__icon--call { width: 180px; }
+}
+
+/* ---------- SP ---------- */
+@media (max-width: 767px) {
+  .p-biz-hero .c-page-hero__title { font-size: 44px; }
+  .p-biz-hero .c-page-hero__visual { aspect-ratio: auto; margin-top: -12px; }
+  .p-biz-hero .c-page-hero__visual img { object-position: 58% center; }
+  .p-biz-hero .c-page-hero__catch { font-size: 19px; }
+
+  .p-biz-approach__catch,
+  .p-biz-consult__catch { margin-top: 28px; font-size: 19px; }
+  .p-biz-approach__desc,
+  .p-biz-consult__desc { margin-top: 14px; font-size: 13px; }
+
+  .p-biz-do__lead { margin-top: 22px; font-size: 18px; }
+  .p-biz-do__list { margin-top: 52px; }
+  .p-biz-do__item,
+  .p-biz-do__item:nth-child(2) { width: auto; margin-left: 0; }
+  .p-biz-do__item + .p-biz-do__item { margin-top: 72px; }
+  .p-biz-do__item .c-num,
+  .p-biz-do__item:nth-child(n + 2) .c-num { width: 36px; padding-top: 8px; }
+  .p-biz-do__body { flex: 1; }
+  .p-biz-do__item:nth-child(1) .p-biz-do__head { padding-top: 0; }
+  .p-biz-do__title { font-size: 25px; letter-spacing: .05em; line-height: 1.4; }
+  .p-biz-do__head .c-sub { font-size: 13px; }
+  .p-biz-do__icon { position: static; margin-top: 24px; }
+  .p-biz-do__icon--call { width: 150px; }
+  .p-biz-do__icon--sales { width: 180px; }
+  .p-biz-do__icon--grant { width: 140px; }
+  .p-biz-do__text { margin-top: 24px; font-size: 13px; }
+  .p-biz-do__flow { gap: 10px 22px; margin-top: 20px; }
+  .p-biz-do__flow li { padding: 2px 10px; font-size: 12px; letter-spacing: .02em; }
+  .p-biz-do__flow li + li::before { left: -15px; width: 6px; height: 6px; }
+  .p-biz-do__note { font-size: 11px; }
+
+  .p-biz-consult__list { margin-top: 44px; }
+  .p-biz-consult__list li { grid-template-columns: 36px minmax(0, 1fr); align-items: start; padding: 26px 0; }
+  .p-biz-consult__list .c-num { padding-top: 22px; }
+  .p-biz-consult__title { font-size: 19px; }
+  .p-biz-consult__text { grid-column: 2; margin-top: 14px; font-size: 13px; }
+
+  .p-biz-cta { padding-top: 110px; }
+  .p-biz-cta__en { font-size: 13px; }
+  .p-biz-cta__catch { margin-top: 12px; font-size: 26px; }
+  .p-biz-cta__text { margin-top: 20px; font-size: 14px; }
+  .p-biz-cta .c-btn-line { min-width: 0; margin-top: 36px; }
+}

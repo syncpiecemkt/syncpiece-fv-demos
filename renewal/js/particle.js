@@ -157,11 +157,12 @@ const CONFIG = [
     to: { sel: '.p-concept', x: -0.5, y: 0.1, s: 0.85, shape: 1, sp: { x: -0.1, y: -0.35, s: 0.6 } } },
   // 01・04：大きくうねる面の長い線 ＋ 大きな楕円でできた球
   //   （SVG の楕円をそのまま描く style: 'svg' も残してあるが、今は使っていない）
-  { sel: '.p-challenge', kind: 'field', style: 'mesh', color: WHITE },
+  //   spHide：スマホでは表示しない
+  { sel: '.p-challenge', kind: 'field', style: 'mesh', color: WHITE, spHide: true },
   // 03：点線の横線を地平線にして、奥へ消えていく細い線の床（粒子ではない）
   { sel: '.p-beyond__stage', kind: 'floor', color: '#5c5c5c', horizon: '.p-beyond__track' },
   // 04：項目の区切り線が埋もれないよう、背景色（#e4e2e2）に溶け込むくらい薄いグレー
-  { sel: '.p-services',  kind: 'field', style: 'mesh', color: '#cfcdcd', lines: 2, lineA: 2.6 }, // 線の本数は約 2 倍で存在感を出す
+  { sel: '.p-services',  kind: 'field', style: 'mesh', color: '#cfcdcd', lines: 2, lineA: 2.6, spHide: true }, // 線の本数は約 2 倍で存在感を出す
   { sel: '.p-about',     kind: 'shape', x: 0.45,  y: 0.0,  s: 1.0,  shape: 0, color: ABOUT_C, bloom: true, bloomSec: 0.7, spinSpeed: 2.5, opacity: 1.35, size: 2,
     sp: { x: 0.6, y: 0.3, s: 0.42 } }, // スマホは文字に重ならないよう、右上の空きに小さめに
   // 07：図形ではなく、霧散した背景
@@ -767,6 +768,7 @@ function tick(now) {
   renderer.setScissorTest(true);
 
   for (const inst of instances) {
+    if (isSP && inst.spHide) continue;
     const r = inst.el.getBoundingClientRect();
     const cr = inst.clipEl.getBoundingClientRect();
     const top = Math.max(0, cr.top), bottom = Math.min(H, cr.bottom);
