@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Form 7でサンクスページに移動させる方法｜飛ばない原因も｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Contact Form 7でサンクスページに移動させる方法｜飛ばない原因も｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">Contact Form 7でサンクスページに移動させる方法<span class="u-hidden">｜</span><br>飛ばない原因も</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-20">2026.11.20</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp006-eyecatch.png" alt="Contact Form 7でサンクスページに移動させる方法" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">Contact Form 7には「サンクスページへ移動する」設定がない</a><ul><li><a href="#rtoc-2">送信しても同じページにメッセージが出るだけ</a></li><li><a href="#rtoc-3">昔の「on_sent_ok」はもう使えない</a></li></ul></li>
+            <li><a href="#rtoc-4">サンクスページに移動させる設定手順（WPCodeを使う方法）</a><ul><li><a href="#rtoc-5">手順1　サンクスページを作る</a></li><li><a href="#rtoc-6">手順2　WPCodeにコードを貼る</a></li><li><a href="#rtoc-7">手順3　テスト送信して移動を確認する</a></li><li><a href="#rtoc-8">フォームが複数あるときは移動先を分ける</a></li></ul></li>
+            <li><a href="#rtoc-9">サンクスページでGA4の問い合わせを計測する</a><ul><li><a href="#rtoc-10">サンクスページの表示を「問い合わせ」のイベントにする</a></li><li><a href="#rtoc-11">キーイベントに登録する</a></li><li><a href="#rtoc-12">サンクスページ方式と送信イベント方式の比較</a></li></ul></li>
+            <li><a href="#rtoc-13">Contact Form 7でサンクスページに飛ばないときの確認ポイント</a></li>
+            <li><a href="#rtoc-14">リダイレクト用プラグインを使うときの注意</a></li>
+            <li><a href="#rtoc-15">よくある質問</a></li>
+            <li><a href="#rtoc-16">まとめ</a></li>
+            <li><a href="#rtoc-17">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「Contact Form 7で、送信したあとに『送信完了ページ』へ移動させたい」<br>「サンクスページに飛ぶように設定したはずなのに、送信しても同じページのまま」</p>
+<p>WordPressで問い合わせフォームを作ると、よくぶつかる悩みです。</p>
+<p>先に結論をお伝えします。</p>
+<p><strong>Contact Form 7には、送信後にサンクスページへ移動する設定はありません。</strong><br><strong>送信に成功したときに出る合図（<code>wpcf7mailsent</code>）をJavaScriptで拾って、ページを移動させます。</strong></p>
+<p>この方法は、Contact Form 7の公式サイトでも案内されています。<br>この記事では、WordPressのプラグイン「WPCode」を使って、コードを1か所に貼るだけで設定する手順を紹介します。<br>あわせて、サンクスページでGA4の問い合わせを計測する方法と、「設定したのに飛ばない」ときの確認ポイントもまとめました。</p>
+<p>なお、問い合わせの件数をGA4で数えることだけが目的なら、ページを移動させずに計測する方法もあります。<br>そちらは<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>で詳しく解説しています。<br>この記事の後半で、2つの方法の違いも比べています。</p>
+<h2 id="rtoc-1">Contact Form 7には「サンクスページへ移動する」設定がない</h2>
+<h3 id="rtoc-2">送信しても同じページにメッセージが出るだけ</h3>
+<p>Contact Form 7は、送信ボタンを押してもページが移動しません。<br>同じページの中で、フォームの下に「ありがとうございます。メッセージは送信されました。」のようなメッセージが出るだけの作りです。</p>
+<p>フォームの編集画面を探しても、「送信後に移動するURL」を入れる欄はありません。<br>サンクスページへ移動させたいときは、自分で少しだけコードを追加する必要があります。</p>
+<p>使うのは、Contact Form 7が送信の結果に応じてページの中で出している「合図（DOMイベント）」です。<br>そのうち、<strong>メールの送信に成功したときだけ出る <code>wpcf7mailsent</code></strong> を使います。<br>合図の種類は<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>の表にまとめています。</p>
+<p>出典：Contact Form 7「DOM events」<a target="_blank" rel="noopener" href="https://contactform7.com/dom-events/">https://contactform7.com/dom-events/</a></p>
+<figure><img loading="lazy" width="1200" height="624" src="https://syncpiece.com/wp-content/uploads/sp006-flow.png" alt="Contact Form 7の送信成功の合図wpcf7mailsentでサンクスページに移動し、GA4で数えるまでの流れ" /></figure>
+<h3 id="rtoc-3">昔の「on_sent_ok」はもう使えない</h3>
+<p>古い解説記事では、フォーム編集画面の「その他の設定」タブに、次のような1行を書く方法が紹介されていることがあります。</p>
+<pre><code>on_sent_ok: "location = 'https://example.com/thanks/';"</code></pre>
+<p>この <code>on_sent_ok</code> は、2017年に公式で非推奨と発表され、その後のバージョン（5.0）で削除されました。<br>今のContact Form 7に書いても、何も起きません。</p>
+<p>「その他の設定」にこの行が残っている場合は、消してかまいません。<br>かわりに、次の章の方法で設定してください。</p>
+<p>出典：Contact Form 7「on_sent_ok is deprecated」<a target="_blank" rel="noopener" href="https://contactform7.com/2017/06/07/on-sent-ok-is-deprecated/">https://contactform7.com/2017/06/07/on-sent-ok-is-deprecated/</a></p>
+<h2 id="rtoc-4">サンクスページに移動させる設定手順（WPCodeを使う方法）</h2>
+<p>ここからは、コードを安全に貼り付けられる無料プラグイン「WPCode」を使った手順です。<br>テーマのファイルを直接書き換えないので、テーマを更新してもコードが消えません。</p>
+<h3 id="rtoc-5">手順1　サンクスページを作る</h3>
+<p>まず、移動先になるページをWordPressで作ります。</p>
+<ol>
+<li>「固定ページ」→「新規追加」で、タイトルを「送信完了」などにする</li>
+<li>本文に「お問い合わせありがとうございました」と、返信の目安（例：2営業日以内にご連絡します）を書く</li>
+<li>パーマリンク（URL）を英数字にする（例：<code>/thanks/</code>）</li>
+<li>公開して、URLを控えておく</li>
+</ol>
+<p>サンクスページは、検索結果に出す必要のないページです。<br>All in One SEOなどのSEOプラグインで、そのページを「noindex（検索結果に表示しない）」にしておきましょう。<br>メニューやフッターのリンクにも入れないようにします。</p>
+<p>サンクスページには、トップページやサービス紹介、よくある質問へのリンクを置いておくのもおすすめです。<br>問い合わせをした人は、返信を待つあいだに会社のことをもっと知りたいと思っていることが多いからです。</p>
+<h3 id="rtoc-6">手順2　WPCodeにコードを貼る</h3>
+<ol>
+<li>WordPressの管理画面で「プラグイン」→「新規追加」から <strong>WPCode</strong> を入れて有効化する</li>
+<li>「Code Snippets」→「スニペットを追加」→「カスタムコードを追加」を選ぶ</li>
+<li>コードの種類を「JavaScript スニペット」にして、次のコードを貼る（URLは手順1で作ったページに書き換える）</li>
+</ol>
+<pre><code>document.addEventListener('wpcf7mailsent', function () {
+  location.href = 'https://example.com/thanks/';
+});</code></pre>
+<p>コードを貼ったら、続けて次のように設定します。</p>
+<ol>
+<li>挿入方法は「自動挿入」、場所は「サイト全体のフッター」にする</li>
+<li>スニペットを「有効」にして保存する</li>
+</ol>
+<p>コードの意味は、「送信成功の合図（<code>wpcf7mailsent</code>）が出たら、サンクスページのURLへ移動する」です。</p>
+<p>ここで使う合図は、必ず <code>wpcf7mailsent</code> にしてください。<br>似た名前の <code>wpcf7submit</code> は、入力エラーやスパム判定で送れなかったときにも出ます。<br>これを使うと、送れていないのにサンクスページへ移動してしまいます。</p>
+<p>この方法は、Contact Form 7の公式ドキュメントで紹介されているやり方をもとにしています。<br>出典：Contact Form 7「Redirecting to another URL after submissions」<a target="_blank" rel="noopener" href="https://contactform7.com/redirecting-to-another-url-after-submissions/">https://contactform7.com/redirecting-to-another-url-after-submissions/</a></p>
+<p><mark>【要確認：ここにスクショ（sp006-wpcode.png）／撮るもの：WPCodeのスニペット編集画面。コードの種類「JavaScript スニペット」、挿入方法「自動挿入」、場所「サイト全体のフッター」、有効のスイッチが1枚に入るように撮る。URLは example.com のままでよい】</mark></p>
+<h3 id="rtoc-7">手順3　テスト送信して移動を確認する</h3>
+<ol>
+<li><strong>シークレットウィンドウ（プライベートブラウズ）</strong>でフォームのページを開く</li>
+<li>フォームに入力して送信する（本文に「テスト送信です」と書いておく）</li>
+<li>サンクスページに移動するか、問い合わせのメールが届いているかを確認する</li>
+</ol>
+<p>ログインしたままのブラウザだと、キャッシュの効き方などが訪問者と違うことがあります。<br>訪問者と同じ状態で確かめるために、シークレットウィンドウでテストするのがおすすめです。</p>
+<p>あわせて、入力エラーのとき（必須項目を空にして送信）に、サンクスページへ移動しないことも確かめておくと安心です。</p>
+<h3 id="rtoc-8">フォームが複数あるときは移動先を分ける</h3>
+<p>「お問い合わせ」と「資料請求」のように、フォームが複数あるときは、フォームごとに移動先を変えられます。<br>合図には、どのフォームから送られたか（フォームID）が入っているので、それで分けます。</p>
+<pre><code>document.addEventListener('wpcf7mailsent', function (e) {
+  var pages = {
+    '123': 'https://example.com/thanks/',
+    '456': 'https://example.com/thanks-document/'
+  };
+  var url = pages[e.detail.contactFormId];
+  if (url) {
+    location.href = url;
+  }
+});</code></pre>
+<p><code>123</code> や <code>456</code> の部分には、それぞれのフォームのIDを入れます。<br>IDは、Contact Form 7の「コンタクトフォーム」一覧で、ショートコード（<code></code>）の中に出ている番号です。<br>一覧にない番号のフォームは、移動せずに今までどおりメッセージが出ます。</p>
+<p><strong>注意：Contact Form 7でフォームを作り直すと、フォームIDが変わります。</strong><br>作り直したあとは、このコードの番号も書き換えてください。<br>番号が古いままだと、そのフォームだけサンクスページに飛ばなくなります。</p>
+<p><mark>【要確認：ショートコードのIDの表記。Contact Form 7のバージョンによって、数字ではなく英数字のハッシュ（例：id=&#8221;1a2b3c4&#8243;）が表示されることがある。その場合の数字のIDの調べ方（編集画面のURLの post= の番号）を入れるか、入稿前に最新版の画面で確認する】</mark></p>
+<h2 id="rtoc-9">サンクスページでGA4の問い合わせを計測する</h2>
+<p>サンクスページを作るいちばんの利点は、<strong>「サンクスページが表示された回数＝問い合わせの件数」として数えられる</strong>ことです。<br>GA4では、次の2ステップで設定します。</p>
+<h3 id="rtoc-10">サンクスページの表示を「問い合わせ」のイベントにする</h3>
+<p>GA4は、ページが表示されるたびに <code>page_view</code> というイベントを自動で記録しています。<br>その中から、サンクスページの表示だけを取り出して、新しいイベントを作ります。</p>
+<ol>
+<li>GA4の「管理」→「データの表示」→「イベント」を開く</li>
+<li>「作成」→「作成」を押す</li>
+<li>「カスタムイベント名」に、たとえば <code>contact_thanks</code> と入れる</li>
+<li>「一致する条件」の1行目を「<code>event_name</code>」「次と等しい」「<code>page_view</code>」にする</li>
+<li>「条件を追加」を押し、2行目を「<code>page_location</code>」「次を含む」「<code>/thanks/</code>」にする</li>
+<li>「パラメータ設定をソースイベントからコピー」にチェックを入れたまま、「作成」を押す</li>
+</ol>
+<p>条件に「<code>/thanks/</code> を含む」を入れるのがポイントです。<br>これを入れずに <code>page_view</code> だけで作ると、どのページを見ても1件と数えられてしまいます。<br>フォームのページのURLを条件にしてしまい、フォームを開いただけで1件になっている、というのもよくあるケースです。</p>
+<p>作ったイベントは、<strong>作成した日から</strong>数え始めます。<br>過去のデータにはさかのぼって反映されません。</p>
+<p>出典：Googleアナリティクス ヘルプ「イベントを作成、変更する」<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/12844695">https://support.google.com/analytics/answer/12844695</a></p>
+<p><mark>【要確認：ここにスクショ（sp006-ga4-create-event.png）／撮るもの：GA4の「管理 → イベント → 作成」画面。カスタムイベント名 contact_thanks と、一致する条件2行（event_name = page_view、page_location 含む /thanks/）が見える状態。測定IDはぼかす】</mark></p>
+<h3 id="rtoc-11">キーイベントに登録する</h3>
+<p>作ったイベントを、成果として数える「キーイベント」に登録します。<br>以前「コンバージョン」と呼ばれていたもので、2024年に名前が変わりました。</p>
+<ol>
+<li>テスト送信をして、しばらく（翌日以降が目安）待つ</li>
+<li>GA4の「管理」→「データの表示」→「イベント」の一覧に <code>contact_thanks</code> が出てきたら、行の右側の星のマーク（キーイベントとしてマークを付ける）をオンにする</li>
+</ol>
+<p>一覧に出てくるまでには時間がかかります。<br>先にキーイベントの画面で「新しいキーイベント」を押し、<code>contact_thanks</code> と入力して登録しておく方法もあります。<br>登録できたかどうかの確かめ方は<a href="1689.html">「GA4キーイベントの確認方法」</a>で解説しています。</p>
+<h3 id="rtoc-12">サンクスページ方式と送信イベント方式の比較</h3>
+<p>GA4で問い合わせを数える方法は、大きく分けて2つあります。<br>この記事の「サンクスページの表示で数える」方法と、<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>で紹介した「ページを移動させずに、送信成功の合図をGA4に送る」方法です。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>比べるところ</th><th>サンクスページ方式（この記事）</th><th>送信イベント方式（SP-002）</th></tr></thead><tbody><tr><td>送信後の画面</td><td>サンクスページに移動する</td><td>同じページにメッセージが出る</td></tr><tr><td>GA4の設定</td><td>管理画面で「イベントを作成」（コードはGA4用には不要）</td><td>コードでイベントを送る</td></tr><tr><td>数え間違いの起きやすさ</td><td>URLを直接開いた・再読み込みした・ブックマークから開いた場合も1件になる</td><td>送信に成功したときだけ数える</td></tr><tr><td>広告の計測との相性</td><td>「このURLが表示されたら成果」という設定がしやすい</td><td>イベントを使った設定が必要</td></tr><tr><td>向いているケース</td><td>送信後に案内したい内容がある。広告の成果計測をURLでしたい</td><td>今のフォームの動きを変えずに、正確に数えたい</td></tr></tbody></table></div></div>
+<p>どちらが正解ということはありません。<br><strong>計測だけが目的なら、送信イベント方式のほうが手軽で、数え間違いも起きにくい</strong>です。<br>送信後のお客様に返信の目安や次の案内を見せたい、という目的があるなら、サンクスページ方式が向いています。</p>
+<p><strong>注意：2つの方法を両方設定して、両方をキーイベントにすると、1件の問い合わせが2件と数えられます。</strong><br>両方のコードが入っている場合は、キーイベントの星はどちらか一方だけに付けてください。</p>
+<p>また、送信イベント方式のコードとサンクスページへの移動を同時に動かすと、GA4へのイベントの送信が終わる前にページが移動して、記録されないことがあります（推測：通常は記録されることが多いものの、通信の状況によっては取りこぼす可能性がある）。<br>サンクスページを作るなら、キーイベントはサンクスページの表示に付けるほうが確実です。</p>
+<figure><img loading="lazy" width="1200" height="829" src="https://syncpiece.com/wp-content/uploads/sp006-compare.png" alt="サンクスページ方式と送信イベント方式の比較" /></figure>
+<h2 id="rtoc-13">Contact Form 7でサンクスページに飛ばないときの確認ポイント</h2>
+<p>設定したのにサンクスページに飛ばないときは、次の順番で確認してみてください。<br>最初に見るのは、<strong>送信したあとにフォームの下に出るメッセージ</strong>です。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>#</th><th>確認すること</th><th>よくある状態</th><th>対処</th></tr></thead><tbody><tr><td>1</td><td>送信そのものが成功しているか</td><td>「送信に失敗しました」などのメッセージが出ている。メール送信に失敗すると <code>wpcf7mailsent</code> が出ないので、移動しない</td><td>メールの送信設定を直す（<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>）</td></tr><tr><td>2</td><td>スパムと判定されていないか</td><td>reCAPTCHAなどのスパム対策で止められている。テストで同じ内容を何度も送ると起きやすい</td><td>スパム対策の設定を見直す（<a href="1686.html">「Contact Form 7のスパム対策まとめ」</a>）</td></tr><tr><td>3</td><td>コードが動いているか</td><td>WPCodeのスニペットが「無効」のまま、または挿入する場所が特定のページだけになっている</td><td>スニペットを有効にし、場所を「サイト全体のフッター」にする</td></tr><tr><td>4</td><td>合図の名前とURLが正しいか</td><td><code>wpcf7mailsent</code> のつづり違い、移動先URLのタイプミス、フォームIDが古い</td><td>コードを見直す。移動先URLをブラウザで直接開いて表示されるか確かめる</td></tr><tr><td>5</td><td>キャッシュや高速化の設定</td><td>キャッシュで古いページが表示されている。高速化プラグインがJavaScriptの読み込みを遅らせたり、まとめたりして動かない</td><td>キャッシュを削除する。高速化プラグインの「JavaScriptの遅延・結合」の対象からWPCodeとContact Form 7を外す</td></tr><tr><td>6</td><td>古い <code>on_sent_ok</code> が残っていないか</td><td>「その他の設定」に書いた古い1行が残っていて、そちらで設定したつもりになっている</td><td>古い行を消して、この記事の方法で設定する</td></tr><tr><td>7</td><td>送信のたびにページ全体が再読み込みされていないか</td><td>Contact Form 7のJavaScriptが読み込まれていない（テーマや設定で止まっている）。この状態では合図が出ないので、移動しない</td><td>テーマのフッターに <code>wp_footer()</code> が入っているか、Contact Form 7のJavaScriptを止める設定がないかを確認する</td></tr></tbody></table></div></div>
+<p>1と2は、サンクスページの設定ではなく、<strong>送信そのものがうまくいっていない</strong>ケースです。<br>この場合は、問い合わせのメールも届いていない可能性があるので、先に直してください。</p>
+<p>3〜7を確かめるときは、ブラウザの開発者ツール（Windowsなら F12 キー）の「Console（コンソール）」タブに赤いエラーが出ていないかを見ると、手がかりになります。<br>エラーの内容が分からない場合や、どこを直せばいいか分からない場合は、無理に触らずに相談してください。<br>テーマや高速化プラグインの設定を変えると、ほかのページの表示に影響することがあります。</p>
+<figure><img loading="lazy" width="1200" height="873" src="https://syncpiece.com/wp-content/uploads/sp006-causes.png" alt="Contact Form 7でサンクスページに飛ばないときの確認ポイント7つ" /></figure>
+<div class="box"><p>「サンクスページに飛ばない」「問い合わせがちゃんと数えられているか分からない」と思ったら、無料診断をご利用ください。<br>フォームの送信・メールの届き方・GA4の計測が正しく動いているかを確認し、直すべき点をお伝えします。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-14">リダイレクト用プラグインを使うときの注意</h2>
+<p>「コードを書かずに、プラグインでサンクスページへ移動させたい」という方もいると思います。<br>Contact Form 7用のリダイレクトプラグインはいくつかあり、管理画面で移動先のURLを選ぶだけで設定できるものもあります。</p>
+<p>ただし、使う前に次の点を確認してください。</p>
+<ul>
+<li>WordPressの公式プラグインページで、<strong>最終更新日</strong>が古すぎないか（1年以上更新がないものは避ける）</li>
+<li>今のWordPressのバージョンで動作確認されているか</li>
+<li>過去に脆弱性（セキュリティ上の弱点）が報告されていないか、報告されていた場合は修正済みの版を使っているか</li>
+</ul>
+<p>リダイレクト用のプラグインの中には、更新が止まっているものや、ここ数年で脆弱性が何度か報告されているものもあります（2026年11月時点、Wordfence・Patchstackなどの脆弱性データベースによる）。<br>プラグインは増やすほど、更新と確認の手間も増えます。<br>この記事で紹介したコードは数行で、Contact Form 7の公式が案内している方法なので、<strong>まずはプラグインを使わない方法をおすすめします</strong>。</p>
+<h2 id="rtoc-15">よくある質問</h2>
+<p><strong>Q. サンクスページのURLを直接開かれたら、問い合わせとして数えられてしまう？</strong><br>A. はい、数えられます。<br>サンクスページ方式の弱点です。<br>noindexにして検索結果に出さない、メニューにリンクを置かない、という対策で、直接開かれることはかなり減らせます。<br>それでも正確さを重視したい場合は、<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>の送信イベント方式で数えるのがおすすめです。</p>
+<p><strong>Q. サンクスページに、送信した内容（お名前など）を表示したい</strong><br>A. Contact Form 7の標準の機能ではできません。<br>入力内容をURLに付けて渡す方法もありますが、お名前やメールアドレスがURLに残り、GA4などにも記録されてしまうおそれがあるため、おすすめしません。<br>サンクスページには、全員に共通の案内（返信の目安、電話番号、よくある質問など）を書くのが安全です。</p>
+<p><strong>Q. GTM（Googleタグマネージャー）を使っている場合は？</strong><br>A. サンクスページへの移動は、この記事のコードをWPCodeで入れる方法で問題ありません。<br>GA4での計測は、GTMで「ページビュー」のトリガーにサンクスページのURLを条件として設定し、GA4のイベントを送る方法もあります。<br>GA4の管理画面の「イベントを作成」と、GTMの両方で同じ計測を設定すると二重に数えられるので、どちらか一方にしてください。</p>
+<p><strong>Q. 送信後にサンクスページへ移動させると、SEOに影響はある？</strong><br>A. フォームのページの評価が下がる、ということは基本的にありません。<br>サンクスページ自体は検索から来てもらう必要がないページなので、noindexにしておけば十分です。</p>
+<h2 id="rtoc-16">まとめ</h2>
+<ul>
+<li>Contact Form 7には、送信後にサンクスページへ移動する設定がない。送信成功の合図 <code>wpcf7mailsent</code> をJavaScriptで拾って移動させる（古い <code>on_sent_ok</code> は使えない）</li>
+<li>サンクスページの表示をGA4の「イベントを作成」でイベントにして、キーイベントに登録すれば問い合わせを数えられる。計測だけが目的なら送信イベント方式も選択肢</li>
+<li>飛ばないときは、まず送信そのものが成功しているか（メール・スパム判定）を見て、次にコード・キャッシュ・古い設定を確認する</li>
+</ul>
+<div class="box"><p>札幌のWeb制作会社 Syncpiece株式会社では、問い合わせフォームの動き・メールの届き方・GA4の計測から、問い合わせまでの導線まで、ホームページを無料で診断しています。<br>「サンクスページに飛ばない」「問い合わせを数えられているか分からない」という段階でも大丈夫です。<br>改善点をまとめてお伝えするので、ご自身で直していただくこともできます。</p>
+<p><mark>【要確認：ここにスクショ（sp006-report-sample.png）／撮るもの：無料診断レポートの1ページ目（社名・URL・数字をぼかしたもの）。用意できるまでは制作実績のスクリーンショットで代用】</mark></p>
+<p><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。<br><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a></p>
+<p>ホームページ制作のご相談はこちら → <a href="../service-web.html">https://syncpiece.com/webdesign?utm_source=column&amp;utm_medium=referral&amp;utm_campaign=SP-006</a></p></div>
+<h2 id="rtoc-17">次に読む記事</h2>
+<ul>
+<li><a href="1519.html">Contact Form 7の問い合わせをGA4で計測する方法｜つまずく5つの原因も</a></li>
+<li><a href="1521.html">Contact Form 7のメールが届かない原因と直し方</a></li>
+<li><a href="1686.html">Contact Form 7のスパム対策</a></li>
+<li><a href="1520.html">GA4でコンバージョンが表示されない原因と確認する順番</a></li>
+<li><a href="1518.html">ホームページから問い合わせが来ない原因（全体のまとめ）</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1686.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1687.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

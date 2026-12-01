@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Form 7の問い合わせをGA4で計測する方法｜つまずく5つの原因も｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Contact Form 7の問い合わせをGA4で計測する方法｜つまずく5つの原因も｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">Contact Form 7の問い合わせをGA4で計測する方法<span class="u-hidden">｜</span><br>つまずく5つの原因も</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-13">2026.11.13</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp002-eyecatch.png" alt="Contact Form 7の問い合わせをGA4で計測する方法" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">Contact Form 7の問い合わせがGA4で数えられない理由</a><ul><li><a href="#rtoc-2">送信してもページが変わらない</a></li><li><a href="#rtoc-3">GA4の「フォームの操作」に任せると数がずれる</a></li></ul></li>
+            <li><a href="#rtoc-4">GTMなしでできる設定手順（WPCodeを使う方法）</a><ul><li><a href="#rtoc-5">手順1　GA4のタグが入っているか確認する</a></li><li><a href="#rtoc-6">手順2　WPCodeにコードを貼る</a></li><li><a href="#rtoc-7">手順3　テスト送信してリアルタイムで確認する</a></li><li><a href="#rtoc-8">手順4　キーイベントに登録する</a></li><li><a href="#rtoc-9">フォームが複数あるときは form_id で分ける</a></li></ul></li>
+            <li><a href="#rtoc-10">よくある「計測できていない」原因</a></li>
+            <li><a href="#rtoc-11">自分でやる場合／任せたほうが早い場合</a></li>
+            <li><a href="#rtoc-12">よくある質問</a></li>
+            <li><a href="#rtoc-13">まとめ</a></li>
+            <li><a href="#rtoc-14">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「ホームページから問い合わせが何件来ているのか、GA4で見たい」<br>「Contact Form 7でフォームを作ったけれど、GA4のどこを見ても問い合わせの数が出てこない」</p>
+<p>WordPressで会社のホームページを担当していると、一度はぶつかる悩みです。</p>
+<p>先に結論をお伝えします。</p>
+<p><strong>Contact Form 7のフォームは、送信してもページが移動しません。</strong></p>
+<p><strong>そのため、GA4を入れただけでは問い合わせの件数は数えられません。</strong></p>
+<p><strong>「送信に成功した」という合図をコードで拾って、GA4に送る設定が必要です。</strong></p>
+<p>この記事では、GTM（Googleタグマネージャー）を使わずに、WordPressのプラグインだけでできる設定手順を紹介します。あわせて、制作や保守のご相談でよく見かける「計測できていない原因」もまとめました。</p>
+<p>設定したのに数字が出ない、という方の確認にも使ってください。</p>
+<h2 id="rtoc-1">Contact Form 7の問い合わせがGA4で数えられない理由</h2>
+<h3 id="rtoc-2">送信してもページが変わらない</h3>
+<p>GA4は、基本的に「ページが表示された回数」や「クリック」などを自動で記録します。</p>
+<p>問い合わせ件数を数えるいちばん簡単な方法は、送信後に表示される「送信完了ページ（サンクスページ）」の表示回数を数えることです。</p>
+<figure><img loading="lazy" width="1200" height="565" src="https://syncpiece.com/wp-content/uploads/sp002-events.png" alt="Contact Form 7が出す5つの合図と、数えるのはwpcf7mailsentだけ" /></figure>
+<p>ところがContact Form 7は、送信ボタンを押しても<strong>ページが移動せず、同じページの中に「ありがとうございました」のメッセージが出るだけ</strong>の作りになっています。</p>
+<p>完了ページが存在しないので、URLで件数を数えることができません。</p>
+<p>そのかわり、Contact Form 7は送信の結果に応じて、ページの中で決まった名前の「合図（DOMイベント）」を出しています。公式ドキュメントによると、主なものは次のとおりです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>合図の名前</th><th>出るタイミング</th></tr></thead><tbody><tr><td><code>wpcf7submit</code></td><td>送信ボタンが押され、処理が終わったとき（成功・失敗を問わない）</td></tr><tr><td><code>wpcf7invalid</code></td><td>入力にエラーがあったとき</td></tr><tr><td><code>wpcf7spam</code></td><td>スパムと判定されたとき</td></tr><tr><td><code>wpcf7mailsent</code></td><td><strong>メールの送信に成功したとき</strong></td></tr><tr><td><code>wpcf7mailfailed</code></td><td>メールの送信に失敗したとき</td></tr></tbody></table></div></div>
+<p>出典：Contact Form 7「DOM events」<a target="_blank" rel="noopener" href="https://contactform7.com/dom-events/">https://contactform7.com/dom-events/</a></p>
+<p>問い合わせとして数えたいのは、<strong><code>wpcf7mailsent</code>（送信成功）のときだけ</strong>です。</p>
+<p>この合図を拾って、GA4にイベントを送ります。</p>
+<h3 id="rtoc-3">GA4の「フォームの操作」に任せると数がずれる</h3>
+<p>GA4には「拡張計測機能」の中に「フォームの操作」という項目があり、オンにするとフォームの送信を自動で記録しようとします。</p>
+<p>ただ、Contact Form 7のようにページが移動しないフォームでは、<strong>入力エラーで送れなかった場合まで「送信」と数えられる</strong>など、件数がずれやすいという話をよく聞きます。</p>
+<p>この項目はオフにして、上で紹介した送信成功の合図だけで数えるのがおすすめです。</p>
+<h2 id="rtoc-4">GTMなしでできる設定手順（WPCodeを使う方法）</h2>
+<p>ここからは、GTMを使わずに設定する手順です。使うのは、コードを安全に貼り付けられる無料プラグイン「WPCode」です。</p>
+<figure><img loading="lazy" width="1200" height="519" src="https://syncpiece.com/wp-content/uploads/sp002-steps.png" alt="Contact Form 7の送信をGA4で数える設定の4ステップ" /></figure>
+<h3 id="rtoc-5">手順1　GA4のタグが入っているか確認する</h3>
+<p>まず、サイトにGA4のタグ（gtag.js）が入っている必要があります。</p>
+<p>Site Kit by Googleなどのプラグインで導入している場合は、そのままで大丈夫です。</p>
+<p>確認は、サイトを開いて右クリック →「ページのソースを表示」で、<code>gtag(</code> や <code>G-</code> から始まる測定IDが出てくれば入っています。</p>
+<div class="box"><p>Site Kitで導入している場合は、ソースに <code>GT-</code> から始まるIDが出ることもあります。<br>どちらかが出ていれば、タグは入っています。</p></div>
+<h3 id="rtoc-6">手順2　WPCodeにコードを貼る</h3>
+<ul>
+<li>WordPressの管理画面で「プラグイン」→「新規追加」から <strong>WPCode</strong> を入れて有効化する</li>
+<li>「Code Snippets」→「スニペットを追加」→「カスタムコードを追加」を選ぶ</li>
+<li>コードの種類を「JavaScript スニペット」にして、次のコードを貼る</li>
+</ul>
+<pre><code>document.addEventListener('wpcf7mailsent', function (e) {
+  if (typeof gtag === 'function') {
+    gtag('event', 'generate_lead', { form_id: e.detail.contactFormId });
+  }
+});</code></pre>
+<ul>
+<li>挿入方法は「自動挿入」、場所は「サイト全体のフッター」にする</li>
+<li>スニペットを「有効」にして保存する</li>
+</ul>
+<p>コードの中身は、「送信成功の合図（<code>wpcf7mailsent</code>）が出たら、GA4に <code>generate_lead</code> という名前のイベントを送る。</p>
+<p>そのとき、どのフォームから送られたか（フォームID）も一緒に送る」という意味です。</p>
+<p><code>generate_lead</code> は、GA4があらかじめ用意している「見込み客の獲得」を表すイベント名（推奨イベント）です。</p>
+<p>自分で好きな名前をつけることもできますが、推奨イベントの名前を使っておくと、あとでレポートを見る人にも意味が伝わりやすくなります。</p>
+<p>この方法は、Contact Form 7の公式ドキュメントで紹介されているやり方をもとにしています。<br><br>出典：Contact Form 7「Tracking form submissions with Google Analytics」<a target="_blank" rel="noopener" href="https://contactform7.com/tracking-form-submissions-with-google-analytics/">https://contactform7.com/tracking-form-submissions-with-google-analytics/</a></p>
+<h3 id="rtoc-7">手順3　テスト送信してリアルタイムで確認する</h3>
+<p>設定したら、実際にフォームから1回送信して、GA4に届くかを確かめます。</p>
+<ul>
+<li><strong>シークレットウィンドウ（プライベートブラウズ）</strong>でサイトを開く</li>
+<li>問い合わせフォームに入力して送信する（本文に「テスト送信です」と書いておく）</li>
+<li>GA4の「レポート」→「リアルタイム」を開き、「イベント数（イベント名）」のカードに <code>generate_lead</code> が出るか確認する</li>
+</ul>
+<p>ここで、よくつまずくのが次の点です。</p>
+<p><strong>WordPressにログインしたままのブラウザでテストすると、GA4に記録されないことがあります。</strong></p>
+<p> Site Kitは初期設定で、ログイン中の管理者のアクセスを計測から外すためです。</p>
+<p>設定が間違っているのではなく、テストのやり方の問題、というケースもよくあります。</p>
+<p>テストは必ずシークレットウィンドウで行ってください。</p>
+<p>もうひとつ、テスト送信した分は本物の問い合わせではないので、<strong>テストをした日付をメモしておき、件数を集計するときに除く</strong>ようにしましょう。</p>
+<h3 id="rtoc-8">手順4　キーイベントに登録する</h3>
+<p>イベントが届いたら、GA4で「これは成果として数える大事なイベントです」と登録します。</p>
+<p>GA4では、以前「コンバージョン」と呼ばれていたものが、<strong>2024年に「キーイベント」という名前に変わりました</strong>。古い解説記事で「コンバージョンに設定する」と書かれているのは、今の画面では「キーイベントとしてマークを付ける」ことにあたります。</p>
+<ol>
+<li>GA4の「管理」→「データの表示」→「イベント」を開く</li>
+<li>一覧に <code>generate_lead</code> が出てきたら、行の右側の「キーイベントとしてマークを付ける」（星のマーク）をオンにする</li>
+</ol>
+<p>イベントが一覧に出てくるまでには時間がかかります。</p>
+<p>リアルタイムでは送信直後に確認できても、イベントの一覧に出るのは後から、ということがよくあります。</p>
+<p><strong>一覧にまだ出ていなくても、リアルタイムで確認できていれば設定は動いています。</strong></p>
+<p> 翌日以降にもう一度見てみてください。</p>
+<div class="box"><p>注意：「キーイベント」画面の「新しいキーイベント」から、イベント名を入力して作る方法もあります。<br>このとき、別の画面の「イベントを作成」（既存のイベントから新しいイベントを作る機能）で、ページ表示などを条件に作ってしまうと、<strong>問い合わせフォームのページを開いただけで1件と数えられる</strong>ことがあります。<br>今回のようにコードからイベントを送っている場合は、<code>generate_lead</code> そのものに印を付けるだけで十分です。</p></div>
+<h3 id="rtoc-9">フォームが複数あるときは form_id で分ける</h3>
+<p>「お問い合わせ」と「資料請求」のように、Contact Form 7のフォームが複数ある場合も、上のコードのままで動きます。</p>
+<p>コードの中で、どのフォームから送られたか（<code>form_id</code>）も送っているからです。</p>
+<p>GA4のレポートでフォームごとの件数を見たい場合は、「管理」→「カスタム定義」で、<code>form_id</code> を<strong>イベントスコープのカスタムディメンション</strong>として登録してください。</p>
+<p>登録した日より前のデータには反映されないので、早めに登録しておくのがおすすめです。</p>
+<p><strong>注意：Contact Form 7でフォームを作り直すと、フォームIDが変わります。</strong> </p>
+<p>フォームIDで「お問い合わせ」「資料請求」を分けて集計していた場合、作り直した日から数え方がずれます。</p>
+<p>フォームを作り直したら、日付とIDの変更をメモしておきましょう。</p>
+<h2 id="rtoc-10">よくある「計測できていない」原因</h2>
+<p>GA4は入っているのに、問い合わせの件数を正しく数えられていない。</p>
+<p>制作や保守のご相談で、とてもよく見かけるケースです。「GA4を入れたから問い合わせも数えられていると思っていた」という話もよく聞きます。</p>
+<figure><img loading="lazy" width="1200" height="839" src="https://syncpiece.com/wp-content/uploads/sp002-causes-2.png" alt="GA4で問い合わせを計測できていないときによくある5つの原因" /></figure>
+<p>GA4が入っていても数えられていないとき、原因はたいてい次のどれかです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>No</th><th>原因</th><th>どうなるか</th><th>確認方法</th></tr></thead><tbody><tr><td>1</td><td>送信成功のイベントを送っていない</td><td>GA4は入っているが、問い合わせの件数がどこにも出ない（いちばん多い）</td><td>リアルタイムで、テスト送信後に <code>generate_lead</code> などが出るか</td></tr><tr><td>2</td><td>キーイベントの作り方</td><td>「コードなし」で作ると、フォームのページを見ただけで1件と数えられるおそれがある</td><td>キーイベントの一覧で、どのイベントに印が付いているか</td></tr><tr><td>3</td><td>拡張計測の「フォームの操作」</td><td>入力エラーなど、送れていない場合まで数えられ、数がずれる</td><td>「データストリーム」→「拡張計測機能」でオフにする</td></tr><tr><td>4</td><td>フォームを作り直してIDが変わった</td><td>フォームIDを決め打ちにした設定だと、その日から計測が止まる</td><td>計測が止まった日と、フォームを編集した日を照らし合わせる</td></tr><tr><td>5</td><td>古いJavaScriptが残っている</td><td>サーバーのキャッシュで修正前のファイルが読まれ続け、計測コードが動かない</td><td>シークレットウィンドウで開いて、ソースに計測コードが入っているか</td></tr></tbody></table></div></div>
+<p>5は少し専門的です。</p>
+<p>計測コードをテーマのJavaScriptファイルに書き足した場合、修正したはずのファイルがサーバー側で一定期間保存（キャッシュ）されていて、訪問者には古いファイルが届き続けることがあります。</p>
+<p>ファイルの読み込みに更新日付の番号を付けるなどの対策が必要です。</p>
+<p>この記事のようにWPCodeで貼る方法なら、この問題は起きにくくなります。</p>
+<p>どのケースにも共通しているのは、<strong>「GA4が入っている」ことと「問い合わせを数えられている」ことは別だ</strong>という点です。</p>
+<p>そして、計測が始まる前の期間のデータは、あとから取り戻すことができません。</p>
+<div class="box"><p>「うちのホームページ、問い合わせをちゃんと数えられているかな？」と思ったら、無料診断をご利用ください。<br>GA4・Search Console・フォームの計測が正しく動いているかを確認し、直すべき点をお伝えします。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-11">自分でやる場合／任せたほうが早い場合</h2>
+<p>ここまでの手順は、WordPressの管理画面を触ったことがあれば、30分〜1時間ほどで終わる作業です。</p>
+<p>次の目安で判断してみてください。</p>
+<figure><img loading="lazy" width="1200" height="684" src="https://syncpiece.com/wp-content/uploads/sp002-judge.png" alt="自分でやる場合と任せたほうが早い場合の目安" /></figure>
+<p><strong>ご自身で進めやすいケース</strong></p>
+<ul>
+<li>フォームが1つだけで、Contact Form 7とSite KitなどのGA4プラグインを使っている</li>
+<li>WordPressにプラグインを追加する権限がある</li>
+<li>GA4の画面を開いて、リアルタイムレポートを見たことがある</li>
+</ul>
+<p><strong>任せたほうが早いケース</strong></p>
+<ul>
+<li>設定したのに、リアルタイムに何も出てこない（原因が上の5つのどれか、切り分けに時間がかかる）</li>
+<li>GTMで計測している、または誰がどの方法でGA4を入れたか分からない</li>
+<li>フォームが複数あり、種類ごとに件数を分けたい</li>
+<li>電話のタップや、LINEへのリンククリックもあわせて数えたい</li>
+<li>問い合わせの件数だけでなく、「どのページを見た人が問い合わせたか」まで知りたい</li>
+</ul>
+<p>原因を探すのに半日かかってしまうなら、その時間は本業に使ったほうがいい、というのが私たちの考えです。</p>
+<h2 id="rtoc-12">よくある質問</h2>
+<p><strong>Q. GTM（Googleタグマネージャー）を使っている場合は？</strong><br>A. GTMでGA4を入れている場合、サイトに <code>gtag</code> が用意されていないことがあり、上のコードは動きません。</p>
+<p>その場合は、<code>wpcf7mailsent</code> の合図をGTMに渡す（dataLayerに送る）設定をして、GTM側でGA4のイベントを作る方法になります。</p>
+<p>GTMの標準の「フォーム送信」トリガーでは、Contact Form 7の送信をうまく拾えないことが多いので注意してください。</p>
+<p><strong>Q. 送信後に完了ページへ移動させて、そのページの表示回数を数える方法ではだめ？</strong><br>A. その方法でも数えられます。ただし、完了ページのURLを直接開いた場合や、ページを再読み込みした場合にも数えられてしまう点と、完了ページへ移動させる設定（これもJavaScriptが必要です）が別に要る点に注意が必要です。</p>
+<p>今あるフォームの動きを変えずに数えたいなら、この記事の方法が手軽です。</p>
+<p><strong>Q. 問い合わせの件数と、届いたメールの数が合わない</strong><br>A. GA4は、広告ブロッカーを使っている人や、Cookieの利用に同意しなかった人のアクセスを記録できないことがあります。</p>
+<p>そのため、GA4の件数は実際より少なめに出るのが普通です。</p>
+<p>逆に、届いたメールより多い場合は、テスト送信が含まれていないか、メールが迷惑メールに振り分けられていないかを確認しましょう。</p>
+<p>メールが届かない問題は<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>で詳しく解説しています。</p>
+<h2 id="rtoc-13">まとめ</h2>
+<ul>
+<li>Contact Form 7は送信してもページが変わらないので、GA4を入れただけでは問い合わせを数えられない</li>
+<li>送信成功の合図（<code>wpcf7mailsent</code>）でGA4に <code>generate_lead</code> を送り、キーイベントに登録すれば数えられる</li>
+<li>テストはシークレットウィンドウで行う。設定したのに出ないときは、キーイベントの作り方・フォームの操作・フォームID・キャッシュを疑う</li>
+</ul>
+<div class="box"><p>札幌のWeb制作会社 Syncpiece株式会社 では、GA4・Search Console・問い合わせフォームの計測から、表示速度・問い合わせまでの導線まで、ホームページを無料で診断しています。<br>「問い合わせを数えられているか分からない」「設定したのに数字が出ない」という段階でも大丈夫です。<br>改善点をまとめてお伝えするので、ご自身で直していただくこともできます。</p>
+<p><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。<br><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a></p>
+<p>ホームページ制作のご相談はこちら → <a href="../service-web.html">https://syncpiece.com/webdesign?utm_source=column&amp;utm_medium=referral&amp;utm_campaign=SP-002</a></p></div>
+<h2 id="rtoc-14">次に読む記事</h2>
+<ul>
+<li><a href="1520.html">GA4でコンバージョン（キーイベント）が表示されないときの確認ポイント</a></li>
+<li><a href="1521.html">Contact Form 7のメールが届かない原因と対処法</a></li>
+<li><a href="1518.html">ホームページに問い合わせが来ない原因（全体のまとめ）</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1518.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1520.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

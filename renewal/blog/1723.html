@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Form 7「送信に失敗しました」の原因と直し方｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Contact Form 7「送信に失敗しました」の原因と直し方｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">Contact Form 7<span class="u-inline-block">「送信に失敗しました」の</span>原因と直し方</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-27">2026.11.27</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp015-eyecatch.png" alt="Contact Form 7「送信に失敗しました」の原因と直し方" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">「送信に失敗しました」は、枠の色で原因が分かる</a><ul><li><a href="#rtoc-2">赤とオレンジは、同じ文言が出る</a></li></ul></li>
+            <li><a href="#rtoc-3">送信のしくみと、止まる場所</a></li>
+            <li><a href="#rtoc-4">直す前にやっておくこと</a></li>
+            <li><a href="#rtoc-5">赤い枠：WordPressがメールを送り出せていない</a><ul><li><a href="#rtoc-6">フォーム編集画面の「設定エラー」を確認する</a></li><li><a href="#rtoc-7">SMTPプラグインのテストメールを送る</a></li><li><a href="#rtoc-8">サーバー側でメールが止まっていないか確認する</a></li></ul></li>
+            <li><a href="#rtoc-9">オレンジの枠：スパム対策が送信を止めている</a><ul><li><a href="#rtoc-10">Flamingoのスパムログで、どの対策かを見る</a></li><li><a href="#rtoc-11">reCAPTCHA・Turnstileが原因のとき</a></li></ul></li>
+            <li><a href="#rtoc-12">黄色の枠：入力チェックで止まっている</a></li>
+            <li><a href="#rtoc-13">何も出ない・くるくる回り続ける：JavaScriptかREST APIで止まっている</a><ul><li><a href="#rtoc-14">高速化・キャッシュのプラグインを一時的に止める</a></li><li><a href="#rtoc-15">セキュリティプラグイン・サーバーのWAFがREST APIを止めていないか</a></li><li><a href="#rtoc-16">テーマ・ほかのプラグインとの競合を切り分ける</a></li><li><a href="#rtoc-17">ブラウザの開発者ツールで当たりをつける</a></li></ul></li>
+            <li><a href="#rtoc-18">直したあとに確認すること</a></li>
+            <li><a href="#rtoc-19">自分で直せるケース／任せたほうが早いケース</a></li>
+            <li><a href="#rtoc-20">まとめ</a></li>
+            <li><a href="#rtoc-21">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「送信ボタンを押したら、赤い枠で『メッセージの送信に失敗しました』と出た」<br>「お客様から『フォームが送れない』と電話があった」<br>「ボタンの横で、くるくるが回ったまま何も起きない」</p>
+<p>WordPressの問い合わせフォームでよく使われる <strong>Contact Form 7</strong> は、送信がうまくいかなかったとき、送信ボタンの下に枠つきのメッセージを出します。<br>ところが、初期設定の文言はどれも似ていて、「失敗しました」と言われても、どこを直せばよいのか分かりにくいのが困りどころです。</p>
+<p>この記事では、札幌のWeb制作会社 Syncpiece株式会社が、次のことを解説します。</p>
+<ul>
+<li>エラーの<strong>枠の色</strong>と文言で、止まっている場所を見分ける方法</li>
+<li>赤・オレンジ・黄色、それぞれの原因と確認の順番</li>
+<li>何も出ない・回り続けるときの切り分け（高速化プラグイン、セキュリティ設定やWAF、プラグインの競合）</li>
+<li>直したあとに確かめること</li>
+</ul>
+<p><strong>先に結論</strong>です。<br>まず、エラーの<strong>枠の色</strong>を見てください。<br>赤はメールの送信、オレンジはスパム対策、黄色は入力のチェックで止まっています。<br>何も出ない・回り続けるときは、JavaScript（ブラウザで動くプログラム）か、送信の受け口になるREST APIが止められています。<br>原因を探している間にも問い合わせは止まっているので、フォームの近くに電話番号を出すなど、ほかの連絡手段を先に用意しておくと安心です。</p>
+<p>なお、「送信されました」と緑の枠が出るのにメールが届かない場合は、原因がまったく違います。<br>その場合は<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>をご覧ください。</p>
+<h2 id="rtoc-1">「送信に失敗しました」は、枠の色で原因が分かる</h2>
+<p>Contact Form 7は、送信の結果によって、メッセージを囲む枠の色を変えています。<br>プラグインの中のデザインの設定（CSS）で、次のように決まっています（出典：Contact Form 7のソースコード includes/css/styles.css <a target="_blank" rel="noopener" href="https://github.com/rocklobster-in/contact-form-7">https://github.com/rocklobster-in/contact-form-7</a> 、2026年11月25日確認）。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>画面の表示</th><th>枠の色</th><th>意味</th><th>見る場所</th></tr></thead><tbody><tr><td>「メッセージは送信されました」</td><td>緑</td><td>送信もメールの送り出しも成功</td><td>届かないなら<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a></td></tr><tr><td>「メッセージの送信に失敗しました」</td><td><strong>赤</strong></td><td>WordPressがメールを送り出せなかった</td><td>メールの設定・SMTP・サーバー</td></tr><tr><td>「メッセージの送信に失敗しました」</td><td><strong>オレンジ</strong></td><td>スパム対策のどれかが送信を止めた</td><td>reCAPTCHA・Turnstile・Akismet・禁止用語リスト</td></tr><tr><td>「入力内容に問題があります」</td><td><strong>黄色</strong></td><td>入力のチェックで止まった</td><td>必須の項目・入力の形式・同意のチェック</td></tr><tr><td>何も出ない／くるくるが回り続ける</td><td>なし</td><td>送信の処理そのものが動いていない</td><td>JavaScript・REST API・WAF・高速化プラグイン</td></tr><tr><td>ページが切り替わる・404になる</td><td>なし</td><td>JavaScriptが動かず、昔ながらの送信方法になっている</td><td>JavaScript・項目名</td></tr></tbody></table></div></div>
+<p>文言は、日本語で使っている場合の初期設定です（出典：WordPress翻訳 Contact Form 7 日本語 <a target="_blank" rel="noopener" href="https://translate.wordpress.org/projects/wp-plugins/contact-form-7/stable/ja/default/">https://translate.wordpress.org/projects/wp-plugins/contact-form-7/stable/ja/default/</a> 、2026年11月25日確認）。<br>実際には「メッセージの送信に失敗しました」のあとに「後でまたお試しください」が続きます。<br>フォーム編集画面の「メッセージ」タブで文言を変えている場合は、色で判断してください。</p>
+<figure><img loading="lazy" width="1200" height="876" src="https://syncpiece.com/wp-content/uploads/sp015-messages.png" alt="Contact Form 7の送信結果の表示。緑は成功、赤はメール送信の失敗、オレンジはスパム判定、黄色は入力エラー、何も出ないときはJavaScriptかREST APIの問題" /></figure>
+<h3 id="rtoc-2">赤とオレンジは、同じ文言が出る</h3>
+<p>いちばん紛らわしいのが、<strong>赤とオレンジの文言が同じ</strong>ことです。<br>Contact Form 7の公式FAQによると、メールの送信に失敗したときと、スパムと判定したときに、わざと同じ文言を使っています（出典：Contact Form 7「Why do you use the same message for mail failure and spam cases?」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/why-do-you-use-the-same-message-for-mail-failure-and-spam-cases/">https://contactform7.com/faq/why-do-you-use-the-same-message-for-mail-failure-and-spam-cases/</a> ）。<br>本当のスパム業者に「見抜いた」と教えないため、また誤判定された本物のお客様を怒らせないため、という理由です。</p>
+<p>公式FAQでも、赤い枠はメールサーバーの問題、オレンジの枠はスパムの疑い、と色で区別するよう案内されています（出典：Contact Form 7「After submitting the form, I get an error message stating &#8220;There was an error trying to send your message.&#8221;」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/after-submitting-the-form-i-get-an-error-message/">https://contactform7.com/faq/after-submitting-the-form-i-get-an-error-message/</a> ）。<br>文言だけを見て「メールの設定が悪い」と決めつけず、まず色を確かめてください。</p>
+<p>色が分かりにくいときは、フォーム編集画面の「メッセージ」タブで、「スパムと判定されたとき」の文言だけを少し変えておくと、テストのときに見分けがつきます。<br>たとえば「送信内容を確認できませんでした」のように変え、続けて電話番号などの別の連絡先を案内しておくと、お客様が困りにくくなります。</p>
+<h2 id="rtoc-3">送信のしくみと、止まる場所</h2>
+<p>原因の見当をつけるために、フォームの送信がどう流れているかを、ざっくり押さえておきます。</p>
+<ol>
+<li>お客様がブラウザで送信ボタンを押す</li>
+<li>Contact Form 7の<strong>JavaScript</strong>が、入力内容をサイトに送る</li>
+<li>受け口は、WordPressの <strong>REST API</strong>（外からデータを受け渡しするための窓口）</li>
+<li>WordPressの中で、入力のチェックとスパムの判定をする</li>
+<li>WordPressの<strong>メール送信の機能</strong>（<code>wp_mail()</code>）で、メールを送り出す</li>
+<li>サーバーやSMTP（メール送信専用のサーバー）が、メールを相手に配達する</li>
+</ol>
+<p>Contact Form 7は、バージョン4.8から、このREST APIを使って送信しています（出典：Contact Form 7「REST API is deactivated on my site. Can I use Contact Form 7?」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/rest-api-is-deactivated-on-my-site-can-i-use-contact-form-7/">https://contactform7.com/faq/rest-api-is-deactivated-on-my-site-can-i-use-contact-form-7/</a> ）。<br>受け口の住所は <code>https://自社のドメイン/wp-json/contact-form-7/v1/contact-forms/（フォームの番号）/feedback</code> です（出典：Contact Form 7のソースコード includes/rest-api.php）。</p>
+<p>どこで止まったかで、画面の表示が変わります。</p>
+<ul>
+<li>2〜3で止まる → 何も出ない、くるくるが回り続ける</li>
+<li>4で止まる → 黄色（入力のチェック）かオレンジ（スパムの判定）</li>
+<li>5で止まる → 赤</li>
+<li>6で止まる → 緑が出るのにメールが届かない（<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>の範囲）</li>
+</ul>
+<figure><img loading="lazy" width="1200" height="587" src="https://syncpiece.com/wp-content/uploads/sp015-route.png" alt="Contact Form 7の送信の流れ。ブラウザ、JavaScript、REST API、入力とスパムのチェック、メール送信、メールサーバーと、止まった場所ごとに出る表示" /></figure>
+<h2 id="rtoc-4">直す前にやっておくこと</h2>
+<p>原因探しを始める前に、次の3つを済ませておくと安全です。</p>
+<ul>
+<li><strong>ほかの連絡手段を出す</strong>：フォームの上に「送信できない場合はお電話ください」と電話番号を書いておく</li>
+<li><strong>Flamingo（フラミンゴ）を入れる</strong>：Contact Form 7の作者が作っているプラグインで、送信内容をWordPressの管理画面に保存します（詳しくは<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>）</li>
+<li><strong>変えたことをメモする</strong>：プラグインを止めた・設定を変えた順番と時刻を書いておく</li>
+</ul>
+<p>最後のメモは、意外と大事です。<br>切り分けでは、プラグインを止めたり戻したりをくり返すので、どこを元に戻せばよいか分からなくなるケースがよくあります。<br>作業の前に、サーバーの管理画面などでバックアップを取っておくと、さらに安心です。</p>
+<h2 id="rtoc-5">赤い枠：WordPressがメールを送り出せていない</h2>
+<p>赤い枠は、Contact Form 7が <code>wp_mail()</code> というWordPressのメール送信の機能でメールを送ろうとして、失敗したというサインです（出典：Contact Form 7「I get an error message with a red border」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/i-get-an-error-message-with-a-red-border-so-how-can-i-solve-this/">https://contactform7.com/faq/i-get-an-error-message-with-a-red-border-so-how-can-i-solve-this/</a> ）。<br>公式FAQは、原因はメールの設定の誤りやメールサーバーの不調などさまざまで、まず本当の理由を突き止める必要があると書いています。</p>
+<p>次の順で確認します。</p>
+<h3 id="rtoc-6">フォーム編集画面の「設定エラー」を確認する</h3>
+<p>WordPressの管理画面で「お問い合わせ」→「コンタクトフォーム」を開き、送れないフォームを編集します。<br>設定に問題があると、画面の上や「メール」タブの欄に、警告が表示されます。<br>これは Contact Form 7の「設定バリデーター」という機能で、フォームの動きには影響せず、ログインしている管理者にだけ見えます（出典：Contact Form 7「FAQ about configuration validator」 <a target="_blank" rel="noopener" href="https://contactform7.com/configuration-validator-faq/">https://contactform7.com/configuration-validator-faq/</a> ）。</p>
+<p>よく出るのは、次のような警告です。</p>
+<ul>
+<li>送信元のメールアドレスが、サイトのドメインに属していない（出典：Contact Form 7「Sender email address does not belong to the site domain.」 <a target="_blank" rel="noopener" href="https://contactform7.com/configuration-errors/email-not-in-site-domain/">https://contactform7.com/configuration-errors/email-not-in-site-domain/</a> ）</li>
+<li>メールアドレスの書き方が正しくない（名前とアドレスを並べるときに <code>&lt;&gt;</code> で囲んでいない、など）</li>
+<li>送信先や送信元に、空になることがある項目のタグを使っている</li>
+</ul>
+<p>送信元のアドレスは、サイトと同じドメインのアドレスにするのが基本です（出典：Contact Form 7「Best practice to set up mail」 <a target="_blank" rel="noopener" href="https://contactform7.com/best-practice-to-set-up-mail/">https://contactform7.com/best-practice-to-set-up-mail/</a> ）。<br>直し方は<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>の「送信元（From）のアドレス」で詳しく解説しています。</p>
+<h3 id="rtoc-7">SMTPプラグインのテストメールを送る</h3>
+<p>WP Mail SMTPなどの<strong>SMTPプラグイン</strong>を入れているサイトでは、そのプラグインの接続が切れていないかを確かめます。<br>プラグインの設定画面にある「テストメール」の機能で、1通送ってみてください。</p>
+<p>テストメールも失敗するなら、原因はContact Form 7ではなく、SMTPの接続です。<br>よくあるのは、次のようなケースです。</p>
+<ul>
+<li>メールアカウントのパスワードを変えたのに、プラグインの設定が古いまま</li>
+<li>メールサービスを乗り換えたのに、SMTPサーバーの名前やポート番号が前のまま</li>
+<li>Gmail・Microsoft 365などと連携している場合に、連携の許可が切れている</li>
+</ul>
+<p>逆に、SMTPプラグインを入れていないサイトでは、サーバーの簡易的な送信機能で送っています。<br>公式FAQでも、別のメールサーバー（SMTP）を使うことで解決する場合があると書かれています。<br>SMTPの設定のしかたは<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>をご覧ください。</p>
+<h3 id="rtoc-8">サーバー側でメールが止まっていないか確認する</h3>
+<p>設定に問題が見当たらないときは、サーバーの側でメールの送信が止まっている可能性があります。</p>
+<ul>
+<li>サーバー会社の障害・メンテナンスのお知らせが出ていないか</li>
+<li>送信数の上限を超えていないか（スパムに使われて大量に送っていると、上限にかかることがあります）</li>
+<li>サーバーの契約やドメインの更新が切れていないか</li>
+</ul>
+<p>公式FAQは、メールサーバーの問題は自分では直しにくいので、サーバー会社に連絡してエラーの記録（ログ）を見てもらうようすすめています。<br>問い合わせるときは、「Contact Form 7で送信すると赤い枠のエラーが出る」「試した日時」を伝えると、調べてもらいやすくなります。</p>
+<h2 id="rtoc-9">オレンジの枠：スパム対策が送信を止めている</h2>
+<p>オレンジの枠は、スパム対策のどれかが「怪しい送信」と判断して止めたというサインです（出典：Contact Form 7「Why do I get an error message with an orange border?」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/i-get-an-error-message-with-an-orange-border-even-though-i-dont-use-akismet/">https://contactform7.com/faq/i-get-an-error-message-with-an-orange-border-even-though-i-dont-use-akismet/</a> ）。<br>メールの設定は関係ないので、SMTPなどを触っても直りません。</p>
+<h3 id="rtoc-10">Flamingoのスパムログで、どの対策かを見る</h3>
+<p>Flamingoを入れていれば、止められた送信も「Flamingo」→「受信メッセージ」の<strong>スパム</strong>の一覧に残ります。<br>メッセージを開くと「スパムログ」に、どの対策が止めたかが書かれています（出典：Contact Form 7「Why is this message marked &#8220;Spam&#8221;?」 <a target="_blank" rel="noopener" href="https://contactform7.com/2019/05/31/why-is-this-message-marked-spam/">https://contactform7.com/2019/05/31/why-is-this-message-marked-spam/</a> ）。<br>この機能は、Contact Form 7 5.1.2以上・Flamingo 2.0以上で使えます。</p>
+<p>スパムログの読み方と、対策ごとの直し方は<a href="1686.html">「Contact Form 7のスパム対策まとめ」</a>で詳しく解説しています。</p>
+<h3 id="rtoc-11">reCAPTCHA・Turnstileが原因のとき</h3>
+<p>制作や保守のご相談でよく見かけるのが、reCAPTCHA（リキャプチャ）やCloudflare Turnstile（ターンスタイル）の設定が原因で、<strong>誰が送ってもオレンジになる</strong>ケースです。<br>次の点を確認してください。</p>
+<ul>
+<li>「お問い合わせ」→「インテグレーション」に保存したキーが、今のサイトのドメイン用のものか（ドメインを変えた・<code>www</code> のあり・なしを変えた、など）</li>
+<li>reCAPTCHAのキーが、v2用ではなくv3用のものか（Contact Form 7本体が対応しているのはv3です）</li>
+<li>reCAPTCHAやTurnstileのアカウント側で、サイトの登録を消していないか</li>
+</ul>
+<p>スパムログに「reCAPTCHA response token is empty」と出ているときは、reCAPTCHAのプログラムがページで正しく動いていない可能性があります。<br>公式FAQでは、多くの場合テーマの作りが原因で、たまにしか起きないなら気にしなくてよいとされています（出典：Contact Form 7「FAQ about reCAPTCHA v3」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq-about-recaptcha-v3/">https://contactform7.com/faq-about-recaptcha-v3/</a> ）。<br>本物の送信でも毎回起きるなら、次の章で説明する、JavaScriptの読み込みを遅らせる高速化の設定もあわせて疑ってください。</p>
+<h2 id="rtoc-12">黄色の枠：入力チェックで止まっている</h2>
+<p>黄色の枠で「入力内容に問題があります」と出たときは、送信は正しく動いています。<br>どこかの項目が、フォームのルールに合っていないだけです。<br>エラーのある項目の下に「入力してください」などの小さなメッセージが出ているので、そこを直して送り直します。</p>
+<p>それでも<strong>お客様から「送れない」と言われる</strong>ときは、フォームの作りに原因があることがあります。</p>
+<ul>
+<li>画面には出ていない、または見えにくい場所に、必須の項目が残っている</li>
+<li>「同意する」のチェックボックスが、スマホでは画面の外に出ていて気づかない</li>
+<li>電話番号の欄が、ハイフンや全角の数字を受け付けない形式になっている</li>
+<li>添付ファイルの大きさの上限が小さく、スマホの写真が送れない</li>
+</ul>
+<p>エラーの位置や文言を分かりやすくする方法は、<a href="1688.html">「問い合わせしやすいホームページとは？ボタン・フォームの直し方12項目」</a>の「エラーは『どこが・なぜ』をその場で伝える」でまとめています。<br>自分のスマホで、実際のお客様と同じように入力して送ってみると、気づきやすくなります。</p>
+<h2 id="rtoc-13">何も出ない・くるくる回り続ける：JavaScriptかREST APIで止まっている</h2>
+<p>送信ボタンを押しても何も表示されない、くるくるが回ったまま止まる、という場合は、送信の処理そのものが途中で止まっています。<br>公式FAQは、回り続ける場合の原因の多くは、ほかのプラグインやテーマとの競合だとしています（出典：Contact Form 7「The spinner icon shows up once I submit a form, but then nothing happens.」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/the-spinning-arrow-icon-shows-up-once-i-submit-a-form/">https://contactform7.com/faq/the-spinning-arrow-icon-shows-up-once-i-submit-a-form/</a> ）。</p>
+<p>また、送信のたびにページが切り替わる、送信後に「ページが見つかりません（404）」になる、という場合は、Contact Form 7のJavaScriptが動いていないサインです（出典：Contact Form 7「Why isn&#8217;t my AJAX contact form working correctly?」 <a target="_blank" rel="noopener" href="https://contactform7.com/why-isnt-my-ajax-contact-form-working-correctly/">https://contactform7.com/why-isnt-my-ajax-contact-form-working-correctly/</a> ／「My contact form always redirects to 404 error page after submission.」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/my-contact-form-always-redirects-to-404-error-page-after-submission/">https://contactform7.com/faq/my-contact-form-always-redirects-to-404-error-page-after-submission/</a> ）。</p>
+<p>手間の少ない順に、次のように確かめます。</p>
+<h3 id="rtoc-14">高速化・キャッシュのプラグインを一時的に止める</h3>
+<p>表示を速くするプラグイン（キャッシュ・最適化系）には、JavaScriptのファイルを<strong>1つにまとめる（結合）</strong>、<strong>読み込みを後回しにする（遅延）</strong>、といった機能があります。<br>これらがContact Form 7やreCAPTCHAのJavaScriptの動く順番を変えてしまい、送信が止まるケースがあります。</p>
+<ol>
+<li>高速化プラグインの設定で、JavaScriptの「結合」「遅延」「圧縮」をいったんオフにする</li>
+<li>プラグインのキャッシュを削除する（CDNやサーバーのキャッシュを使っている場合は、そちらも削除）</li>
+<li>シークレットウィンドウでフォームを開き、テスト送信する</li>
+</ol>
+<p>これで直るなら、高速化の設定が原因です。<br>多くの高速化プラグインには、特定のファイルやページを対象から外す設定があるので、Contact Form 7とreCAPTCHA（またはTurnstile）のファイルを外すか、問い合わせページだけ外して、オフにした機能を戻してください。<br>設定の名前はプラグインごとに違うので、プラグインの説明書で「除外」を探します。</p>
+<h3 id="rtoc-15">セキュリティプラグイン・サーバーのWAFがREST APIを止めていないか</h3>
+<p>セキュリティを強める目的で、<strong>REST APIを無効にする</strong>設定をしているサイトがあります。<br>この場合、Contact Form 7の受け口（REST API）も閉じられてしまいます。<br>公式FAQは、REST APIは今のWordPressの基本的な機能で、過去に見つかった安全上の問題は解決済みなので、無効化を見直すようすすめています（出典：Contact Form 7「REST API is deactivated on my site. Can I use Contact Form 7?」）。</p>
+<p>確認のしかたは次のとおりです。</p>
+<ul>
+<li>セキュリティプラグインの設定に「REST APIを無効化」「REST APIへのアクセスを制限」などの項目がないか見る</li>
+<li>項目がある場合は、無効化をやめるか、例外に <code>contact-form-7</code> を加えられないかを確認する</li>
+<li>ログアウトした状態のブラウザで <code>https://自社のドメイン/wp-json/</code> を開き、文字がずらっと並んだデータが表示されるか見る（エラーやアクセス拒否の画面が出るなら、REST APIが止められている可能性があります）</li>
+</ul>
+<p>もう1つ見落としやすいのが、レンタルサーバーの <strong>WAF（ウェブアプリケーションファイアウォール）</strong> です。<br>WAFは、攻撃に使われるような書き方の送信を、サーバーの入口で止める機能です。<br>たとえばエックスサーバーのマニュアルでは、WAFに検知されるとアクセスが拒否されエラーページが表示される、と説明されています（出典：エックスサーバー「WAF設定」 <a target="_blank" rel="noopener" href="https://www.xserver.ne.jp/manual/man_server_waf.php">https://www.xserver.ne.jp/manual/man_server_waf.php</a> ）。<br>問い合わせの本文にプログラムのような記号や、特定の言葉が並んでいると、本物の送信が止められることがあります（推測を含みます）。</p>
+<p>WAFが疑わしいときは、サーバーの管理画面でWAFのログ（記録）を確認するか、サーバー会社に「Contact Form 7の送信がWAFに止められていないか」を問い合わせます。<br>WAFを切るとサイトが攻撃を受けやすくなるので、<strong>全部オフにしたままにしない</strong>でください。<br>止められている項目だけを外し、エックスサーバーの場合は設定の反映に最大30分程度かかる点にも注意します。</p>
+<h3 id="rtoc-16">テーマ・ほかのプラグインとの競合を切り分ける</h3>
+<p>ここまでで直らなければ、テーマやほかのプラグインとの競合を疑います。<br>Contact Form 7の作者は、Contact Form 7以外のプラグインをすべて止め、テーマをWordPressの標準テーマ（「Twenty」で始まる名前の公式テーマ）に変えて試すようすすめています（出典：Contact Form 7「Why you are advised to deactivate plugins and switch to the default theme.」 <a target="_blank" rel="noopener" href="https://contactform7.com/2019/12/02/why-you-are-advised-to-deactivate-plugins-and-switch-to-the-default-theme/">https://contactform7.com/2019/12/02/why-you-are-advised-to-deactivate-plugins-and-switch-to-the-default-theme/</a> ）。</p>
+<ol>
+<li>バックアップを取る</li>
+<li>Contact Form 7以外のプラグインをすべて停止し、テーマを標準テーマに変えて送信する</li>
+<li>送れたら、プラグインを1つずつ有効に戻し、そのたびに送信を試す</li>
+<li>送れなくなったところで有効にしたものが、原因の候補</li>
+</ol>
+<p>本番のサイトで全部のプラグインを止めると、表示が崩れたり、ほかの機能が止まったりします。<br>サーバーに「ステージング（テスト用の複製サイト）」の機能があれば、そちらで試すのが安全です。<br>本番でしか試せないときは、アクセスの少ない時間帯に行い、終わったら必ず元に戻してください。</p>
+<h3 id="rtoc-17">ブラウザの開発者ツールで当たりをつける</h3>
+<p>パソコンのChromeやEdgeでは、ページの上で右クリック →「検証」を押すと、<strong>開発者ツール</strong>という画面が開きます。<br>少し専門的ですが、ここを見ると原因の当たりがつけやすくなります。</p>
+<ul>
+<li>「コンソール」タブに、赤い文字のエラーが出ていないか（JavaScriptが止まっているサイン）</li>
+<li>「ネットワーク」タブを開いたまま送信し、<code>feedback</code> という行の「ステータス」の数字を見る</li>
+</ul>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>feedbackの行の状態</th><th>考えられること</th></tr></thead><tbody><tr><td>行そのものが出ない</td><td>JavaScriptが動いていない（高速化プラグイン・テーマ・競合）</td></tr><tr><td>200</td><td>送信は届いている（色つきの枠の表示を確認）</td></tr><tr><td>401・403</td><td>セキュリティプラグインやWAFがREST APIを止めている</td></tr><tr><td>404</td><td>REST APIの住所が見つからない（パーマリンクの設定や、REST APIの無効化）</td></tr><tr><td>500</td><td>サーバーの中でエラーが起きている（プラグインの不具合など）</td></tr></tbody></table></div></div>
+<p>数字の意味は一般的な目安です。<br>ここで分かった数字と画面のスクリーンショットを、制作会社やサーバー会社に伝えると、原因を調べてもらいやすくなります。</p>
+<figure><img loading="lazy" width="1200" height="731" src="https://syncpiece.com/wp-content/uploads/sp015-flow.png" alt="Contact Form 7で何も出ない・回り続けるときの切り分けの順番。高速化プラグイン、セキュリティ設定とWAF、テーマとプラグインの競合、開発者ツール" /></figure>
+<h2 id="rtoc-18">直したあとに確認すること</h2>
+<p>原因を直したら、次の項目を<strong>本番のフォームで</strong>確かめます。</p>
+<ol>
+<li>スマホとパソコンの両方から送信して、緑の枠が出るか</li>
+<li>WordPressからログアウトした状態（シークレットウィンドウ）でも送れるか</li>
+<li>管理者宛てのメールと、自動返信メールが届くか</li>
+<li>Flamingoに1件残っているか</li>
+<li>GA4などで問い合わせの送信を数えている場合は、1件記録されたか（<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>）</li>
+<li>お礼ページ（サンクスページ）に移る設定の場合は、正しく移るか（<a href="1685.html">「Contact Form 7でサンクスページに移動させる方法」</a>）</li>
+</ol>
+<p>ログインしたままのブラウザでは、キャッシュが効かない・セキュリティの判定がゆるいなどの理由で、自分だけ送れてしまうことがあります。<br>お客様と同じ条件で試すために、2のログアウト状態での確認は省かないでください。</p>
+<figure><img loading="lazy" width="1200" height="657" src="https://syncpiece.com/wp-content/uploads/sp015-checklist.png" alt="Contact Form 7のエラーを直したあとに確認する6項目。スマホとパソコン、ログアウト状態、メール、Flamingo、GA4、お礼ページ" /></figure>
+<p>フォームが送れなかった期間がある場合は、その間に問い合わせようとしたお客様がいたかもしれません。<br>Flamingoのスパムの一覧や、電話の記録を見直して、連絡が取れる方には早めにご連絡するのがおすすめです。</p>
+<div class="box"><p><strong>「うちのフォーム、ちゃんと送れているかな？」と思ったら</strong><br>Syncpiece株式会社では、問い合わせフォームの送信テスト、エラーの原因の切り分け、メールが届くかどうか、GA4で問い合わせを数えられているかを含めて、ホームページを無料で診断しています。<br>URLだけでお申し込みいただけます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-19">自分で直せるケース／任せたほうが早いケース</h2>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>状況</th><th>おすすめ</th></tr></thead><tbody><tr><td>黄色の枠が出る</td><td><strong>自分で</strong>：エラーの出た項目を確認し、フォームの必須や形式を見直す</td></tr><tr><td>赤い枠で、フォーム編集画面に設定エラーの警告が出ている</td><td><strong>自分で</strong>：送信元を自社ドメインのアドレスに直す（<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>）</td></tr><tr><td>オレンジの枠で、reCAPTCHAやTurnstileのキーを最近変えた</td><td><strong>自分で</strong>：インテグレーションのキーとドメインを確認する</td></tr><tr><td>高速化プラグインを入れた・設定を変えた直後から送れない</td><td><strong>自分で</strong>：JavaScriptの結合・遅延をオフにして試す</td></tr><tr><td>赤い枠で、SMTPのテストメールも失敗する／SMTPの情報が分からない</td><td><strong>任せる</strong>：メールを管理している業者やサーバー会社の確認が必要</td></tr><tr><td>REST APIの無効化やWAFが原因らしい</td><td><strong>任せる</strong>：安全を保ったまま例外を設定する必要がある</td></tr><tr><td>プラグインを止めて切り分けたいが、テスト用のサイトがない</td><td><strong>任せる</strong>：本番で止めると表示や機能が崩れるおそれ</td></tr><tr><td>原因が分からないまま半日たった</td><td><strong>任せる</strong>：その間も問い合わせが止まっている</td></tr></tbody></table></div></div>
+<p>フォームのエラーは、<strong>直すまでの間、問い合わせが1件も届かない</strong>状態です。<br>原因の見当がつかないときは、電話番号を出して取りこぼしを防いだうえで、早めに専門家に相談するのが結果的に早道です。</p>
+<h2 id="rtoc-20">まとめ</h2>
+<ul>
+<li>「送信に失敗しました」は、まず<strong>枠の色</strong>を見る（赤＝メール送信、オレンジ＝スパム対策、黄色＝入力、何も出ない＝JavaScript・REST API）</li>
+<li>赤とオレンジは<strong>文言が同じ</strong>なので、色で区別するか、スパム判定の文言を変えておく</li>
+<li>何も出ないときは、<strong>高速化プラグイン → セキュリティ設定・WAF → テーマ・プラグインの競合</strong>の順に切り分け、直したらスマホ・パソコン・ログアウト状態で送信テストをする</li>
+</ul>
+<div class="box"><p><strong>フォームが送れないときは、お電話でもどうぞ</strong><br>札幌のWeb制作会社 Syncpiece株式会社では、問い合わせフォームの不具合の切り分けや点検、GA4・Search Consoleの設定まで、ホームページを無料で診断しています。</p>
+<p><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a><br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p>
+<p>これまでの制作例は <a href="../works.html">制作実績</a> をご覧ください。</p>
+<p>ホームページ制作・リニューアルについては［Web制作サービス］（<a href="../service-web.html">https://syncpiece.com/webdesign?utm_source=column&amp;utm_medium=referral&amp;utm_campaign=SP-015</a> ）をご覧ください。</p></div>
+<h2 id="rtoc-21">次に読む記事</h2>
+<ul>
+<li><a href="1521.html">Contact Form 7のメールが届かない原因と直し方（「送信されました」と出るのに届かない方へ）</a></li>
+<li><a href="1686.html">Contact Form 7のスパム対策まとめ（オレンジの枠が出る、スパムログの読み方を知りたい方へ）</a></li>
+<li><a href="1519.html">Contact Form 7の問い合わせをGA4で計測する方法（直したあと、送信を数えて見守りたい方へ）</a></li>
+<li><a href="1685.html">Contact Form 7のサンクスページの作り方</a></li>
+<li><a href="1688.html">問い合わせしやすいホームページとは？（入力エラーで送れない人を減らしたい方へ）</a></li>
+<li><a href="1518.html">ホームページに問い合わせが来ない原因（フォーム以外の原因も含めて全体を確認したい方へ）</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1717.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <span></span>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

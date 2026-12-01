@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【横スクロール】Wixでスクロールと連動したアニメーションを実装する方法｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="【横スクロール】Wixでスクロールと連動したアニメーションを実装する方法｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">【横スクロール】Wixでスクロールと連動したアニメーションを実装する方法</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2024-07-10">2024.07.10</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/title0710.png" alt="" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">横スクロールについて</a></li>
+            <li><a href="#rtoc-2">横スクロール実装手順</a><ul><li><a href="#rtoc-3">スクロール余白の設定</a></li><li><a href="#rtoc-4">横スクロール要素の作成</a></li><li><a href="#rtoc-5">トリガーの設定</a></li></ul></li>
+            <li><a href="#rtoc-6">まとめ</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>スクロールと連動したアニメーションはダイナミックなデザインを実現することができ、サイトに訪問したユーザーに大きな印象を与えることができます。</p>
+<p>これまでWixではスクロールと連動したアニメーションの設定が難しかったのですが、スクロールアニメーションが追加されたことにより、アイディア次第でさまざまなことが実現可能となりました！</p>
+<p>そこで今回は、デザイン性の高い海外風のホームページや、ギャラリーサイトなどでよく使用されている横方向スクロールの実装について解説していきたいと思います！</p>
+<h2 id="rtoc-1">横スクロールについて</h2>
+<p>横スクロールと言われてもイメージがわかない方のために、コードで実装した例を見ていきます。</p>
+<p><a target="_blank" rel="noopener" href="https://codepen.io/ulziqjks-the-sans/full/jOjErwQ" title="横スクロールのサンプル"><strong>👉【横スクロールのサンプル】</strong></a></p>
+<p>これまでノーコードツールのWixでは、スクロールアニメーションの機能がなかったため実装ができず、カスタムコードでもスクロールの制御に制限がありました。</p>
+<p>よくスクロールバーをマウス操作し、横方向にはみ出た要素を表示させるなどの方法が紹介されていますが、今回はスクロールに連動した動きの設定になります。</p>
+<p>下記の図は後ほど解説する設定方法の構造図になります。</p>
+<p>「表示領域」はパソコンの画面上に表示されるエリアを指しています。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/8cf42190d03791fa0ec9ed1c2685d720-1.png" alt="" /></figure>
+<p>簡単に言うと通常縦スクロールで進める要素の上に、横スクロールの要素がスライドしていくといったイメージです。</p>
+<p>なんとなくこういった動きになるんだな、というイメージが掴めたら、実際に手順について見ていきましょう！</p>
+<h2 id="rtoc-2">横スクロール実装手順</h2>
+<p>今回はWixSTUDIOを使用していくので、まずはエディターを開いておきます。</p>
+<h3 id="rtoc-3">スクロール余白の設定</h3>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/15.png" alt="" /></figure>
+<p>①右側のメニューバーの「レイアウト」から「高度なCSSグリッド」を適用します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/16.png" alt="" /></figure>
+<p>②「適用する」ボタンを選択します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/17.png" alt="" /></figure>
+<p>③列と行の数を指定することができるようになります。</p>
+<p>今回は横スクロールの要素を３画面分作成していく（スライドさせていく）ので、行を追加して３画面分のスクロール余白を用意しておきます。</p>
+<p>「３画面分となると３行？」と思う方もいらっしゃるかと思いますが、３行だと最後の要素が画面上に収まる前に通りすぎてしまうため、今回は多めに４行としておきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/18.png" alt="" /></figure>
+<p>④グリッド幅を揃えていきます。</p>
+<p>それぞれをパソコン画面の表示領域いっぱいの高さにしていきたいので「Min/Max」となっている単位を「ビューポート高さ（vh）」に変更します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/19.png" alt="" /></figure>
+<p>⑤４行すべて「100vh」に揃えます。</p>
+<h3 id="rtoc-4">横スクロール要素の作成</h3>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/20.png" alt="" /></figure>
+<p>⑥「レイアウトツール」から「フレックスボックス」を選択します。</p>
+<p>（リピーターを使用しても動作に問題はありませんが、今回はそれぞれ中身をデザインしていきたいので、フレックスボックスを使用していきます。）</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/21.png" alt="" /></figure>
+<p>⑦グリッドの１行目にフレックスボックスを左上に設置します。</p>
+<p>マウス操作でもよいですが、右のメニューバーから要素の配置も可能です。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/22.png" alt="" /></figure>
+<p>⑧フレックスボックスの高さが「100vh」になるよう、下線まで引き延ばします。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/23.png" alt="" /></figure>
+<p>⑨フレックスボックスの横幅を変更します。</p>
+<p>単位を「vw」に変更し、画面３つ分なので「300vw」と入力します。</p>
+<p>（この時、ボックスの中の「アイテム」の横幅ではなく「フレックスボックス」自体の幅を300vwとしてください。）</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/24.png" alt="" /></figure>
+<p>⑩オーバーフローコンテンツを非表示にしておきます。</p>
+<p>⑪「配置」から配置タイプを「スティッキー」に変更します。</p>
+<h3 id="rtoc-5">トリガーの設定</h3>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/25.png" alt="" /></figure>
+<p>⑫「コンテナ」から「空のコンテナ」を選択し、グリッド２行目に配置します。</p>
+<p>このコンテナがスクロールアニメーションの「トリガー」になります。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/26.png" alt="" /></figure>
+<p>⑬わかりやすくコンテナの名称をトリガーに設定してみました。</p>
+<p>「レイヤー」の重なり順を見た時に、トリガー（コンテナ）がフレックスボックスより上に来ている場合、上手く動作しないので後ろに移動させておきます。</p>
+<p>⑭トリガー（コンテナ）の右上の矢印をクリックすると全画面表示になります。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/27.png" alt="" /></figure>
+<p>⑮トリガー（コンテナ）を選択した状態で、メニューバー右上のカミナリマークを選択します。</p>
+<p>⑯アニメーション設定画面が表示されるので「スクロール」という項目から「追加」をしていきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/28.png" alt="" /></figure>
+<p>⑰アニメーションを適応させたいのはフレックスボックスなので、「アニメーション要素」をフレックスボックスに変更します。</p>
+<p>⑱「アニメーションパス」を「デザインを起点に」にします。</p>
+<p>⑲今回使用するアニメーションは「ムーブ」です。</p>
+<p>⑳「アニメーションを調整」を選択します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/29.png" alt="" /></figure>
+<p>㉑今回は左へスクロールしていきたいので「270°」に設定します。</p>
+<p>㉒横スクロール要素の１画面分は初めから表示されているので、2枚目、3枚目分を動かすために距離は「200vw」とします。</p>
+<p>㉓アニメーション領域は「0％から100％」となるようにします。</p>
+<p>設定は以上で完了となります！</p>
+<p><a target="_blank" rel="noopener" href="https://ueda127.wixstudio.io/template-test/blank-7" title="デモサイトはこちらからご確認いただけます。"><strong>👉【作成したデモサイトはこちらからご確認いただけます。】</strong></a></p>
+<h2 id="rtoc-6">まとめ</h2>
+<p>今回はWixSTUDIOのスクロールアニメーションを活用して、横スクロールの実装方法を解説していきました。</p>
+<p>Wixに既に備わっているアニメーションの機能だけでも、アイディア次第でダイナミックなサイトを作成することができるので、ノーコードツールの進化を強く感じます！</p>
+<p>本記事では一部のセクションを横方向にする例をご紹介していきましたが、すべてのページを横方向で進めていくサイト構成でも面白いものが作れそうですね。</p>
+<p>Syncpiece株式会社ではWeb制作やSEO対策の支援も行っております。</p>
+<p>詳細は下記バナーから実績ページにてご確認ください。</p>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1246.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1307.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4キーイベントの確認方法｜設定できているか3段階でチェック｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="GA4キーイベントの確認方法｜設定できているか3段階でチェック｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">GA4キーイベントの確認方法<span class="u-hidden">｜</span><br>設定できているか3段階でチェック</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-20">2026.11.20</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp010-eyecatch.png" alt="GA4キーイベントの確認方法｜設定できているか3段階でチェック" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">GA4のキーイベントとは</a><ul><li><a href="#rtoc-2">2024年3月に「コンバージョン」から名前が変わった</a></li><li><a href="#rtoc-3">Google広告の「コンバージョン」とは別のもの</a></li></ul></li>
+            <li><a href="#rtoc-4">GA4キーイベントの設定方法</a><ul><li><a href="#rtoc-5">すでに届いているイベントに星を付ける</a></li><li><a href="#rtoc-6">まだ発生していないイベントを先に登録する</a></li><li><a href="#rtoc-7">設定する前に知っておきたい3つのルール</a></li></ul></li>
+            <li><a href="#rtoc-8">GA4キーイベントの確認方法は3段階</a><ul><li><a href="#rtoc-9">段階1 設定されているか：管理画面の一覧で見る</a></li><li><a href="#rtoc-10">段階2 発生しているか：リアルタイムとDebugViewで見る</a></li><li><a href="#rtoc-11">段階3 数えられているか：レポートと探索で見る</a></li></ul></li>
+            <li><a href="#rtoc-12">確認のときに気をつけたい二重計測</a></li>
+            <li><a href="#rtoc-13">確認しても数字が出ないときは</a></li>
+            <li><a href="#rtoc-14">自分で確認する？任せる？の分け方</a></li>
+            <li><a href="#rtoc-15">まとめ</a></li>
+            <li><a href="#rtoc-16">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「問い合わせをGA4のキーイベントに設定したけれど、本当にこれで数えられているのか分からない」<br>「キーイベントの画面はどこにあって、何を見れば『できている』と言えるのか知りたい」</p>
+<p>GA4は画面の名前がよく変わるので、古い解説記事のとおりに探しても見つからないことがありますよね。</p>
+<p>先に結論をお伝えします。</p>
+<p><strong>GA4のキーイベントは、「設定されているか」「発生しているか」「数えられているか」の3段階に分けて確認します。</strong><br>1つ目は管理画面の一覧、2つ目はリアルタイムとDebugView、3つ目はレポートと探索で見ます。<br>3つ目だけは反映に時間がかかるので、設定した当日に0でもあわてる必要はありません。</p>
+<p>この記事では、キーイベントとは何か、設定方法、そして3段階の確認方法を、GA4公式ヘルプの説明に沿って順番にまとめました。<br>「設定したのに数字が出ない」という方は、原因を11個まとめた<a href="1520.html">「GA4でコンバージョンが表示されない原因11個と確認する順番」</a>もあわせてご覧ください。</p>
+<figure><img loading="lazy" width="1200" height="697" src="https://syncpiece.com/wp-content/uploads/sp010-three-steps.png" alt="GA4キーイベントの確認方法は3段階" /></figure>
+<h2 id="rtoc-1">GA4のキーイベントとは</h2>
+<p>キーイベントとは、GA4で集めているイベントのうち、<strong>会社の成果にとって特に大事な行動</strong>に印を付けたものです。<br>中小企業のホームページなら、問い合わせフォームの送信、資料請求、電話ボタンのタップなどが当てはまります。</p>
+<p>GA4は、ページの表示やスクロールなど、たくさんのイベントを自動で記録しています。<br>その中から「これが成果です」とGA4に教えるのが、キーイベントの設定です。</p>
+<h3 id="rtoc-2">2024年3月に「コンバージョン」から名前が変わった</h3>
+<p>GA4では2024年3月から、それまでの「コンバージョン」が <strong>「キーイベント」</strong> という名前に変わりました。<br>設定済みのものは名前が変わっただけなので、作り直す必要はありません。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://webtan.impress.co.jp/n/2024/03/25/46732">Google アナリティクス4の「コンバージョン」は「キーイベント」に名称変更（Web担当者Forum、2024-03-25）</a></li>
+<li>公式の説明：<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/13965727?hl=ja">［GA4］イベントとキーイベント（Google アナリティクス ヘルプ）</a></li>
+</ul>
+<h3 id="rtoc-3">Google広告の「コンバージョン」とは別のもの</h3>
+<p>名前が変わったのは、GA4の「コンバージョン」とGoogle広告の「コンバージョン」で数え方が違い、数字がそろわなかったためです（上記の公式ヘルプより）。<br>いまは次のように呼び分けられています。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>呼び方</th><th>使う場所</th><th>意味</th></tr></thead><tbody><tr><td>キーイベント</td><td>GA4</td><td>会社の成果として大事な行動（問い合わせなど）</td></tr><tr><td>コンバージョン</td><td>Google広告（GA4の広告関連の画面を含む）</td><td>広告の効果を測ったり、入札の最適化に使ったりする行動</td></tr></tbody></table></div></div>
+<p>Google広告を使っていない会社は、「GA4ではキーイベント」とだけ覚えておけば大丈夫です。<br>広告を使っている場合は、GA4のキーイベントをもとにGoogle広告のコンバージョンを作ります（Google広告とのリンクが必要です）。</p>
+<h2 id="rtoc-4">GA4キーイベントの設定方法</h2>
+<p>キーイベントの設定方法は、そのイベントが<strong>すでにGA4に届いているか</strong>で2通りに分かれます。<br>どちらも、プロパティの編集者以上の権限が必要です（公式ヘルプでは、手順によって「編集者以上」「マーケティング担当者以上」と書かれています）。</p>
+<figure><img loading="lazy" width="1200" height="707" src="https://syncpiece.com/wp-content/uploads/sp010-setup.png" alt="GA4キーイベントの設定方法は2通り" /></figure>
+<h3 id="rtoc-5">すでに届いているイベントに星を付ける</h3>
+<p>問い合わせのイベント（例：<code>generate_lead</code>）がすでにGA4に届いている場合は、星を付けるだけです。</p>
+<ol>
+<li>GA4の <strong>管理</strong> を開く</li>
+<li>「データの表示」の <strong>イベント</strong> をクリックする</li>
+<li>「最近のイベント」の一覧、または右側の検索で、問い合わせのイベントを探す</li>
+<li>イベント名の横の <strong>星のアイコン</strong> をクリックする</li>
+</ol>
+<p>「最近のイベント」の一覧に出てくるのは、GA4が処理を終えたイベントだけです。<br>送り始めたばかりのイベントは、まだ一覧に出ていないことがあります。<br>その場合は、次の「先に登録する」方法を使います。</p>
+<h3 id="rtoc-6">まだ発生していないイベントを先に登録する</h3>
+<p>計測コードをこれから入れる場合や、まだ1件も問い合わせが来ていない場合は、イベント名を先に登録しておけます。</p>
+<ol>
+<li><strong>管理</strong> →「データの表示」→ <strong>イベント</strong> を開く</li>
+<li><strong>「＋ イベントを作成」</strong> をクリックする（ボタンが出ない場合は、権限が足りません）</li>
+<li>イベント名を入力し、<strong>「キーイベントとしてマークを付ける」</strong> をオンにする</li>
+<li>必要に応じて、デフォルトのキーイベント値とカウント方法を選ぶ</li>
+<li><strong>作成</strong> をクリックする</li>
+</ol>
+<p>イベント名は、サイトから送っている名前と<strong>1文字も違わないように</strong>入力してください。<br><code>generate_lead</code> と <code>Generate_Lead</code> は、GA4では別のイベントとして扱われます。<br>先に登録しておけば、そのイベントが届いた時点からキーイベントとして数えられます。</p>
+<p>なお、イベントを作る画面には「コードなしで作成」と「コードを使用して作成」があります。<br>サイトからイベントを送っている場合は「コードを使用して作成」です。<br>選び方の注意は<a href="1520.html">「GA4でコンバージョンが表示されない原因11個と確認する順番」</a>の原因8で詳しく書いています。</p>
+<p>出典：<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/13128484?hl=ja">［GA4］イベントにキーイベントとしてマークを付ける（Google アナリティクス ヘルプ）</a><br><mark>【要確認：公開前に実際の管理画面で、ボタン名（「＋ イベントを作成」など）が上記のとおりか確認する】</mark></p>
+<h3 id="rtoc-7">設定する前に知っておきたい3つのルール</h3>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>ルール</th><th>内容</th></tr></thead><tbody><tr><td><strong>上限は30個</strong></td><td>キーイベントにできるのは、標準のプロパティで最大30個です（有料版のアナリティクス360は50個）。中小企業のサイトで足りなくなることはまずありませんが、思いつくものに全部星を付けるのはおすすめしません</td></tr><tr><td><strong>過去の分には遡らない</strong></td><td>キーイベントの印は、付けた時点から後のデータにだけ効きます。昨日までの問い合わせを、さかのぼってキーイベントとして数えることはできません</td></tr><tr><td><strong>カウント方法は2種類</strong></td><td>「イベントごとに1回」（推奨）と「セッションごとに1回」（従来版）があります。変えても、変える前のデータには反映されません</td></tr></tbody></table></div></div>
+<p>「過去に遡らない」は特に大事です。<br>キーイベントの設定が遅れた期間は、あとから取り戻せません。<br>計測の準備ができたら、早めに星を付けておきましょう。</p>
+<p>出典：<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/13128484?hl=ja">［GA4］イベントにキーイベントとしてマークを付ける</a>、<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/13366706?hl=ja">［GA4］キーイベントのカウント方法を変更する</a>（いずれもGoogle アナリティクス ヘルプ）</p>
+<h2 id="rtoc-8">GA4キーイベントの確認方法は3段階</h2>
+<p>設定が終わったら、確認です。<br>「設定されているか」「発生しているか」「数えられているか」の順に見ていきます。<br>どの段階で止まっているかが分かれば、直す場所もはっきりします。</p>
+<h3 id="rtoc-9">段階1 設定されているか：管理画面の一覧で見る</h3>
+<p>まず、キーイベントとして登録されているかを確認します。</p>
+<ol>
+<li><strong>管理</strong> →「データの表示」→ <strong>イベント</strong> を開く</li>
+<li><strong>「キーイベント」</strong> のタブを開く</li>
+<li>問い合わせのイベント名が一覧にあるかを見る</li>
+</ol>
+<p>ここで見るポイントは3つです。</p>
+<ul>
+<li>イベント名が、サイトから送っている名前と完全に同じか</li>
+<li>同じ意味のイベントが2つ以上並んでいないか（例：<code>form_submit</code> と <code>generate_lead</code> の両方）</li>
+<li>カウント方法が、意図したほうになっているか（行の右端のメニュー →「カウント方法を変更」で確認できます）</li>
+</ul>
+<p>一覧になければ、上の「設定方法」に戻って星を付けてください。</p>
+<p><mark>【要確認：ここにスクショ（sp010-ga4-events-keyevent.png）／撮るもの：GA4の「管理 → データの表示 → イベント」の「キーイベント」タブで、問い合わせのイベント（generate_lead など）が一覧に入っている画面。プロパティ名・測定IDはぼかす】</mark></p>
+<h3 id="rtoc-10">段階2 発生しているか：リアルタイムとDebugViewで見る</h3>
+<p>次に、イベントが実際にGA4に届いているかを確かめます。<br>問い合わせフォームからテスト送信して、すぐに見られるのがこの段階です。</p>
+<p><strong>リアルタイムで見る</strong></p>
+<ol>
+<li>問い合わせフォームからテスト送信する</li>
+<li>GA4の <strong>レポート → リアルタイム</strong> を開く</li>
+<li>「イベント数（イベント名）」と「キーイベント数（イベント名）」のカードに、問い合わせのイベントが出るか見る</li>
+</ol>
+<p>公式ヘルプでは、リアルタイムにはイベントが発生してから数分で反映されるとされています。<br>イベント数のカードには出るのに、キーイベントのカードに出ない場合は、段階1の登録（星）を見直してください。</p>
+<p><mark>【要確認：ここにスクショ（sp010-ga4-realtime-keyevent.png）／撮るもの：GA4の「レポート → リアルタイム」で、キーイベントのカードに問い合わせのイベントが出ている画面。シークレットウィンドウでテスト送信した直後に撮る。ユーザー情報はぼかす】</mark></p>
+<p><strong>DebugViewで見る</strong></p>
+<p>もっと細かく見たいときは、<strong>管理 →「データの表示」→ DebugView</strong> を使います。<br>DebugViewには、「デバッグモード」を有効にしたアクセスだけが、1件ずつ時系列で表示されます。<br>デバッグモードは、Googleのタグアシスタント（tagassistant.google.com）で自分のサイトを開くと有効になります。</p>
+<p>イベントを1件ずつ見られるので、<strong>1回の送信でイベントが2回届いていないか</strong>（二重計測）を確かめるのにも向いています。</p>
+<p>出典：<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/7201382?hl=ja">［GA4］DebugView でイベントを確認する（Google アナリティクス ヘルプ）</a></p>
+<p>テスト送信するときは、管理画面にログインしたままのブラウザや、社内の回線を避けてください。<br>設定によっては計測から外され、ちゃんと動いているのに「届いていない」と見えてしまいます。<br>注意点は<a href="1520.html">「GA4でコンバージョンが表示されない原因11個と確認する順番」</a>の「テストするときの3つの注意」にまとめています。</p>
+<h3 id="rtoc-11">段階3 数えられているか：レポートと探索で見る</h3>
+<p>最後に、普段見るレポートでキーイベントとして数えられているかを確認します。<br>この段階だけは、<strong>すぐには結果が出ません</strong>。</p>
+<p>公式ヘルプでは、キーイベントが標準のレポートに表示されるまで最大24時間かかるとされています。<br>データの処理全体では24〜48時間ほどかかることがあると言われるので、<strong>設定やテスト送信から2日たってから</strong>見るのが確実です。</p>
+<p><strong>レポートで見る</strong></p>
+<ul>
+<li><strong>レポート → 集客 → トラフィック獲得</strong> の表で、「キーイベント」の列を見る</li>
+<li>列の見出しのプルダウンで、問い合わせのイベントだけに絞り込める</li>
+</ul>
+<p>「どの流入元から問い合わせが来たか」が分かるのが、この画面の良いところです。<br><mark>【要確認：公開前に、2026-11時点のレポート名・列名（「トラフィック獲得」「キーイベント」）が画面と一致しているか確認する】</mark></p>
+<p><strong>探索で見る</strong></p>
+<ol>
+<li><strong>探索 → 自由形式</strong> を開く</li>
+<li>ディメンションに「イベント名」、指標に「キーイベント」を追加する</li>
+<li>期間を、キーイベントに設定した日以降にして、問い合わせのイベントの数を見る</li>
+</ol>
+<p>フォームの管理画面やメールで受け取った問い合わせの件数と比べてみてください。<br>GA4の数がメールより<strong>少ない</strong>のは、広告ブロッカーやCookieの同意の影響があるので、ある程度は自然です。<br>反対に、GA4の数がメールより<strong>多い</strong>場合は、次の二重計測を疑ってください。</p>
+<figure><img loading="lazy" width="1200" height="680" src="https://syncpiece.com/wp-content/uploads/sp010-timing.png" alt="GA4キーイベントの確認場所ごとの反映タイミング" /></figure>
+<h2 id="rtoc-12">確認のときに気をつけたい二重計測</h2>
+<p>二重計測とは、<strong>1回の問い合わせが2件以上として数えられてしまう</strong>状態です。<br>数字が多く出るので、「うまくいっている」と見落としやすいのが困ったところです。</p>
+<figure><img loading="lazy" width="1200" height="780" src="https://syncpiece.com/wp-content/uploads/sp010-double.png" alt="GA4キーイベントの二重計測のよくある形" /></figure>
+<p>よくあるのは、次のような形です。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>よくある形</th><th>何が起きるか</th><th>確認する場所</th></tr></thead><tbody><tr><td>拡張計測の <code>form_submit</code> と、自分で送る <code>generate_lead</code> の両方に星を付けている</td><td>1回の送信が、2つのキーイベントとして数えられる</td><td>段階1のキーイベントの一覧</td></tr><tr><td>プラグイン（Site Kitなど）と、手で貼ったコードやGTMの両方から同じイベントを送っている</td><td>同じイベントが2回届く</td><td>段階2のDebugView</td></tr><tr><td>フォームを送ったあとの画面を再読み込みすると、もう一度イベントが送られる作りになっている</td><td>テストのたびに件数が増える</td><td>段階2のリアルタイム</td></tr></tbody></table></div></div>
+<p>キーイベントにするのは、<strong>1つの問い合わせにつき1つのイベント</strong>にしておくのが基本です。<br>特にContact Form 7のように送信後にページが切り替わらないフォームでは、拡張計測の「フォームの操作」は送信に成功していなくても数えられることがあります。<br>問い合わせの計測には、送信成功時だけ送るイベントを使うのがおすすめです。<br>Contact Form 7での設定手順は<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>で詳しく解説しています。</p>
+<h2 id="rtoc-13">確認しても数字が出ないときは</h2>
+<p>3段階のどこかで止まってしまったら、止まった段階によって原因の見当がつきます。</p>
+<ul>
+<li>段階1で一覧にない：星の付け忘れ、またはイベント名の打ち間違い</li>
+<li>段階2で何も出ない：計測コード・フォーム・テストのしかたなど、サイト側の問題</li>
+<li>段階2では出るのに段階3で出ない：反映待ち、またはキーイベントにした日より前の期間を見ている</li>
+</ul>
+<p>原因ごとの確かめ方と直し方は、<a href="1520.html">「GA4でコンバージョンが表示されない原因11個と確認する順番」</a>で11個に分けて、確認する順番どおりにまとめています。</p>
+<div class="box"><p><strong>「これで合っているのか」を確かめたいなら、無料で診断します</strong><br>GA4のキーイベント・Search Console・問い合わせフォームの計測が正しく動いているか、札幌のWeb制作会社 Syncpiece株式会社がまとめて確認し、直すべき点をお伝えします。<br>URLだけでお申し込みいただけます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-14">自分で確認する？任せる？の分け方</h2>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>状況</th><th>おすすめ</th></tr></thead><tbody><tr><td>問い合わせのイベントが1つで、リアルタイムに出ている</td><td><strong>自分で確認できます</strong>。星を付けて、2日後にレポートを見てください</td></tr><tr><td>GA4の管理画面を触ったことがあり、30分ほど時間が取れる</td><td><strong>自分で確認できます</strong>。この記事の3段階を順番に見てください</td></tr><tr><td>リアルタイムにも何も出ない</td><td>計測コードやフォームの問題です。原因を探すのに時間がかかることもあるので、<strong>任せたほうが早い</strong>です</td></tr><tr><td>GA4の数とメールの問い合わせ数が大きく合わない</td><td>二重計測や設定の重なりを、DebugViewで1つずつ見る必要があります。<strong>任せたほうが確実</strong>です</td></tr><tr><td>フォームが複数あり、種類ごとに分けて数えたい</td><td>イベントの設計が必要です。<strong>任せたほうが確実</strong>です</td></tr></tbody></table></div></div>
+<p>キーイベントは、設定しただけでは成果になりません。<br>「どのページ・どの流入元から問い合わせが来たか」が分かって、はじめてホームページを改善できます。<br>改善の進め方は<a href="1522.html">「ホームページ改善のポイントは「順番」」</a>もご覧ください。</p>
+<h2 id="rtoc-15">まとめ</h2>
+<ul>
+<li>キーイベントは2024年3月に「コンバージョン」から名前が変わったもの。Google広告側は引き続き「コンバージョン」</li>
+<li>確認は「設定されているか（管理画面の一覧）」「発生しているか（リアルタイム・DebugView）」「数えられているか（レポート・探索）」の3段階</li>
+<li>レポートへの反映には時間がかかり、印を付ける前の過去分には遡らない。数字が多すぎるときは二重計測を疑う</li>
+</ul>
+<div class="box"><p><strong>GA4の設定、まとめて確認しませんか？</strong><br>札幌のWeb制作会社 Syncpiece株式会社では、GA4・Search Console・Googleマップの設定から、表示速度・問い合わせ導線まで、ホームページを無料で診断しています。<br>改善点をまとめてお伝えするので、ご自身で直していただくこともできます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a><br>ホームページ制作について詳しく → <a href="../service-web.html">https://syncpiece.com/webdesign?utm_source=column&amp;utm_medium=referral&amp;utm_campaign=SP-010</a></p></div>
+<p><mark>【要確認：ここにスクショ（sp010-report-sample.png）／撮るもの：無料診断レポートの見本（社名・URL・数字をぼかしたもの）、または制作実績のスクリーンショット】</mark></p>
+<h2 id="rtoc-16">次に読む記事</h2>
+<ul>
+<li><a href="1520.html">GA4でコンバージョンが表示されない原因11個と確認する順番</a></li>
+<li><a href="1519.html">Contact Form 7の問い合わせをGA4で計測する方法</a></li>
+<li><a href="1522.html">ホームページの改善ポイント</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1687.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1706.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

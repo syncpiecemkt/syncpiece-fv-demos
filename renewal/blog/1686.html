@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Form 7のスパム対策まとめ｜止め方と誤判定の確認手順｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Contact Form 7のスパム対策まとめ｜止め方と誤判定の確認手順｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">Contact Form 7のスパム対策まとめ<span class="u-hidden">｜</span><br>止め方と誤判定の確認手順</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-20">2026.11.20</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp007-eyecatch.png" alt="Contact Form 7のスパム対策まとめ" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">Contact Form 7のスパム対策は「組み合わせ」が基本</a></li>
+            <li><a href="#rtoc-2">まず確認：Contact Form 7を最新版にする</a></li>
+            <li><a href="#rtoc-3">Cloudflare Turnstileを設定する（無料・公式のおすすめ）</a></li>
+            <li><a href="#rtoc-4">reCAPTCHA v3を設定する（フォームに何も出ないのは仕様）</a><ul><li><a href="#rtoc-5">設定手順</a></li><li><a href="#rtoc-6">「reCAPTCHAが表示されない」ときは右下のバッジを見る</a></li><li><a href="#rtoc-7">チェックボックス（v2）を使いたいときはアドオンが必要</a></li><li><a href="#rtoc-8">費用の変更に注意</a></li></ul></li>
+            <li><a href="#rtoc-9">人が送る営業・スパムには、内容で判定する対策を足す</a><ul><li><a href="#rtoc-10">Akismet（アキスメット）</a></li><li><a href="#rtoc-11">禁止用語リスト</a></li><li><a href="#rtoc-12">クイズ</a></li><li><a href="#rtoc-13">ハニーポット（アドオン）</a></li></ul></li>
+            <li><a href="#rtoc-14">自動返信を悪用したスパム配信に注意</a></li>
+            <li><a href="#rtoc-15">正しい送信が「スパム」になるときの確認方法</a><ul><li><a href="#rtoc-16">オレンジの枠は「スパム判定」のサイン</a></li><li><a href="#rtoc-17">Flamingoで、どの対策が止めたかを見る</a></li><li><a href="#rtoc-18">よくある原因と直し方</a></li></ul></li>
+            <li><a href="#rtoc-19">スパムが混ざると、問い合わせ件数も正しく数えられない</a></li>
+            <li><a href="#rtoc-20">自分でできる対策／任せたほうが早いケース</a></li>
+            <li><a href="#rtoc-21">まとめ</a></li>
+            <li><a href="#rtoc-22">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「問い合わせフォームから、英語の意味不明なメールが毎日届く」<br>「reCAPTCHAを入れたはずなのに、フォームに何も表示されない」<br>「スパム対策を入れたら、お客様から『送れなかった』と言われた」</p>
+<p>WordPressの問い合わせフォームでよく使われる <strong>Contact Form 7</strong> は、何も対策をしないと、プログラム（ボット）による自動送信や、人の手による営業メールがどんどん届くようになります。<br>届いたものを見分けて消すだけでも手間ですし、本物の問い合わせが埋もれて見落とされることもあります。</p>
+<p>この記事では、札幌のWeb制作会社 Syncpiece株式会社が、次のことを解説します。</p>
+<ul>
+<li>Contact Form 7が公式に用意しているスパム対策と、その組み合わせ方</li>
+<li>reCAPTCHA v3・Cloudflare Turnstileの設定と、「表示されない」ときの確認</li>
+<li>正しい送信がスパム扱いされたときの確認方法</li>
+<li>スパムが混ざると、<strong>問い合わせの件数（GA4の計測）も正しく数えられなくなる</strong>こと</li>
+</ul>
+<p><strong>先に結論</strong>です。<br>Contact Form 7の公式サイトは、スパム対策を<strong>複数組み合わせて使う</strong>ことをすすめています。<br>まずContact Form 7を最新版にし、ボットを止める対策（TurnstileかreCAPTCHA v3）を1つ入れます。<br>人の手で送られる営業には、Akismetや禁止用語リストなど、内容で判定する対策を足します。<br>そして、止めた送信の中に本物の問い合わせがないか、<strong>Flamingo（フラミンゴ）で月に1回確認する</strong>ところまでをセットにしてください。</p>
+<h2 id="rtoc-1">Contact Form 7のスパム対策は「組み合わせ」が基本</h2>
+<p>フォームに届く迷惑な送信には、大きく分けて2種類あります。</p>
+<ul>
+<li><strong>ボット（プログラム）による自動送信</strong>：海外からの意味不明な英文、怪しいURLだけの送信など。数が多い</li>
+<li><strong>人の手による送信</strong>：営業メール、売り込み、いたずら。数は少ないが、ボット対策では止まりにくい</li>
+</ul>
+<p>Contact Form 7の公式FAQでも、reCAPTCHAなどのCAPTCHAはボットには効くものの、人が送るスパムにはほとんど効かないこと、そのため<strong>2つ以上の対策を組み合わせる</strong>ことがすすめられています（出典：Contact Form 7「FAQ about reCAPTCHA v3」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq-about-recaptcha-v3/">https://contactform7.com/faq-about-recaptcha-v3/</a> ）。</p>
+<p>Contact Form 7で使える主な対策は次のとおりです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>対策</th><th>しくみ</th><th>得意なスパム</th><th>費用</th></tr></thead><tbody><tr><td>Cloudflare Turnstile</td><td>送信者がボットかどうかを、裏側で自動判定</td><td>ボット</td><td>無料</td></tr><tr><td>reCAPTCHA v3</td><td>送信者の「人間らしさ」を点数で判定</td><td>ボット</td><td>月1万回の判定まで無料（それ以上は有料プラン）</td></tr><tr><td>Akismet</td><td>送信内容を外部サービスに送ってスパムか判定</td><td>ボット・人</td><td>商用サイトは有料プラン</td></tr><tr><td>禁止用語リスト</td><td>決めた言葉・IPアドレスを含む送信を止める</td><td>人・同じ相手からの繰り返し</td><td>無料</td></tr><tr><td>クイズ</td><td>人なら答えられる質問に答えないと送れない</td><td>ボット</td><td>無料</td></tr><tr><td>ハニーポット</td><td>人には見えない入力欄を置き、そこに入力したものを止める</td><td>ボット</td><td>無料（アドオンが必要）</td></tr></tbody></table></div></div>
+<p>ハニーポット以外は、Contact Form 7本体の機能で使えます（Akismetは別のプラグインの有効化が必要です）。<br>費用は2026年11月18日時点で、各サービスの公式ページで確認したものです。</p>
+<figure><img loading="lazy" width="1200" height="729" src="https://syncpiece.com/wp-content/uploads/sp007-layers.png" alt="Contact Form 7のスパム対策の組み合わせ方。ボットを止める対策、人の送信を止める対策、土台になる更新と確認" /></figure>
+<h2 id="rtoc-2">まず確認：Contact Form 7を最新版にする</h2>
+<p>設定を足す前に、Contact Form 7本体が最新版になっているかを確認します。<br>WordPressの管理画面で「プラグイン」を開き、Contact Form 7の行に「新しいバージョンがあります」と出ていないかを見てください。</p>
+<p>2026年11月18日時点の最新版は 6.2.5（2026年11月10日公開）で、公式はセキュリティの修正を含むため早めの更新をすすめています（出典：Contact Form 7「Contact Form 7 6.2.5」 <a target="_blank" rel="noopener" href="https://contactform7.com/2026/11/10/contact-form-7-625/">https://contactform7.com/2026/11/10/contact-form-7-625/</a> ）。<br>また、Cloudflare Turnstileとの連携は 6.1 から入った機能なので、古いままだと設定の項目自体がありません。</p>
+<p>注意したいのは、6.2 以降は <strong>WordPress 7.1以上・PHP 8.3以上</strong> が必要になっている点です（出典：Contact Form 7「Contact Form 7 6.2」 <a target="_blank" rel="noopener" href="https://contactform7.com/2026/10/06/contact-form-7-620/">https://contactform7.com/2026/10/06/contact-form-7-620/</a> ）。<br>WordPressやサーバーのPHPが古いままのサイトでは、Contact Form 7だけを上げることができません。<br>WordPress本体やPHPの更新は、テーマやほかのプラグインの動作に影響することがあるので、バックアップを取ってから行うか、管理している業者に相談してください。</p>
+<h2 id="rtoc-3">Cloudflare Turnstileを設定する（無料・公式のおすすめ）</h2>
+<p><strong>Cloudflare Turnstile（ターンスタイル）</strong> は、Cloudflare社が提供している、reCAPTCHAに代わるボット対策のサービスです。<br>Contact Form 7の公式は、reCAPTCHAを使う特別な理由がなければTurnstileを選ぶよう案内しています（出典：Contact Form 7「Cloudflare Turnstile integration」 <a target="_blank" rel="noopener" href="https://contactform7.com/turnstile-integration/">https://contactform7.com/turnstile-integration/</a> ）。<br>バージョン 6.1（2025年6月公開）で、Contact Form 7本体に連携の機能が入りました（出典：Contact Form 7「Contact Form 7 6.1」 <a target="_blank" rel="noopener" href="https://contactform7.com/2025/06/26/contact-form-7-61/">https://contactform7.com/2025/06/26/contact-form-7-61/</a> ）。</p>
+<p>設定の流れは次のとおりです。</p>
+<ol>
+<li>Cloudflareのアカウント（無料）を作り、管理画面でTurnstileのウィジェットを作成する（ウィジェットのモードは、推奨の「Managed」を選ぶ）</li>
+<li>表示された「サイトキー」と「シークレットキー」を控える</li>
+<li>WordPressの管理画面で「お問い合わせ」→「インテグレーション」を開く</li>
+<li>Turnstileの欄の「インテグレーションのセットアップ」を押し、2つのキーを貼り付けて保存する</li>
+</ol>
+<p>これだけで、サイト内のすべてのContact Form 7のフォームに、Turnstileが自動で入ります。<br>フォームごとにタグを書き足す必要はありません。<br>初期設定ではフォームの先頭に表示されるので、送信ボタンの近くなどに動かしたいときは、フォームの編集画面で <code>[turnstile]</code> というタグを置きたい場所に書きます。</p>
+<p><mark>【要確認：ここにスクショ（sp007-cf7-integration.png）／撮るもの：WordPress管理画面の「お問い合わせ → インテグレーション」。TurnstileとreCAPTCHAの欄が見える状態で撮る。キーが入っている場合はぼかす】</mark></p>
+<p>設定したら、シークレットウィンドウでフォームを開き、Turnstileの表示が出ていることと、テスト送信が最後まで通ることを確認してください。</p>
+<h2 id="rtoc-4">reCAPTCHA v3を設定する（フォームに何も出ないのは仕様）</h2>
+<p>すでにGoogleの <strong>reCAPTCHA（リキャプチャ）</strong> を使っている場合や、Googleのサービスでそろえたい場合は、reCAPTCHAを使います。<br>Contact Form 7（5.1以降）が標準で対応しているのは、<strong>reCAPTCHA v3</strong> だけです（出典：Contact Form 7「reCAPTCHA (v3)」 <a target="_blank" rel="noopener" href="https://contactform7.com/recaptcha/">https://contactform7.com/recaptcha/</a> ）。</p>
+<h3 id="rtoc-5">設定手順</h3>
+<ol>
+<li>Googleアカウントで reCAPTCHA の管理画面（Admin Console）を開き、サイトを登録する</li>
+<li>タイプは <strong>「スコアベース（v3）」</strong> を選び、ドメインにサイトのドメインを入れる</li>
+<li>表示された「サイトキー」と「シークレットキー」を控える</li>
+<li>WordPressの管理画面で「お問い合わせ」→「インテグレーション」を開く</li>
+<li>reCAPTCHAの欄の「インテグレーションのセットアップ」を押し、2つのキーを貼り付けて「変更を保存」を押す</li>
+</ol>
+<p>公式によると、v2のキーとv3のキーは別物で、<strong>v2用に取ったキーはv3では動きません</strong>。<br>以前にv2で登録したことがある場合は、v3で登録し直してください。<br>reCAPTCHAの管理画面は、Google側の変更で見た目や項目名が変わることがあります。</p>
+<h3 id="rtoc-6">「reCAPTCHAが表示されない」ときは右下のバッジを見る</h3>
+<p>reCAPTCHA v3を設定しても、フォームには「私はロボットではありません」のチェックボックスは<strong>出ません</strong>。<br>v3は、送信者の動きを裏側で点数にして判定するしくみなので、チェックボックスがいらないからです。<br>フォームの中に <code>[recaptcha]</code> というタグを書いても、5.1以降では無視されます。</p>
+<p>正しく動いているかは、<strong>サイトのページの右下に、reCAPTCHAの小さなマーク（バッジ）が出ているか</strong>で確認します（出典：Contact Form 7「FAQ about reCAPTCHA v3」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq-about-recaptcha-v3/">https://contactform7.com/faq-about-recaptcha-v3/</a> ）。</p>
+<figure><img loading="lazy" width="1200" height="759" src="https://syncpiece.com/wp-content/uploads/sp007-badge.png" alt="reCAPTCHA v3はフォームにチェックボックスが出ず、ページの右下にバッジが表示される" /></figure>
+<p>バッジが出ていないときは、次を確認します。</p>
+<ul>
+<li>「インテグレーション」の画面で、キーが保存されているか</li>
+<li>登録したドメインと、サイトのドメインが一致しているか（<code>www</code> のあり・なしも含めて）</li>
+<li>テーマやほかのプラグインのCSSで、バッジが隠されていないか</li>
+</ul>
+<p>バッジは、Googleが認めている方法で非表示にすることもできます。<br>その場合は、Googleのプライバシーポリシーと利用規約へのリンクを、フォームの近くなど目につく場所に書く必要があります（出典：同FAQ）。<br>バッジを隠すと、動いているかどうかを目で確認できなくなるので、設定直後はまず表示させたまま確認するのがおすすめです。</p>
+<h3 id="rtoc-7">チェックボックス（v2）を使いたいときはアドオンが必要</h3>
+<p>「私はロボットではありません」のチェックボックス（reCAPTCHA v2）は、Contact Form 7本体では使えません。<br>公式FAQでは、v3をすすめたうえで、どうしてもv2を使いたい場合はアドオンの「ReCaptcha v2 for Contact Form 7」を入れる方法が紹介されています。</p>
+<h3 id="rtoc-8">費用の変更に注意</h3>
+<p>GoogleはreCAPTCHAの利用者をGoogle Cloudの「reCAPTCHA」（旧 reCAPTCHA Enterprise）へ移す方針を出していて、Contact Form 7の公式も「多くの利用者にとって費用が増える」と注意を呼びかけています（出典：Contact Form 7「Our future plans for CAPTCHAs」 <a target="_blank" rel="noopener" href="https://contactform7.com/2025/02/10/our-future-plans-for-captchas/">https://contactform7.com/2025/02/10/our-future-plans-for-captchas/</a> ）。<br>2026年11月18日時点のGoogle Cloudの案内では、無料で使えるのは<strong>月1万回の判定まで</strong>です（出典：Google Cloud「reCAPTCHA の階層の比較」 <a target="_blank" rel="noopener" href="https://docs.cloud.google.com/recaptcha/docs/compare-tiers">https://docs.cloud.google.com/recaptcha/docs/compare-tiers</a> ）。</p>
+<p>中小企業の問い合わせフォームで月1万回を超えることは多くないと思われますが（推測）、ボットからの送信が大量に来ているサイトでは、Google Cloudの管理画面で利用回数を一度確かめておくと安心です。<br>これからスパム対策を入れるなら、無料で使えて公式もすすめているTurnstileを先に検討するとよいでしょう。</p>
+<h2 id="rtoc-9">人が送る営業・スパムには、内容で判定する対策を足す</h2>
+<p>TurnstileやreCAPTCHAは「ボットかどうか」を見る対策なので、人が手で入力して送る営業メールは通ってしまいます。<br>そこで、<strong>送られてきた内容で判定する対策</strong>を足します。</p>
+<h3 id="rtoc-10">Akismet（アキスメット）</h3>
+<p><strong>Akismet</strong> は、WordPressの開発に関わるAutomattic社のスパム判定サービスです。<br>WordPressに最初から入っている「Akismet Anti-spam」プラグインを有効化し、APIキーを設定して使います。<br>個人ブログは無料で使えますが、会社のサイトなど商用のサイトは有料プランの対象です。</p>
+<p>Contact Form 7で使うには、フォームの入力欄に専用のオプションを付けます（出典：Contact Form 7「Spam filtering with Akismet」 <a target="_blank" rel="noopener" href="https://contactform7.com/spam-filtering-with-akismet/">https://contactform7.com/spam-filtering-with-akismet/</a> ）。</p>
+<ul>
+<li>名前の欄：<code>[text* your-name akismet:author]</code></li>
+<li>メールアドレスの欄：<code>[email* your-email akismet:author_email]</code></li>
+<li>URLの欄がある場合：<code>[text your-url akismet:author_url]</code></li>
+</ul>
+<p>動いているかは、メールアドレスの欄に <code>akismet-guaranteed-spam@example.com</code> と入れて送信し、オレンジの枠のエラーが出るかで確認できます。</p>
+<p>普通に送信してもオレンジの枠が出てしまう場合の確認のしかたは、<a href="1723.html">Contact Form 7「送信に失敗しました」の原因と直し方</a>で解説しています。</p>
+<p>注意点として、Akismetを使うと、<strong>フォームに入力された内容がAkismetのサーバーに送られて判定されます</strong>。<br>個人情報を扱うフォームでは、プライバシーポリシーに外部サービスでスパム判定をしていることを書いておくと安心です。</p>
+<h3 id="rtoc-11">禁止用語リスト</h3>
+<p>同じ言葉を含む営業や、同じ相手からの送信が繰り返し届くときに効くのが、<strong>禁止用語リスト</strong>です（出典：Contact Form 7「禁止用語リスト」 <a target="_blank" rel="noopener" href="https://contactform7.com/ja/comment-blacklist/">https://contactform7.com/ja/comment-blacklist/</a> ）。</p>
+<ol>
+<li>WordPressの管理画面で「設定」→「ディスカッション」を開く</li>
+<li>「コメント内で許可されないキーワード」の欄に、止めたい言葉かIPアドレスを1行に1つずつ書いて保存する</li>
+</ol>
+<p>リストに書いた言葉を含む送信や、そのIPアドレスからの送信はスパムとして扱われ、メールは送られません。<br>送信者のIPアドレスは、管理者宛てのメールの本文に <code>[_remote_ip]</code> というタグを入れておくと分かります。</p>
+<p>ここで気をつけたいのが、<strong>言葉は単語の途中でも一致する</strong>ことです（WordPressの設定画面の説明より）。<br>たとえば短いアルファベットや、業界でよく使う言葉を入れると、本物の問い合わせまで止まります。<br>また、この欄はWordPressのコメント欄の判定にも使われます。<br>入れる言葉は、迷惑な送信にしか出てこない、長めの語句にしぼってください。</p>
+<h3 id="rtoc-12">クイズ</h3>
+<p><strong>クイズ</strong>は、「人なら答えられる質問」に正しく答えないと送信できないようにする機能です（出典：Contact Form 7「Quiz」 <a target="_blank" rel="noopener" href="https://contactform7.com/quiz/">https://contactform7.com/quiz/</a> ）。<br>フォームの編集画面で、次のようなタグを入れます。</p>
+<p><code>[quiz quiz-1 "日本の首都は？|東京"]</code></p>
+<p>「|」の左が質問、右が正解です。<br>質問と答えの組を複数書くと、毎回どれかがランダムに出ます。</p>
+<p>ボットには効きますが、お客様にとっては入力の手間が1つ増えます。<br>質問は誰でもすぐ答えられるものにし、全角・半角などで答えが割れそうなものは避けて、スマホから実際に答えて送れるか試してください。</p>
+<h3 id="rtoc-13">ハニーポット（アドオン）</h3>
+<p><strong>ハニーポット</strong>は、人には見えない入力欄をフォームに置き、そこに何か入力されていたらボットと判断して止めるしくみです。<br>お客様の手間は増えませんが、Contact Form 7本体にはない機能なので、アドオンを入れて使います。<br>WordPress.orgでは、ハニーポットの機能を持つ「CF7 Apps – Addons for Contact Form 7」などが公開されています（ <a target="_blank" rel="noopener" href="https://wordpress.org/plugins/contact-form-7-honeypot/">https://wordpress.org/plugins/contact-form-7-honeypot/</a> ）。<br>アドオンを入れるときは、最終更新日が新しく、今のWordPressに対応しているかを確認してください。</p>
+<h2 id="rtoc-14">自動返信を悪用したスパム配信に注意</h2>
+<p>スパム対策が必要な理由は、「迷惑な送信が届いて困る」だけではありません。<br><strong>自分のフォームが、他人へのスパムメールの配信に使われる</strong>おそれがあります。</p>
+<p>エックスサーバーは2020年12月、Contact Form 7などのメールフォームの仕様を悪用したスパム配信について注意喚起を出しています（出典：エックスサーバー「【注意喚起】WordPressプラグイン『Contact Form 7』などのメールフォーム（問い合わせフォーム）の仕様を悪用したスパムメール配信行為への注意喚起、ならびに対策のお願い」 <a target="_blank" rel="noopener" href="https://www.xserver.ne.jp/news_detail.php?view_id=7118">https://www.xserver.ne.jp/news_detail.php?view_id=7118</a> ）。<br>しくみは次のとおりです。</p>
+<ol>
+<li>ボットが、メールアドレスの欄に<strong>関係のない第三者のアドレス</strong>を入れ、本文に宣伝や怪しいURLを書いて送信する</li>
+<li>フォームの<strong>自動返信メール</strong>（入力内容の控え）が、その第三者に届く</li>
+<li>これを大量にくり返すことで、あなたのサイトのサーバーからスパムが配信される</li>
+</ol>
+<p>2025年3月にも、同じ手口が増えているとして、reCAPTCHA v3の導入、自動返信の一時停止、WordPressなどを最新版に保つことを求める告知が出ています（出典：ScanNetSecurity「エックスサーバー、問い合わせフォーム悪用スパムに reCAPTCHA v3 導入を推奨」 <a target="_blank" rel="noopener" href="https://scan.netsecurity.ne.jp/article/2025/03/31/52576.html">https://scan.netsecurity.ne.jp/article/2025/03/31/52576.html</a> ）。</p>
+<p>放置すると、サイトのドメインが迷惑メールの送信元と判定され、<strong>自社から送る普通のメールまで届きにくくなる</strong>ことがあります。<br>フォームのメールが届かない原因の1つにもなるので、心当たりがあれば<a href="1521.html">「Contact Form 7のメールが届かない原因と直し方」</a>もあわせて確認してください。</p>
+<p>対策の考え方は次のとおりです。</p>
+<ul>
+<li>TurnstileかreCAPTCHA v3で、ボットからの送信を止める</li>
+<li>自動返信メール（フォームの「メール」タブの「メール (2)」）に、入力された本文をそのまま載せない</li>
+<li>被害が出ているときは、いったん「メール (2) を使用」のチェックを外す（自動返信を止める）</li>
+<li>Contact Form 7とWordPressを最新版に保つ</li>
+</ul>
+<p>自動返信を止めると、お客様にも受付完了のメールが届かなくなります。<br>止めている間は、送信後の画面やお礼ページに「確認のご連絡は◯営業日以内にお送りします」などと書いておくと、お客様が不安になりにくくなります。</p>
+<h2 id="rtoc-15">正しい送信が「スパム」になるときの確認方法</h2>
+<p>対策を強めると、今度は<strong>本物のお客様の送信までスパム扱いされる</strong>ことがあります。<br>送った人の画面にはエラーが出ますが、サイトの担当者には何も届かないので、気づくのが遅れがちです。</p>
+<h3 id="rtoc-16">オレンジの枠は「スパム判定」のサイン</h3>
+<p>送信後に、メッセージが<strong>オレンジの枠</strong>で表示されたら、それはスパム対策のどれかが送信を止めたというサインです（出典：Contact Form 7「Why do I get an error message with an orange border?」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq/i-get-an-error-message-with-an-orange-border-even-though-i-dont-use-akismet/">https://contactform7.com/faq/i-get-an-error-message-with-an-orange-border-even-though-i-dont-use-akismet/</a> ）。</p>
+<p>ただ、初期設定の文言は「メッセージの送信に失敗しました」なので、メールの送信エラーと見分けがつきにくいです。<br>フォーム編集画面の「メッセージ」タブで、スパムと判定されたときの文言を、たとえば「送信内容を確認できませんでした。お手数ですがお電話ください。」のように変えておくと、テストのときに区別でき、お客様にも別の連絡手段を案内できます。</p>
+<h3 id="rtoc-17">Flamingoで、どの対策が止めたかを見る</h3>
+<p>Contact Form 7の作者が作っている <strong>Flamingo</strong> というプラグインを入れておくと、フォームから送られた内容がWordPressの管理画面に保存されます。<br>スパムと判定された送信も「Flamingo」→「受信メッセージ」の<strong>スパム</strong>の一覧に残り、メッセージを開くと「スパムログ」で、どの対策が止めたかを確認できます（出典：Contact Form 7「FAQ about reCAPTCHA v3」 <a target="_blank" rel="noopener" href="https://contactform7.com/faq-about-recaptcha-v3/">https://contactform7.com/faq-about-recaptcha-v3/</a> ）。</p>
+<p><mark>【要確認：ここにスクショ（sp007-flamingo-spam.png）／撮るもの：WordPress管理画面の「Flamingo → 受信メッセージ」のスパム一覧と、メッセージを開いたときのスパムログ。テスト送信で作り、名前・メールアドレス・本文はぼかす】</mark></p>
+<p>本物の問い合わせがスパムに入っていたら、すぐにご連絡したうえで、原因の対策を見直します。<br>Akismetを使っている場合は、Flamingoから「スパムではない」と報告すると、Akismetの判定の精度にも生かされます。</p>
+<figure><img loading="lazy" width="1200" height="565" src="https://syncpiece.com/wp-content/uploads/sp007-falsepositive.png" alt="正しい送信がスパム扱いされたときの確認の流れ。オレンジの枠、Flamingoのスパム一覧、スパムログ、対策の見直しとテスト送信" /></figure>
+<h3 id="rtoc-18">よくある原因と直し方</h3>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>スパムログ・状況</th><th>よくある原因</th><th>直し方</th></tr></thead><tbody><tr><td>reCAPTCHAのトークンが空（response token is empty）</td><td>reCAPTCHAのスクリプトが読み込まれていない、正しく動いていない</td><td>テーマや、JavaScriptの読み込みを遅らせる高速化の設定を見直す</td></tr><tr><td>reCAPTCHAの点数が低い</td><td>判定の基準（初期値0.50）に届かない送信がある</td><td>本物の送信が多く止まっているか、まずFlamingoで確かめる</td></tr><tr><td>禁止用語リストに一致</td><td>短い言葉やよく使う言葉が入っている</td><td>言葉を長めの語句にしぼる</td></tr><tr><td>Akismetがスパムと判定</td><td>内容や送信元で誤判定された</td><td>Flamingoから「スパムではない」と報告する</td></tr></tbody></table></div></div>
+<p>公式FAQによると、トークンが空になるのは、多くの場合テーマの作りが原因で、たまにしか起きず明らかにスパムらしい送信なら気にしなくてよいとされています。<br>一方で、本物の送信でもくり返し起きているなら、スクリプトが動いていない可能性が高いので、制作会社などに相談してください。</p>
+<p>reCAPTCHAの判定の基準は、<code>wpcf7_recaptcha_threshold</code> というフィルターで変えられますが、公式は「急いで変えず、まず状況を分析するように」と書いています。<br>コードの追加が必要になるので、ご自身で触る前に、管理している業者に相談するのが安全です。</p>
+<p>どの対策を入れた・変えたときも、<strong>スマホとパソコンの両方から、本番のフォームでテスト送信</strong>をしてください。</p>
+<h2 id="rtoc-19">スパムが混ざると、問い合わせ件数も正しく数えられない</h2>
+<p>スパム対策は、迷惑な送信を減らすためだけのものではありません。<br>ホームページの成果である<strong>問い合わせの件数を、正しく数えるため</strong>にも必要です。</p>
+<p><a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>で紹介した方法では、Contact Form 7の「送信に成功した」という合図（<code>wpcf7mailsent</code>）をきっかけに、GA4に <code>generate_lead</code> というイベントを送って問い合わせを数えます。<br>このしくみだと、<strong>スパム対策をすり抜けて送信に成功したスパムも、1件の問い合わせとして数えられます</strong>。<br>逆に、スパムと判定されて止まった送信は数えられないので、本物のお客様が誤判定されると、その分は件数から消えます。</p>
+<p>ケースごとに、どこに記録が残るかをまとめると次のとおりです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>ケース</th><th>届くメール</th><th>Flamingo</th><th>GA4（generate_lead）</th></tr></thead><tbody><tr><td>スパム対策で止まったスパム</td><td>届かない</td><td>スパムの一覧</td><td>数えない</td></tr><tr><td>すり抜けたスパム（ブラウザから送信）</td><td>届く</td><td>受信メッセージ</td><td><strong>1件と数える</strong></td></tr><tr><td>すり抜けたスパム（プログラムから直接送信）</td><td>届く</td><td>受信メッセージ</td><td>数えない</td></tr><tr><td>誤判定された本物の問い合わせ</td><td>届かない</td><td>スパムの一覧</td><td><strong>数えない</strong></td></tr><tr><td>本物の問い合わせ</td><td>届く</td><td>受信メッセージ</td><td>1件と数える</td></tr></tbody></table></div></div>
+<p>※ GA4の記録はブラウザのJavaScriptで送るため、ページを開かずにプログラムから直接送るタイプのスパムは、GA4には記録されないと考えられます（推測。Contact Form 7の公式FAQでも、スクリプトを読み込まない送信ツールを使うスパムがあると説明されています）。</p>
+<figure><img loading="lazy" width="1200" height="646" src="https://syncpiece.com/wp-content/uploads/sp007-count.png" alt="スパムが混ざると、届いたメール・GA4・本物の問い合わせの件数がそれぞれずれる様子" /></figure>
+<p>つまり、スパムが多いフォームでは、<strong>GA4の件数が増えても、本物の問い合わせが増えたとは限りません</strong>。<br>記事やページの改善の効果を測っているのに、スパムの増減で数字が動いてしまう、ということが起こります。</p>
+<p>本物の件数をつかむには、月に1回、次のように数えるのがおすすめです。</p>
+<ol>
+<li>Flamingoの受信メッセージを開き、すり抜けたスパムをスパムとしてマークする</li>
+<li>Flamingoのスパムの一覧を見て、本物の問い合わせが混ざっていないか確認する</li>
+<li>残った<strong>本物の問い合わせの件数</strong>を、表計算ソフトなどに月ごとに記録する</li>
+<li>GA4の <code>generate_lead</code> の件数と並べ、大きくずれている月は原因を確かめる</li>
+</ol>
+<p>GA4は、広告ブロッカーなどで記録されない送信もあるので、本物の件数と完全には一致しません。<br>件数の差が急に開いたときに、スパムが増えていないか、誤判定が増えていないかを疑う目安として使ってください。<br>お礼ページ（サンクスページ）の表示回数で問い合わせを数えている場合も、考え方は同じです（<a href="1685.html">「Contact Form 7でサンクスページに移動させる方法」</a>）。</p>
+<div class="box"><p><strong>「うちのフォーム、スパム対策は足りているかな？」と思ったら</strong><br>Syncpiece株式会社では、問い合わせフォームのスパム対策、メールが届くかどうか、GA4で問い合わせを正しく数えられているかを含めて、ホームページを無料で診断しています。<br>URLだけでお申し込みいただけます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-20">自分でできる対策／任せたほうが早いケース</h2>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>状況</th><th>おすすめ</th></tr></thead><tbody><tr><td>Contact Form 7の更新が出ていて、WordPressも新しい</td><td><strong>自分で</strong>：バックアップを取ってから更新</td></tr><tr><td>まだボット対策を何も入れていない</td><td><strong>自分で</strong>：Turnstileを設定し、テスト送信</td></tr><tr><td>reCAPTCHA v3を入れたのに、フォームに何も出ない</td><td><strong>自分で</strong>：ページ右下のバッジを確認（出ていれば正常）</td></tr><tr><td>同じ営業が何度も届く</td><td><strong>自分で</strong>：禁止用語リストに長めの語句かIPアドレスを入れる</td></tr><tr><td>WordPressやPHPが古く、Contact Form 7を最新にできない</td><td><strong>任せる</strong>：サイト全体の動作確認が必要</td></tr><tr><td>対策を入れたら、本物の送信も止まるようになった</td><td><strong>任せる</strong>：スパムログの原因を切り分ける必要がある</td></tr><tr><td>自動返信でスパムが配信されているおそれがある</td><td><strong>任せる</strong>：メールの評価が下がる前に、急いで止める必要がある</td></tr><tr><td>スパムが混ざって、問い合わせの件数が分からない</td><td><strong>任せる</strong>：計測とスパム対策をあわせて見直す</td></tr></tbody></table></div></div>
+<p>スパム対策は「入れて終わり」ではなく、止めすぎていないかを定期的に確かめる必要があります。<br>迷惑な送信の仕分けに毎週時間をとられているなら、その時間を本業に使えるよう、一度まとめて見直すのがおすすめです。</p>
+<h2 id="rtoc-21">まとめ</h2>
+<ul>
+<li>Contact Form 7のスパム対策は、<strong>最新版にする → Turnstile（またはreCAPTCHA v3）→ 内容で判定する対策を足す</strong> の順で組み合わせる</li>
+<li>reCAPTCHA v3はフォームに何も出ないのが正常。<strong>ページ右下のバッジ</strong>で確認する。チェックボックス（v2）はアドオンが必要</li>
+<li>止めすぎにも注意。<strong>Flamingoのスパムログで誤判定を確認</strong>し、本物の問い合わせの件数を月1回数えて、GA4の件数と照らし合わせる</li>
+</ul>
+<div class="box"><p><strong>フォームのスパム対策が不安なときは、お電話でもどうぞ</strong><br>札幌のWeb制作会社 Syncpiece株式会社では、問い合わせフォームのスパム対策や点検、GA4・Search Consoleの設定まで、ホームページを無料で診断しています。<br><mark>【要確認：無料診断の項目に「フォームのスパム対策の確認」を含めてよいか】</mark></p>
+<p><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a><br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p>
+<p><mark>【要確認：ここにスクショ（sp007-report-sample.png）／撮るもの：無料診断レポートの1ページ目（社名・URL・数字をぼかしたもの）。用意できるまでは、制作実績のスクリーンショットで代用】</mark></p>
+<p>ホームページ制作・リニューアルについては［Web制作サービス］（<a href="../service-web.html">https://syncpiece.com/webdesign?utm_source=column&amp;utm_medium=referral&amp;utm_campaign=SP-007</a> ）をご覧ください。</p></div>
+<h2 id="rtoc-22">次に読む記事</h2>
+<ul>
+<li><a href="1521.html">Contact Form 7のメールが届かない原因と直し方（スパム対策で止まっていないかも含めて確認したい方へ）</a></li>
+<li><a href="1519.html">Contact Form 7の問い合わせをGA4で計測する方法（問い合わせの件数を数える設定）</a></li>
+<li><a href="1685.html">Contact Form 7のサンクスページの作り方</a></li>
+<li><a href="1518.html">ホームページに問い合わせが来ない原因（フォーム以外の原因も含めて全体を確認したい方へ）</a></li>
+<li><a href="1723.html">Contact Form 7で「送信に失敗しました」と出るときの原因と直し方（本物の送信でもオレンジの枠が出る方へ）</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1688.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1685.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

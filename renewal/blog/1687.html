@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サーチコンソールにデータが表示されない原因10個と確認する順番｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="サーチコンソールにデータが表示されない原因10個と確認する順番｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">サーチコンソールにデータが表示されない原因10個と確認する順番</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-20">2026.11.20</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp008-eyecatch.png" alt="サーチコンソールにデータが表示されない原因10個" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">まず見分ける：サーチコンソールで「何が」表示されないか</a></li>
+            <li><a href="#rtoc-2">【全部0・途中から0】プロパティと所有権の原因</a><ul><li><a href="#rtoc-3">原因1：登録したばかりで、まだデータがない</a></li><li><a href="#rtoc-4">原因2：ログインしているGoogleアカウントが違う</a></li><li><a href="#rtoc-5">原因3：見ているプロパティが違う（ドメイン／URLプレフィックス）</a></li><li><a href="#rtoc-6">原因4：所有権の確認が外れている</a></li></ul></li>
+            <li><a href="#rtoc-7">【数字はあるはずなのに出ない】画面の設定の原因</a><ul><li><a href="#rtoc-8">原因5：期間・検索タイプ・フィルタが絞られている</a></li><li><a href="#rtoc-9">原因6：掲載順位が表示されない：「平均掲載順位」がオフ</a></li><li><a href="#rtoc-10">原因7：データの反映が遅れている</a></li></ul></li>
+            <li><a href="#rtoc-11">【クエリが表示されない・少ない】クエリの仕組みの原因</a><ul><li><a href="#rtoc-12">原因8：匿名化されたクエリ（プライバシー保護）</a></li><li><a href="#rtoc-13">原因9：表は1,000行まで</a></li></ul></li>
+            <li><a href="#rtoc-14">【そもそも検索に出ていない】インデックスの原因</a><ul><li><a href="#rtoc-15">原因10：ページがインデックスされていない</a></li></ul></li>
+            <li><a href="#rtoc-16">よくあるつまずきと、この記事の原因の対応</a></li>
+            <li><a href="#rtoc-17">二度と「表示されない」にしないための3つの備え</a></li>
+            <li><a href="#rtoc-18">自分で直す？任せる？の分け方</a></li>
+            <li><a href="#rtoc-19">まとめ</a></li>
+            <li><a href="#rtoc-20">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「サーチコンソールを登録したのに、検索パフォーマンスがずっと0のまま」<br>「表示回数は出ているのに、クエリの一覧がほとんど出てこない」<br>「掲載順位がどこにも表示されない」</p>
+<p>サーチコンソール（Google Search Console）は、自分のホームページが「どんな言葉で検索されて、何回表示されたか」が分かる無料のツールです。<br>ただ、画面が英語由来の言葉ばかりで、数字が出ないときに「壊れているのか、設定ミスなのか、それとも正常なのか」が分かりにくいですよね。</p>
+<p><strong>結論から言うと、まず「何が表示されないのか」を見分けてください。</strong><br>全部が0なのか、ある日から0なのか、クエリだけが出ないのか、掲載順位だけが出ないのかで、見る場所がまったく違います。<br>そのうえで、「プロパティと所有権」→「画面の設定」→「クエリの仕組み」→「インデックス」の順に確認すると、ほとんどの場合は原因にたどり着けます。</p>
+<p>この記事では、考えられる原因を10個、確認する順番どおりに並べました。<br>仕様や数字は、Search Console の公式ヘルプで確認したもの（2026年11月18日時点）です。</p>
+<figure><img loading="lazy" width="1200" height="893" src="https://syncpiece.com/wp-content/uploads/sp008-flow.png" alt="サーチコンソールでデータが表示されないときの切り分けフロー" /></figure>
+<h2 id="rtoc-1">まず見分ける：サーチコンソールで「何が」表示されないか</h2>
+<p>左のメニューの <strong>「検索パフォーマンス」→「検索結果」</strong> を開いて、次の表のどれに当てはまるかを見てください。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>症状</th><th>まず見る原因</th></tr></thead><tbody><tr><td>グラフも表もすべて0、または「データがありません」</td><td>原因1〜4（プロパティと所有権）、原因10（インデックス）</td></tr><tr><td>ある日から急に0になった、ある期間だけ抜けている</td><td>原因3・4（プロパティと所有権）</td></tr><tr><td>数字は出るが、思ったより少ない・最近の数字がない</td><td>原因5・7（画面の設定・データの遅れ）</td></tr><tr><td>表示回数はあるのに、クエリが出ない・少ない</td><td>原因8・9（クエリの仕組み）</td></tr><tr><td>掲載順位がどこにも出ない</td><td>原因6（「平均掲載順位」がオフ）</td></tr></tbody></table></div></div>
+<p>ポイントは、<strong>「全部が0」のときは画面の設定より先に、プロパティと所有権を疑う</strong>ことです。<br>反対に、合計の数字は出ているのに一部だけが出ないときは、故障ではなく仕様であることがほとんどです。</p>
+<h2 id="rtoc-2">【全部0・途中から0】プロパティと所有権の原因</h2>
+<h3 id="rtoc-3">原因1：登録したばかりで、まだデータがない</h3>
+<p>サーチコンソールは、プロパティ（登録したサイト）を追加した時点からデータを集め始めます。<br>公式ヘルプでは、所有権の確認が終わる前でもデータは集められるが、データが見られるようになるまで数日かかると説明されています。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/9008080?hl=ja">サイトの所有権を確認する（Search Console ヘルプ）</a></li>
+</ul>
+<p>登録した当日や翌日に0なのは、異常ではありません。<br><strong>まずは3〜4日待ってから</strong>、もう一度開いてみてください。</p>
+<h3 id="rtoc-4">原因2：ログインしているGoogleアカウントが違う</h3>
+<p>サーチコンソールは、Googleアカウントごとに見られるプロパティが違います。<br>会社用と個人用のアカウントを使い分けていると、<strong>データの入っていない方のアカウントで開いている</strong>ことがあります。</p>
+<p>画面右上のアイコンで、ログイン中のアカウントを確認してください。<br>Webサイトの制作会社や前の担当者のアカウントで登録されていて、今の担当者のアカウントには権限がない、という話もよく聞きます。<br>その場合は、登録した人に <strong>設定 → ユーザーと権限</strong> から追加してもらいます。</p>
+<h3 id="rtoc-5">原因3：見ているプロパティが違う（ドメイン／URLプレフィックス）</h3>
+<p>サーチコンソールのプロパティには2つの種類があります。</p>
+<figure><img loading="lazy" width="1200" height="749" src="https://syncpiece.com/wp-content/uploads/sp008-property.png" alt="サーチコンソールのドメインプロパティとURLプレフィックスプロパティの違い" /></figure>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>種類</th><th>入力のしかた</th><th>集計される範囲</th></tr></thead><tbody><tr><td>ドメイン</td><td><code>example.com</code></td><td>http／https、www あり・なし、サブドメインも含めて全部</td></tr><tr><td>URLプレフィックス</td><td><code>https://example.com/</code></td><td>入力したURLで始まるページだけ</td></tr></tbody></table></div></div>
+<p>URLプレフィックスは、<strong>http と https、www のあり・なしを別のサイトとして扱います</strong>。<br>たとえば <code>http://example.com/</code> で登録したあとにサイトをSSL化（https化）すると、http のプロパティは0になり、数字は https 側に移ります。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/34592?hl=ja">ウェブサイトまたはプラットフォームのプロパティを Search Console に追加する（Search Console ヘルプ）</a></li>
+</ul>
+<p>画面左上のプロパティ名をクリックすると、登録されているプロパティの一覧が出ます。<br>同じサイトのプロパティが複数あれば、ほかのプロパティにデータが入っていないかを確認してください。<br>迷ったら、http／https・wwwの違いをまとめて集計できる <strong>ドメインプロパティ</strong> で見るのがおすすめです（ドメインプロパティの確認には、ドメインのDNSの設定が必要です）。</p>
+<h3 id="rtoc-6">原因4：所有権の確認が外れている</h3>
+<p>サーチコンソールは、登録したあとも <strong>定期的に「所有権の確認」がまだ有効かをチェック</strong> しています。<br>確認用のHTMLファイルやタグがサイトから消えると、所有者に通知が届き、猶予期間を過ぎるとそのプロパティを見られなくなります。<br>確認済みの所有者が1人もいなくなると、誰もそのプロパティにアクセスできません。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/9008080?hl=ja">サイトの所有権を確認する（Search Console ヘルプ）</a></li>
+</ul>
+<p>確認用のファイルやタグが消えるのは、たとえば次のようなときです。</p>
+<ul>
+<li>ホームページをリニューアルした、サーバーを引っ越した</li>
+<li>WordPressのテーマを変更した（テーマに書いていたタグが一緒に消える）</li>
+<li>確認に使っていたプラグインを止めた・入れ替えた</li>
+<li>「Googleアナリティクス」で確認していて、GA4のタグを外した・差し替えた</li>
+</ul>
+<p>公式ヘルプでも、テンプレートの変更でタグが消えたときに備えて、確認方法を複数登録しておくことがすすめられています。<br><strong>設定 → 所有権の確認</strong> を開くと、今の確認方法と、確認できなかった記録が見られます。<br>「確認できませんでした」が並んでいたら、これが原因です。<br>確認し直せば、また見られるようになります。</p>
+<p>なお、確認が外れていた期間がグラフ上でどう見えるか（あとから数字が埋まるか、空白のまま残るか）は、状況によって違う可能性があります（推測）。<br><strong>「ある日を境に急に0になり、ある日を境に急に戻った」</strong> という形なら、検索結果から消えていたのではなく、記録や閲覧が止まっていただけのことが多いと考えられます（推測）。<br>本当に検索結果から消えた場合は、ふつう数字は数日〜数週間かけて減り、戻るときも少しずつ戻ります。</p>
+<p><mark>【要確認：ここにスクショ（sp008-ownership.png）／撮るもの：Search Console「設定 → 所有権の確認」の画面（確認方法の一覧と、確認できなかった記録が見える状態）。プロパティ名・メールアドレスはぼかす】</mark></p>
+<h2 id="rtoc-7">【数字はあるはずなのに出ない】画面の設定の原因</h2>
+<h3 id="rtoc-8">原因5：期間・検索タイプ・フィルタが絞られている</h3>
+<p>グラフの上に並んでいるボタン（フィルタ）を見てください。</p>
+<ul>
+<li><strong>日付</strong>：初期設定は「過去3か月」です。登録したばかりや、最近の数字だけ見たいときは「過去7日間」などに変えます</li>
+<li><strong>検索タイプ</strong>：初期設定は「ウェブ」です。「画像」「動画」「ニュース」になっていると、数字が大きく減ります</li>
+<li><strong>追加したフィルタ</strong>：「＋新規」で「クエリ」「ページ」「国」「デバイス」などを追加していると、その条件に合うものしか出ません</li>
+</ul>
+<p>以前に別の調べものでフィルタを付けたまま、ということはよくあります。<br>フィルタの「×」を押して外し、日付を「過去3か月」、検索タイプを「ウェブ」に戻してから見直してください。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/7576553?hl=ja">検索パフォーマンス レポート（検索結果）: 概要と基本設定（Search Console ヘルプ）</a></li>
+</ul>
+<h3 id="rtoc-9">原因6：掲載順位が表示されない：「平均掲載順位」がオフ</h3>
+<p>「サーチコンソールで掲載順位が表示されない」という相談で、いちばん多いのがこれです。<br>検索パフォーマンスのグラフの上には、次の4つの数字のカードがあります。</p>
+<ul>
+<li>合計クリック数</li>
+<li>合計表示回数</li>
+<li>平均CTR</li>
+<li>平均掲載順位</li>
+</ul>
+<p>初めて開いたときは、クリック数と表示回数だけが選ばれた状態です。<br><strong>「平均掲載順位」のカードをクリックして色を付ける</strong> と、グラフに線が出て、下の表（クエリ・ページ）にも「掲載順位」の列が出ます。</p>
+<p>なお、掲載順位は「表示されたとき」の順位の平均です。<br>表示回数が0のクエリやページには、掲載順位もありません。</p>
+<p><mark>【要確認：ここにスクショ（sp008-position-card.png）／撮るもの：Search Console「検索パフォーマンス → 検索結果」で、4つのカードのうち「平均掲載順位」を選んでグラフに線が出ている画面。プロパティ名・数字はぼかす】</mark></p>
+<h3 id="rtoc-10">原因7：データの反映が遅れている</h3>
+<p>サーチコンソールの数字は、リアルタイムではありません。<br>公式ヘルプでは、収集されたデータは <strong>通常2〜3日以内</strong> に見られるようになると説明されています。<br>また、いちばん新しいデータは「暫定値」で、数時間のうちに変わることがあり、グラフでは点線で表示されます。</p>
+<p>日付の区切りは <strong>太平洋時間（PT）</strong> です（「24時間」の表示を除く）。<br>日本時間とは16〜17時間ずれるため、GA4など日本時間で集計するツールと日ごとの数字を比べると、1日ずれて見えることがあります。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/17010575?hl=ja">パフォーマンス レポート（検索結果）: データの不一致に関するトラブルシューティング（Search Console ヘルプ）</a></li>
+</ul>
+<p>「昨日の数字がない」のは正常です。<br>直近2〜3日を除いて見てください。</p>
+<h2 id="rtoc-11">【クエリが表示されない・少ない】クエリの仕組みの原因</h2>
+<h3 id="rtoc-12">原因8：匿名化されたクエリ（プライバシー保護）</h3>
+<p>「サーチコンソールでクエリが表示されない」の多くは、これが理由です。<br>サーチコンソールは、検索した人のプライバシーを守るため、<strong>検索した人がとても少ないクエリを表に出しません</strong>。<br>Googleの説明では、2〜3か月のあいだに数十人ほどより多くの人に検索されていないクエリが「匿名化されたクエリ」になります。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://developers.google.com/search/blog/2022/10/performance-data-deep-dive?hl=ja">A deep dive into Search Console performance data filtering and limits（Google 検索セントラル ブログ、2022-10-19）</a></li>
+</ul>
+<p>匿名化されたクエリは、表には出ませんが、<strong>グラフの合計（クリック数・表示回数）には含まれます</strong>。<br>そのため、「表のクエリを全部足しても、グラフの合計に届かない」のは正常です。</p>
+<p>アクセスがまだ少ないサイトや、地域名・業種名などの細かい言葉で検索されることが多い中小企業のサイトでは、表示回数の多くが匿名化されていて、クエリがほとんど出ないこともあります。<br>ただし、クエリでフィルタをかけると、匿名化されたクエリは合計からも外れます。<br>「クエリを含む／含まない」でフィルタした2つの数字を足しても、元の合計にならないのはこのためです。</p>
+<h3 id="rtoc-13">原因9：表は1,000行まで</h3>
+<p>検索パフォーマンスの表と、画面からのエクスポートは、<strong>1,000行まで</strong> です。<br>件数の少ないクエリやページは表からこぼれますが、グラフの合計には入っています。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/17010575?hl=ja">パフォーマンス レポート（検索結果）: データの不一致に関するトラブルシューティング（Search Console ヘルプ）</a></li>
+</ul>
+<p>1,000行を超えて見たい場合は、Search Console API や Looker Studio を使います（1日・1サイト・1検索タイプあたり最大5万行、出典は原因8のブログ記事）。<br>中小企業のサイトで1,000行を超えることはあまりないので、多くの場合は原因8を先に考えてください。</p>
+<figure><img loading="lazy" width="1200" height="539" src="https://syncpiece.com/wp-content/uploads/sp008-query.png" alt="サーチコンソールのグラフの合計と表のクエリが一致しない理由" /></figure>
+<h2 id="rtoc-14">【そもそも検索に出ていない】インデックスの原因</h2>
+<h3 id="rtoc-15">原因10：ページがインデックスされていない</h3>
+<p>ここまで確認しても0なら、サーチコンソールの問題ではなく、<strong>ページがGoogleの検索結果に登録（インデックス）されていない</strong> 可能性があります。<br>検索結果に出ていなければ、表示回数は0のままです。</p>
+<p>次の順に確認してください。</p>
+<ol>
+<li>画面上部の検索窓に、自分のページのURLを入れて <strong>URL検査</strong> をする（「URL は Google に登録されています」と出るか）</li>
+<li>左のメニューの <strong>「ページ」（ページのインデックス登録）</strong> で、登録済みのページ数が0や急減になっていないか</li>
+<li>WordPressなら、<strong>設定 → 表示設定 →「検索エンジンでの表示」</strong> の「検索エンジンがサイトをインデックスしないようにする」にチェックが入っていないか</li>
+</ol>
+<p>3つめは、制作中のサイトで検索に出ないようにしておいた設定が、公開後もそのまま残っているケースです。<br>公開したばかりのサイトで検索パフォーマンスがずっと0なら、まずここを見てください。</p>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://support.google.com/webmasters/answer/9012289?hl=ja">URL 検査ツール（Search Console ヘルプ）</a></li>
+</ul>
+<h2 id="rtoc-16">よくあるつまずきと、この記事の原因の対応</h2>
+<p>「サーチコンソールは入れたけれど、数字をちゃんと見られていない」のは、珍しいことではありません。<br>制作や保守のご相談でよく聞くつまずきを、この記事の原因と対応させると次のとおりです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>よくあるつまずき</th><th>この記事の原因</th></tr></thead><tbody><tr><td>制作会社や前の担当者のアカウントで登録されていて、今の担当者が見られない</td><td>原因2</td></tr><tr><td>SSL化の前に http で登録したプロパティを見続けていて、数字が0になった</td><td>原因3</td></tr><tr><td>リニューアルやテーマ変更で確認用のタグが消え、いつの間にか見られなくなっていた</td><td>原因4</td></tr><tr><td>掲載順位の見方が分からず、「表示されない」と思っていた</td><td>原因6</td></tr><tr><td>クエリが少ししか出ないので、計測がおかしいと思っていた</td><td>原因8</td></tr><tr><td>公開後も「検索エンジンがサイトをインデックスしないようにする」にチェックが入ったまま</td><td>原因10</td></tr></tbody></table></div></div>
+<p>なかでも気づきにくいのが <strong>原因4（所有権の確認切れ）</strong> です。<br>サイトは検索に出続けていても、サーチコンソールで数字を見られない期間があると、その間に何が起きていたのかを確かめにくくなります。<br>ホームページを触った日と、数字が0になった日が近ければ、まず <strong>設定 → 所有権の確認</strong> を開いてください。</p>
+<div class="box"><p><strong>「どこで止まっているか分からない」なら、無料で診断します</strong><br>サーチコンソール・GA4・問い合わせフォームの計測が正しく動いているか、札幌のWeb制作会社 Syncpiece株式会社がまとめて確認し、直すべき点をお伝えします。<br>URLだけでお申し込みいただけます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-17">二度と「表示されない」にしないための3つの備え</h2>
+<p>所有権の確認切れやアカウントの問題は、一度直しても、担当者の交代やリニューアルのたびに起こりえます。<br>次の3つをしておくと、止まりにくくなります。</p>
+<ol>
+<li><strong>所有者を2人以上にする</strong>：1人のアカウントが使えなくなっても、ほかの人が見られるようにする（設定 → ユーザーと権限）</li>
+<li><strong>確認方法を2つ以上登録する</strong>：HTMLファイルとGoogleアナリティクスなど（公式ヘルプでも、片方の方法が使えなくなったときのために、複数の方法がすすめられています）</li>
+<li><strong>リニューアル・サーバー移転の引き継ぎ事項に入れる</strong>：確認用のHTMLファイル（<code>google〜.html</code>）やタグを消さない、GA4のタグを外す前に確認方法を見る</li>
+</ol>
+<p>あわせて、<strong>週に1回、検索パフォーマンスのグラフを見る</strong> 習慣をつけておくと、急に0になったときにすぐ気づけます。<br>計測のデータは、あとから取り戻せないことがあります。<br>「測れているか」を最初に確かめる理由は、<a href="1522.html">「ホームページ改善のポイントは「順番」」</a>で詳しく解説しています。</p>
+<figure><img loading="lazy" width="1200" height="497" src="https://syncpiece.com/wp-content/uploads/sp008-prevent.png" alt="サーチコンソールの確認切れを防ぐ3つの備え" /></figure>
+<h2 id="rtoc-18">自分で直す？任せる？の分け方</h2>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>状況</th><th>おすすめ</th></tr></thead><tbody><tr><td>合計の数字は出ていて、クエリや掲載順位だけが出ない</td><td><strong>自分で直せます</strong>。原因5・6・8を確認してください。多くは仕様です</td></tr><tr><td>登録して数日以内</td><td><strong>待てば出ます</strong>。3〜4日たってから見直してください</td></tr><tr><td>自分のアカウントでプロパティが見られない</td><td>登録した人（制作会社・前任者）に権限を追加してもらいます。誰が登録したか分からなければ、<strong>任せたほうが早い</strong>です</td></tr><tr><td>所有権の確認を新しくする必要があるが、DNSやサーバーの設定が分からない</td><td>ドメインやサーバーの管理画面を触ります。<strong>任せたほうが安全</strong>です</td></tr><tr><td>インデックスされていない、ページ数が急に減った</td><td>サイトの設定やサーバーの問題のこともあります。<strong>任せたほうが確実</strong>です</td></tr><tr><td>GA4の問い合わせの数字も出ていない</td><td>計測全体の見直しが必要です。<a href="1520.html">「GA4でコンバージョンが表示されない原因11個と確認する順番」</a>もあわせてご覧ください</td></tr></tbody></table></div></div>
+<p>サーチコンソールの数字は、それ自体が成果を生むものではありません。<br>「どんな言葉で探されているか」が分かって、はじめて記事やページの改善ができます。<br>問い合わせが来ない原因を広く知りたい方は、<a href="1518.html">「ホームページから問い合わせが来ない原因は5つ」</a>もご覧ください。</p>
+<h2 id="rtoc-19">まとめ</h2>
+<ul>
+<li>まず「何が表示されないか」を見分ける。全部0なら、プロパティと所有権から確認する</li>
+<li>クエリが少ない・表の合計が合わないのは、匿名化と1,000行の上限による仕様のことが多い</li>
+<li>掲載順位は「平均掲載順位」のカードを選ぶと出る。データは2〜3日遅れ、日付は太平洋時間</li>
+</ul>
+<div class="box"><p><strong>サーチコンソールの設定、まとめて確認しませんか？</strong><br>札幌のWeb制作会社 Syncpiece株式会社では、サーチコンソール・GA4・Googleマップの設定から、表示速度・問い合わせ導線まで、ホームページを無料で診断しています。<br>改善点をまとめてお伝えするので、ご自身で直していただくこともできます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a><br>ホームページ制作について詳しく → <a href="../service-web.html">https://syncpiece.com/webdesign</a></p></div>
+<p><mark>【要確認：ここにスクショ（sp008-report-sample.png）／撮るもの：無料診断レポートの見本（社名・URL・数字をぼかしたもの）、または制作実績のスクリーンショット】</mark></p>
+<h2 id="rtoc-20">次に読む記事</h2>
+<ul>
+<li><a href="1520.html">GA4でコンバージョンが表示されない原因11個と確認する順番</a></li>
+<li><a href="1518.html">ホームページに問い合わせが来ない原因（柱記事）</a></li>
+<li><a href="1522.html">ホームページ改善のポイントは「順番」｜直す前に測る15項目のセルフチェック</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1685.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1689.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

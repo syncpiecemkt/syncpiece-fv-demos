@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORKS｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Syncpieceの制作実績です。Webデザイン、XR、グラフィックデザインの事例をご紹介します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/service.css">
+<link rel="stylesheet" href="css/page.css">
+</head>
+<body class="is-service is-page">
+
+<!-- 背景：大きくうねる線の束 -->
+<canvas class="c-space" id="js-page-bg" aria-hidden="true"></canvas>
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="index-particle.html"><img src="img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="service-web.html">WEB&amp;EC</a></li>
+          <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="works.html">WORKS</a></li>
+      <li><a href="company.html">COMPANY</a></li>
+      <li><a href="blog.html">BLOG</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="p-page-hero">
+    <div class="l-container">
+      <p class="c-page-hero__label">SELECTED PROJECTS</p>
+      <h1 class="c-page-hero__title">WORKS</h1>
+    </div>
+  </section>
+
+  <section class="p-works-list">
+    <div class="l-container">
+      <div class="c-filter" data-filter="cat" role="group" aria-label="カテゴリーで絞り込む">
+        <button type="button" value="" aria-pressed="true">ALL<span class="c-filter__count">49</span></button>
+        <button type="button" value="xr" aria-pressed="false">XR<span class="c-filter__count">15</span></button>
+        <button type="button" value="web-design" aria-pressed="false">Web Design<span class="c-filter__count">25</span></button>
+        <button type="button" value="graphic-design" aria-pressed="false">GRAPHIC DESIGN<span class="c-filter__count">9</span></button>
+      </div>
+      <ul class="p-works-list__items" id="js-list" data-per="9">
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w01.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w01.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">テレマーケティング<span class="u-inline-block">「勝山商事」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">勝山商事</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w02.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w02.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">北海道のおいしいたまねぎを世界に<span class="u-inline-block">「宮尾農場」</span>ECサイト</span>
+          <span class="p-works-list__client">宮尾農場</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w03.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w03.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">ホームセンター通販<span class="u-inline-block">「Nature Depot」</span>ECサイト</span>
+          <span class="p-works-list__client">Nature Depot</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w04.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w04.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">機械器具設置工事<span class="u-inline-block">「株式会社ワークスピリット」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社ワークスピリット</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w05.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w05.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">便利屋お助け隊<span class="u-inline-block">「RDS株式会社」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">RDS株式会社</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w06.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w06.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">極み塩熟成ジンギスカン<span class="u-inline-block">「ゆうひ」</span>ホームページ</span>
+          <span class="p-works-list__client">株式会社feeel</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w07.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w07.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">笑顔あふれる家づくり<span class="u-inline-block">「ヨシダホーム」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社ヨシダホーム</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w08.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w08.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">美容室<span class="u-inline-block">「ennu」</span>ホームページ</span>
+          <span class="p-works-list__client">ennu</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w09.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w09.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Logo Design</span>
+          <span class="p-works-list__title">居酒屋<span class="u-inline-block">「焼鳥⚪︎」</span>ロゴ制作</span>
+          <span class="p-works-list__client">成田様</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w10.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w10.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Flyer Design</span>
+          <span class="p-works-list__title">パーソナルジム<span class="u-inline-block">「オリジン」</span>チラシ制作</span>
+          <span class="p-works-list__client">株式会社DEEPinsid</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w11.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w11.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Logo Design</span>
+          <span class="p-works-list__title">美容室<span class="u-inline-block">「elux」</span>ロゴ制作</span>
+          <span class="p-works-list__client">elux</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w12.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w12.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Logo Design</span>
+          <span class="p-works-list__title">不動産会社<span class="u-inline-block">「e宅」</span>ロゴ制作</span>
+          <span class="p-works-list__client">株式会社e宅</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w13.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w13.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Logo Design</span>
+          <span class="p-works-list__title">コールセンター<span class="u-inline-block">「move」</span>ロゴ制作</span>
+          <span class="p-works-list__client">株式会社move</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w14.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w14.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Logo Design</span>
+          <span class="p-works-list__title">北海道に根ざした栄養士<span class="u-inline-block">「こどもキッチンらぼ」の</span>ロゴ制作</span>
+          <span class="p-works-list__client">こどもキッチンラボ</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w15.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w15.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">ハリきゅう整骨院<span class="u-inline-block">「株式会社ぴっかぴか」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社ぴっかぴか</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w16.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w16.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">北海道函館市<span class="u-inline-block">「上加冷機工業株式会社」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">上加冷機工業株式会社</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w17.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w17.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">リサイクルショップ<span class="u-inline-block">「なんでも買取」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">なんでも買取</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w18.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w18.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">函館市ビル・マンション管理<span class="u-inline-block">「株式会社 丸文林商店」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社 丸文林商店</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w19.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w19.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">機械器具設置工事業<span class="u-inline-block">「有限会社三勝」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">有限会社三勝</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w20.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w20.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">カーショップ<span class="u-inline-block">「合同会社V.P」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">合同会社V.P</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w21.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w21.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">建築・リノベーション<span class="u-inline-block">「株式会社リーパス」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社リーパス</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w22.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w22.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">通信とエアコン事業<span class="u-inline-block">「株式会社APEXIA」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社APEXIA</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w23.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w23.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">コールセンター<span class="u-inline-block">「DATE LINE」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">DATE LINE</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w24.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w24.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">ジンギスカン邸 ラム王<span class="u-inline-block">「株式会社KYコーポレーション」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社KYコーポレーション</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w25.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w25.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">海産物コールセンター<span class="u-inline-block">「hoi株式会社」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">hoi株式会社</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w26.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w26.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">車の整備・販売<span class="u-inline-block">「carshop Astyle」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">carshop Astyle</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w27.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w27.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">テラス 納骨堂VR見学</span>
+          <span class="p-works-list__client">テラス 納骨堂</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w28.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w28.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">ラグプラスノース VRを使用した店内紹介</span>
+          <span class="p-works-list__client">ラグプラスノース</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w29.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w29.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">秋田犬ツーリズム 展示場VR見学</span>
+          <span class="p-works-list__client">秋田犬ツーリズム</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w30.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w30.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">エレファントカフェ VR店内紹介</span>
+          <span class="p-works-list__client">エレファントカフェ</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w31.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w31.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">きらら研修室 VRを使用した室内紹介</span>
+          <span class="p-works-list__client">きらら研修室</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w32.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w32.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">ピラティススタジオRin VRスタジオ見学</span>
+          <span class="p-works-list__client">ピラティススタジオRin</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w33.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w33.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">ルーキーズキッチン VRを使用した店内紹介</span>
+          <span class="p-works-list__client">ルーキーズキッチン</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w34.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w34.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">宮文本店 VRを使用した店内紹介</span>
+          <span class="p-works-list__client">宮文本店</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w35.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w35.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">ふしみの森めぐみ保育園 VRを使用した園内紹介</span>
+          <span class="p-works-list__client">ふしみの森めぐみ保育園</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w36.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w36.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">なまはげ銀座店 VRを使用した店内紹介</span>
+          <span class="p-works-list__client">なまはげ 銀座店</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w37.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w37.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">プレミア×VRを使用した店内紹介</span>
+          <span class="p-works-list__client">プレミア</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w38.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w38.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">ちゅうわ発寒保育園 VRを使用した園内紹介</span>
+          <span class="p-works-list__client">ちゅうわ発寒保育園</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w39.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w39.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">アップル歯科尼崎 VRを使用した院内紹介</span>
+          <span class="p-works-list__client">アップル歯科尼崎</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w40.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w40.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">バンダイ×ドラゴンボール展VR</span>
+          <span class="p-works-list__client">バンダイ</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w41.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w41.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Business Card Design</span>
+          <span class="p-works-list__title">美容室<span class="u-inline-block">「elux」</span>OPEN名刺・カード制作</span>
+          <span class="p-works-list__client">elux</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w42.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w42.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Flyer Design</span>
+          <span class="p-works-list__title">第20回浦臼ぼたんそば<span class="u-inline-block">「新そば収穫祭」</span>チラシ</span>
+          <span class="p-works-list__client">浦臼実行委員会</span>
+        </a></li>
+        <li class="js-item" data-cat="xr"><a class="p-works-list__card" href="works/w43.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w43.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">XR</span>
+          <span class="p-works-list__title">製造場見学を可能としたVR酒造見学ツアー</span>
+          <span class="p-works-list__client">日の丸醸造株式会社</span>
+        </a></li>
+        <li class="js-item" data-cat="graphic-design"><a class="p-works-list__card" href="works/w44.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w44.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Logo Design</span>
+          <span class="p-works-list__title">美容室<span class="u-inline-block">「uNIQU」</span>OPENのロゴ・名刺制作</span>
+          <span class="p-works-list__client">uNIQU</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w45.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w45.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">整体院<span class="u-inline-block">「REX整体」</span>予約コーポレートサイト</span>
+          <span class="p-works-list__client">合同会社Good</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w46.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w46.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">ネイルスクール<span class="u-inline-block">「iRiS」</span>コーポレートサイト</span>
+          <span class="p-works-list__client">iRiS</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w47.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w47.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">きたまいか コーポレートサイト</span>
+          <span class="p-works-list__client">株式会社きたまいか</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w48.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w48.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">海外を視野に。 刃物専門店のECサイト+VR</span>
+          <span class="p-works-list__client">宮文</span>
+        </a></li>
+        <li class="js-item" data-cat="web-design"><a class="p-works-list__card" href="works/w49.html">
+          <span class="p-works-list__thumb c-mono c-zoom"><img src="img/works/w49.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="p-works-list__cat">Web Design</span>
+          <span class="p-works-list__title">デニッシュ食パン<span class="u-inline-block">「bo-logne」</span>ECサイト</span>
+          <span class="p-works-list__client">株式会社フラーズ</span>
+        </a></li>
+      </ul>
+      <nav class="c-pager" id="js-pager" aria-label="ページ送り"></nav>
+    </div>
+  </section>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="index-particle.html"><img src="img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="works.html">WORKS</a></li>
+          <li><a href="company.html">COMPANY</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="service-web.html">WEB&amp;EC</a></li>
+          <li><a href="service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/page-bg.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

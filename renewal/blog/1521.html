@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Form 7のメールが届かない原因と直し方｜取りこぼしを防ぐ確認手順｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Contact Form 7のメールが届かない原因と直し方｜取りこぼしを防ぐ確認手順｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">Contact Form 7のメールが届かない原因と直し方<span class="u-hidden">｜</span><br>取りこぼしを防ぐ確認手順</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-13">2026.11.13</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp004-eyecatch.png" alt="Contact Form 7のメールが届かない原因と直し方" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">まず確認：本当に「届いていない」のか？（3分でできる切り分け）</a><ul><li><a href="#rtoc-2">送信したとき、画面に何と出たか</a></li><li><a href="#rtoc-3">迷惑メールフォルダと受信拒否</a></li></ul></li>
+            <li><a href="#rtoc-4">Contact Form 7のメールが届かない原因7つ（確認する順番）</a><ul><li><a href="#rtoc-5">① 迷惑メールに振り分けられている</a></li><li><a href="#rtoc-6">② 送信元（From）のアドレスがサイトのドメインと違う</a></li><li><a href="#rtoc-7">③ ドメインの送信元認証（SPF・DKIM・DMARC）が整っていない</a></li><li><a href="#rtoc-8">④ サーバーのPHPメールで送っている（SMTPを使っていない）</a></li><li><a href="#rtoc-9">⑤ メールサービスを移行した後、サーバーに古い設定が残っている</a></li><li><a href="#rtoc-10">⑥ 「メッセージの送信に失敗しました」と出る</a></li><li><a href="#rtoc-11">⑦ スパム対策が、正しい問い合わせまで弾いている</a></li></ul></li>
+            <li><a href="#rtoc-12">届かなかった問い合わせを取りこぼさない3つの仕組み</a><ul><li><a href="#rtoc-13">1. Flamingoで送信内容をWordPressに保存する</a></li><li><a href="#rtoc-14">2. GA4の送信数とメールの件数を照らし合わせる</a></li><li><a href="#rtoc-15">3. 月1回、本番で送信テストをする</a></li></ul></li>
+            <li><a href="#rtoc-16">よくあるフォームの不具合</a></li>
+            <li><a href="#rtoc-17">自分で直せるケース／任せたほうが早いケース</a></li>
+            <li><a href="#rtoc-18">まとめ</a></li>
+            <li><a href="#rtoc-19">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「ホームページから問い合わせが来ていない気がする」<br>「テストで送ってみたら、メールが届かなかった」<br>「お客様から『フォームから送ったのに返事がない』と言われた」</p>
+<p>WordPressの問い合わせフォームでよく使われる <strong>Contact Form 7</strong> は、無料で手軽な反面、<strong>サーバーやメールの設定しだいで、送ったメールが届かないことがある</strong>プラグインです。</p>
+<p>しかも、送った人の画面には「送信しました」と出るため、<strong>届いていないことに誰も気づかない</strong>まま、何か月もたっていることがあります。</p>
+<p>この記事では、札幌のWeb制作会社 Syncpiece が、実際にお客様のフォームを点検した経験をもとに、次のことを解説します。</p>
+<ul>
+<li>「届かない」の原因を、確認する順番に7つ</li>
+<li>それぞれの直し方</li>
+<li>直したあとも、<strong>問い合わせを取りこぼさないための仕組み</strong></li>
+</ul>
+<p><strong>先に結論</strong>です。</p>
+<p>まず「迷惑メールフォルダ」と「送信元（From）のアドレス」を確認してください。多くはここで解決します。</p>
+<p>それでも届かなければ、SMTPプラグインでの送信に切り替えます。</p>
+<p>そして、どの原因であっても、<strong>直す前に Flamingo（フラミンゴ）というプラグインを入れて、届かなかった問い合わせもWordPressに残る状態にしておく</strong>のがおすすめです。</p>
+<h2 id="rtoc-1">まず確認：本当に「届いていない」のか？（3分でできる切り分け）</h2>
+<p>原因を探す前に、どこで止まっているかを大まかに分けます。</p>
+<h3 id="rtoc-2">送信したとき、画面に何と出たか</h3>
+<p>フォームから自分でテスト送信して、送信ボタンの下に出るメッセージを見てください。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>画面の表示</th><th>意味</th><th>見るべき原因</th></tr></thead><tbody><tr><td>「ありがとうございます。メッセージは送信されました。」（緑の枠）</td><td>WordPressはメールを送り出せている。<strong>途中か受信側で止まっている</strong></td><td>①②③</td></tr><tr><td>「メッセージの送信に失敗しました。」（赤やオレンジの枠）</td><td>WordPress（サーバー）がメールを送り出せていない、またはスパムと判定された</td><td>④⑤⑥⑦</td></tr><tr><td>何も出ない／ボタンが回り続ける</td><td>フォームの動き自体が止まっている（テーマやほかのプラグインとの相性など）</td><td>専門家に相談</td></tr></tbody></table></div></div>
+<figure><img loading="lazy" width="1200" height="688" src="https://syncpiece.com/wp-content/uploads/sp004-messages.png" alt="Contact Form 7の送信後メッセージ3種類（送信されました・送信に失敗しました・何も出ない）の意味と疑う原因" /></figure>
+<p>ここで大事なのは、<strong>緑の「送信されました」が出ても、相手のメールボックスに届いたとは限らない</strong>ということです。</p>
+<p>この表示は「サーバーがメールを送り出した」という意味で、その先で迷惑メール扱いされたり、受け取りを拒否されたりすることがあります。</p>
+<h3 id="rtoc-3">迷惑メールフォルダと受信拒否</h3>
+<p>いちばん多いのがこれです。受け取る側のメールソフト（Gmail、Outlookなど）の<strong>迷惑メールフォルダ</strong>を確認してください。Gmailの場合は「すべてのメール」も見ておくと安心です。</p>
+<p>受信側の会社でメールのフィルタを設定している場合は、社内のシステム担当者に「この差出人のメールが止められていないか」を確認してもらいます。</p>
+<h2 id="rtoc-4">Contact Form 7のメールが届かない原因7つ（確認する順番）</h2>
+<p>上から順に、手間の少ないものから並べています。</p>
+<figure><img loading="lazy" width="1200" height="587" src="https://syncpiece.com/wp-content/uploads/sp004-route.png" alt="問い合わせメールの通り道と、原因①〜⑦が起きる場所" /></figure>
+<h3 id="rtoc-5">① 迷惑メールに振り分けられている</h3>
+<p>迷惑メールフォルダに入っていたら、まず「迷惑メールではない」とマークし、差出人を連絡先に登録します。</p>
+<p>ただし、<strong>これは受け取る側での応急処置</strong>です。</p>
+<p>送る側の設定（②③④）に原因があることが多く、別の受信者の環境では、また迷惑メールに入ってしまいます。</p>
+<p>下も続けて確認してください。</p>
+<h3 id="rtoc-6">② 送信元（From）のアドレスがサイトのドメインと違う</h3>
+<p>Contact Form 7の管理画面で、フォームを開いて「メール」タブを見てください。</p>
+<p>「送信元」の欄に何が入っているかが重要です。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>送信元の設定</th><th>届きやすさ</th></tr></thead><tbody><tr><td><code>info@自社のドメイン</code>（サイトと同じドメイン）</td><td>◎</td></tr><tr><td><code>[your-email]</code>（問い合わせた人のアドレス）</td><td>× なりすましと判定されやすい</td></tr><tr><td><code>xxx@gmail.com</code> など、サイトと違うドメイン</td><td>× なりすましと判定されやすい</td></tr></tbody></table></div></div>
+<p>よくある失敗が、「返信しやすいように」と送信元に<strong>お客様のメールアドレス</strong>（<code>[your-email]</code>）を入れてしまうことです。</p>
+<p>これをすると、「サイトのサーバーが、gmail.comのふりをしてメールを送っている」状態になり、受信側に<strong>なりすまし</strong>と判定されやすくなります。</p>
+<p><strong>直し方</strong></p>
+<ul>
+<li>送信元：<code>自社名 &lt;info@自社のドメイン&gt;</code> のように、サイトと同じドメインのアドレスにする</li>
+<li>返信しやすくしたい場合は、「追加ヘッダー」の欄に <code>Reply-To: [your-email]</code> と書く（返信ボタンを押すと、お客様宛てになります）</li>
+</ul>
+<p>Contact Form 7の公式サイトでも、送信元はサイトと同じドメインのアドレスにすることが推奨されています（出典：Contact Form 7「Best Practice to Set up Mail」 <a target="_blank" rel="noopener" href="https://contactform7.com/best-practice-to-set-up-mail/">https://contactform7.com/best-practice-to-set-up-mail/</a> ）。</p>
+<h3 id="rtoc-7">③ ドメインの送信元認証（SPF・DKIM・DMARC）が整っていない</h3>
+<p>少し専門的になりますが、最近のメールサービスは、<strong>「このドメインのメールを、このサーバーから送ってよいか」</strong>を確認しています。</p>
+<p>その仕組みが SPF・DKIM・DMARC です。</p>
+<ul>
+<li><strong>SPF</strong>：このドメインのメールを送ってよいサーバーの一覧</li>
+<li><strong>DKIM</strong>：メールに付ける電子署名</li>
+<li><strong>DMARC</strong>：SPFやDKIMで確認できなかったメールの扱い方の指示</li>
+</ul>
+<p>これらはドメインの<strong>DNS</strong>（ドメインの住所録のようなもの）に設定します。</p>
+<p>ホームページのサーバーと、メールを使っているサービス（Google Workspace、レンタルサーバーのメールなど）が違う場合は、両方からの送信を許可しておく必要があります。</p>
+<p>Googleは、Gmail宛てにメールを送る場合の送信者のガイドラインで、SPFやDKIMの設定を求めています（出典：Google Workspace 管理者ヘルプ「SPF を設定する」 <a target="_blank" rel="noopener" href="https://support.google.com/a/answer/81126?hl=ja">https://support.google.com/a/answer/81126?hl=ja</a> ）。</p>
+<p>DNSの設定は、間違えると<strong>会社のメール全体が届かなくなる</strong>おそれがあります。</p>
+<p>設定内容はサーバーやメールサービスによって違うので、ご自身で触る前に、契約しているサーバー会社のマニュアルを確認するか、管理している業者に相談してください。</p>
+<h3 id="rtoc-8">④ サーバーのPHPメールで送っている（SMTPを使っていない）</h3>
+<p>WordPressは、初期設定では<strong>サーバーの簡易的な送信機能（PHPのmail関数）</strong>でメールを送ります。</p>
+<p>この方法は、送信元の認証が弱く、迷惑メールと判定されやすかったり、サーバーによっては送信自体が制限されていたりします。</p>
+<p><strong>直し方</strong>：<strong>SMTPプラグイン</strong>（WP Mail SMTP など）を入れて、自社のメールアカウントから正式に送る形に切り替えます。</p>
+<ol>
+<li>プラグイン「WP Mail SMTP」などをインストール</li>
+<li>送信に使うメールアカウント（<code>info@自社のドメイン</code> など）の SMTPサーバー名・ポート・ユーザー名・パスワードを設定</li>
+<li>プラグインの「テストメール送信」で届くか確認</li>
+</ol>
+<p>WP Mail SMTP の解説でも、Contact Form 7 のメールが届かないときの対処として、SMTPでの送信が紹介されています（出典：<a target="_blank" rel="noopener" href="https://wpmailsmtp.com/ja/contact-form-7-not-sending-emails/">https://wpmailsmtp.com/ja/contact-form-7-not-sending-emails/</a> ）。</p>
+<p>SMTPの情報（パスワードなど）は、メールを管理している人しか分からないことが多いです。</p>
+<p>分からない場合は無理に探さず、管理者に確認してください。</p>
+<h3 id="rtoc-9">⑤ メールサービスを移行した後、サーバーに古い設定が残っている</h3>
+<p>「最近、会社のメールをGoogle Workspaceに変えた」「サーバーを引っ越した」という場合に起きやすい原因です。</p>
+<p>たとえば、ホームページのドメインが <code>example.co.jp</code> で、メールだけGoogleに移した場合でも、ホームページのサーバーには<strong>昔の <code>example.co.jp</code> のメール設定が残っている</strong>ことがあります。</p>
+<p>するとサーバーは「<code>info@example.co.jp</code> は自分の中にある」と思い込み、<strong>Googleではなく、サーバー内の古いメールボックスに配達してしまいます</strong>。</p>
+<p>外からのメールは届くのに、フォームからのメールだけ届かない、という症状になります。</p>
+<p><strong>直し方</strong>：サーバーの管理画面で、そのドメインのメール機能（メールアカウント）を整理するか、「メールは外部サービスを使う」設定にします。</p>
+<p>サーバー会社によって設定の名前が違うので、マニュアルで「外部のメールサービスを利用する場合」を探してください。</p>
+<h3 id="rtoc-10">⑥ 「メッセージの送信に失敗しました」と出る</h3>
+<p>送信時にこのメッセージが出る場合は、<strong>WordPressがメールを送り出せていません</strong>。</p>
+<p>次の順で確認します。</p>
+<ul>
+<li>②の送信元アドレスがサイトのドメインになっているか</li>
+<li>SMTPプラグインを入れている場合、パスワードの変更などで<strong>接続情報が古くなっていないか</strong>（プラグインのテスト送信で確認）</li>
+<li>サーバー側でメール送信が制限されていないか（サーバー会社の管理画面・お知らせ）</li>
+</ul>
+<p>なお、Contact Form 7では、<strong>スパムと判定されたときにも、同じような文言のエラーが出る</strong>ことがあります。</p>
+<p>原因の区別がつきにくいので、フォーム編集画面の「メッセージ」タブで、「スパムと判定されたとき」の文言を少し変えておくと、テストのときにどちらか分かって便利です（例：「送信内容を確認できませんでした。お手数ですがお電話ください」）。</p>
+<p>エラーの枠の色ごとの見分け方や、何も出ない・回り続けるときの切り分けは、<a href="1723.html">Contact Form 7「送信に失敗しました」の原因と直し方</a>で詳しく解説しています。</p>
+<h3 id="rtoc-11">⑦ スパム対策が、正しい問い合わせまで弾いている</h3>
+<p>海外からのスパムが多いと、reCAPTCHA や Cloudflare Turnstile、禁止ワードなどの対策を入れます。</p>
+<p>対策そのものは大事ですが、<strong>設定が強すぎると、本物のお客様の問い合わせまで弾いてしまう</strong>ことがあります。</p>
+<ul>
+<li>reCAPTCHAの判定が厳しく、スマホやVPNからの送信が失敗する</li>
+<li>禁止ワードに、業界でよく使う言葉が入っている</li>
+<li>「日本語を含まない送信を弾く」設定で、英語名の会社名だけを入れた送信が止まる</li>
+</ul>
+<p>スパム対策を追加・変更したら、<strong>スマホとパソコンの両方から、本番でテスト送信</strong>をしてください。</p>
+<h2 id="rtoc-12">届かなかった問い合わせを取りこぼさない3つの仕組み</h2>
+<p>原因を直すことと同じくらい大事なのが、「<strong>また届かなくなっても、すぐ気づける</strong>」状態をつくることです。</p>
+<p>メールの設定は、サーバーの更新やパスワード変更で、ある日突然止まることがあるからです。</p>
+<figure><img loading="lazy" width="1200" height="650" src="https://syncpiece.com/wp-content/uploads/sp004-safety.png" alt="問い合わせの取りこぼしに気づく3つの仕組み（Flamingo・件数の照らし合わせ・月1回のテスト）" /></figure>
+<h3 id="rtoc-13">1. Flamingoで送信内容をWordPressに保存する</h3>
+<p><strong>Flamingo（フラミンゴ）</strong>は、Contact Form 7の作者が作っているプラグインで、フォームから送られた内容をWordPressの管理画面に保存してくれます（出典：Contact Form 7「Save submitted messages with Flamingo」 <a target="_blank" rel="noopener" href="https://contactform7.com/save-submitted-messages-with-flamingo/">https://contactform7.com/save-submitted-messages-with-flamingo/</a> ）。</p>
+<p>入れておくと、<strong>メールが届かなくても、管理画面の「Flamingo」→「受信メッセージ」に問い合わせが残ります</strong>。</p>
+<p>メールの原因を調べている間も、お客様を待たせずにすみます。</p>
+<ul>
+<li>インストールして有効化するだけで動きます（追加の設定はほぼ不要）</li>
+<li>個人情報が管理画面にたまるので、<strong>管理画面に入れる人を絞り、古いデータは定期的に削除</strong>してください</li>
+</ul>
+<h3 id="rtoc-14">2. GA4の送信数とメールの件数を照らし合わせる</h3>
+<p>Googleアナリティクス（GA4）で、<strong>フォームの送信が成功した回数</strong>を数えるように設定しておくと、毎月こんな確認ができます。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>見るもの</th><th>例</th></tr></thead><tbody><tr><td>GA4のフォーム送信の件数</td><td>12件</td></tr><tr><td>Flamingoに残っている件数</td><td>12件</td></tr><tr><td>実際に受け取ったメールの件数</td><td><strong>9件</strong> ← 3件どこかで止まっている</td></tr></tbody></table></div></div>
+<p>数字がずれていたら、メールが途中で止まっているサインです。</p>
+<p>GA4でフォームの送信を数える方法は、<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>で詳しく解説しています。</p>
+<p>※ GA4は広告ブロッカーなどで計測されない場合があるので、GA4の件数がFlamingoより少し少ないのはよくあることです。<strong>メールの件数がFlamingoより少ない</strong>ときに注意してください。</p>
+<h3 id="rtoc-15">3. 月1回、本番で送信テストをする</h3>
+<p>月に1回、実際のフォームから送信して、最後まで通ることを確かめます。</p>
+<p>私たちがお客様のサイトを点検するときは、次の項目を<strong>本番のサイトで1回ずつ通す</strong>ようにしています。</p>
+<ol>
+<li>必須項目を空にして送ると、エラーが出て止まるか</li>
+<li>確認画面がある場合、内容が正しく表示されるか</li>
+<li>送信後に完了メッセージ（またはお礼ページ）が出るか</li>
+<li><strong>管理者宛てのメールが届くか</strong>（迷惑メールフォルダではなく受信トレイに）</li>
+<li>自動返信メールがある場合、お客様側に届くか（自分の別アドレスで確認）</li>
+<li>Flamingo と GA4 に1件記録されたか</li>
+</ol>
+<p><strong>注意</strong>：テスト送信は、お問い合わせを受け取る担当者にもメールが届きます。</p>
+<p>社内で「テストします」とひと言伝えてから行い、テストした日付をメモしておくと、あとで件数を数えるときに除外できます。</p>
+<p>また、<strong>WordPressにログインしたままのブラウザでは、GA4に記録されない</strong>ことがあります（Site Kit などのプラグインが、ログイン中の閲覧を計測から外す設定になっている場合）。</p>
+<p>GA4の記録まで確かめるときは、シークレットウィンドウなど、ログインしていない状態で試してください。</p>
+<h2 id="rtoc-16">よくあるフォームの不具合</h2>
+<p>制作や保守のご相談でよく見かけるのは、次のようなものです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>よくあること</th><th>起きるかもしれないこと</th></tr></thead><tbody><tr><td><strong>確認画面・完了メッセージ・必須チェックが動いていない</strong></td><td>送った人が「送れたのか分からない」まま、何度も送る・あきらめる</td></tr><tr><td>「必須」と表示している項目が、実際には空でも送れる／選択肢の初期値が先頭の項目になっている</td><td>連絡先のない問い合わせや、意図しない選択のまま届く</td></tr><tr><td><strong>海外からのスパムが大量に届く</strong></td><td>本物の問い合わせがスパムに埋もれて見落とされる</td></tr><tr><td><strong>フォームの送信を計測していない</strong></td><td>何件届いたはずなのか、照らし合わせる手段がない</td></tr><tr><td>項目名が英語のまま、必須の項目が多い</td><td>入力の手間が増え、途中でやめてしまう人が出る</td></tr></tbody></table></div></div>
+<p>スパム対策として「日本語を含まない送信を受け付けない」設定を入れる方法もありますが、そのときは<strong>本物の問い合わせが弾かれていないか、スマホとパソコンから送信テストをして確認</strong>してください（⑦の注意点です）。</p>
+<p>いちばん多いのは、<strong>公開してから誰も本番でフォームを試していない</strong>ケースです。</p>
+<p>フォームは「作ったら終わり」ではなく、ときどき動かして確かめる必要があります。</p>
+<div class="box"><p><strong>「うちのフォーム、ちゃんと届いているかな？」と思ったら</strong><br>Syncpiece株式会社では、フォームの送信テスト、メールが届くかどうか、GA4で送信を数えられているかを含めて、ホームページを無料で診断しています。URLだけでお申し込みいただけます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-17">自分で直せるケース／任せたほうが早いケース</h2>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>状況</th><th>おすすめ</th></tr></thead><tbody><tr><td>迷惑メールフォルダに入っていた</td><td><strong>自分で</strong>：差出人を登録し、②の送信元アドレスを見直す</td></tr><tr><td>送信元に <code>[your-email]</code> や Gmail が入っていた</td><td><strong>自分で</strong>：送信元を自社ドメインに、<code>Reply-To: [your-email]</code> を追加</td></tr><tr><td>Flamingoを入れて、取りこぼし対策だけ先にしたい</td><td><strong>自分で</strong>：インストールして有効化するだけ</td></tr><tr><td>SMTPのサーバー名やパスワードが分からない</td><td><strong>任せる</strong>：メールを管理している業者に確認が必要</td></tr><tr><td>SPF・DKIM・DMARC、DNSの設定が必要そう</td><td><strong>任せる</strong>：間違えると会社のメール全体が止まるおそれ</td></tr><tr><td>メールサービスを移行した／サーバーを引っ越した</td><td><strong>任せる</strong>：サーバーとメールの両方の設定を見る必要がある</td></tr><tr><td>原因が分からないまま半日たった</td><td><strong>任せる</strong>：その時間で本業を進めたほうが確実です</td></tr></tbody></table></div></div>
+<figure><img loading="lazy" width="1200" height="833" src="https://syncpiece.com/wp-content/uploads/sp004-judge.png" alt="Contact Form 7のメールが届かない7つの原因と、自分で直せるか任せるかの目安" /></figure>
+<p>フォームの不具合は、<strong>直っている間にも問い合わせが届かなくなっている</strong>ものです。</p>
+<p>原因探しに時間がかかりそうなら、まずFlamingoで取りこぼしを止めてから、専門家に相談するのが安全です。</p>
+<h2 id="rtoc-18">まとめ</h2>
+<ul>
+<li>Contact Form 7のメールが届かないときは、<strong>迷惑メールフォルダ → 送信元アドレス → SMTP</strong> の順に確認する</li>
+<li>「送信されました」と出ても、届いたとは限らない。</li>
+</ul>
+<p>　<strong>Flamingo と GA4 で、届かなかった問い合わせに気づける仕組み</strong>をつくる</p>
+<ul>
+<li><strong>月1回、本番で送信テスト</strong>。スパム対策を変えたときも必ずテストする</li>
+</ul>
+<div class="box"><p><strong>フォームが不安なときは、お電話でもどうぞ</strong><br>札幌のWeb制作会社 Syncpiece株式会社 では、問い合わせフォームの点検や、GA4・Search Consoleの設定、表示速度まで、ホームページを無料で診断しています。他社で作ったホームページでも大丈夫です。</p>
+<p><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a><br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p>
+<p>【ここに画像：sp004-report-sample.png／撮るもの：無料診断レポートの1ページ目（社名・URL・数字をぼかしたもの）。用意できるまでは、制作実績のスクリーンショットで代用】</p>
+<p>ホームページ制作・リニューアルについては［Web制作サービス］（<a href="../service-web.html">https://syncpiece.com/webdesign</a> ）をご覧ください。</p></div>
+<h2 id="rtoc-19">次に読む記事</h2>
+<ul>
+<li><a href="1518.html">ホームページに問い合わせが来ない原因（フォーム以外の原因も含めて全体を確認したい方へ）</a></li>
+<li><a href="1519.html">Contact Form 7の送信をGA4で計測する方法（取りこぼしに気づくための設定）</a></li>
+<li><a href="1520.html">GA4でコンバージョン（キーイベント）が表示されない原因</a></li>
+<li><a href="1522.html">ホームページの改善ポイント</a></li>
+<li><a href="1723.html">Contact Form 7で「送信に失敗しました」と画面に出るときの原因と直し方</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1522.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1688.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

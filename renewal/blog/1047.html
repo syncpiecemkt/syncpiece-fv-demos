@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【コピペOK】Wix（Wix Studio）でCSSを編集してデザインを格上げする方法｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="【コピペOK】Wix（Wix Studio）でCSSを編集してデザインを格上げする方法｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">【コピペOK】Wix（Wix Studio）でCSSを編集してデザインを格上げする方法</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2024-06-13">2024.06.13</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/top1.png" alt="" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">CSSを活用するメリット・デメリット</a><ul><li><a href="#rtoc-2">メリット</a></li><li><a href="#rtoc-3">デメリット</a></li></ul></li>
+            <li><a href="#rtoc-4">デフォルトで変更可能な範囲</a></li>
+            <li><a href="#rtoc-5">CSS実装方法について</a></li>
+            <li><a href="#rtoc-6">見出しデザイン７選</a><ul><li><a href="#rtoc-7">マーカー</a></li><li><a href="#rtoc-8">影を付ける</a></li><li><a href="#rtoc-9">バイカラー</a></li><li><a href="#rtoc-10">グラデーション</a></li><li><a href="#rtoc-11">反射</a></li><li><a href="#rtoc-12">ネオン風</a></li><li><a href="#rtoc-13">枠文字</a></li></ul></li>
+            <li><a href="#rtoc-14">まとめ</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>Wixは便利なノーコードツールで、初心者でも簡単にホームページを制作することができますが、ノーコードであるがゆえ、実装できる機能やデザインの幅に限界があります。</p>
+<p>慣れてくると「もっとこんなデザインにしたい…」「オリジナリティを出したい！」などこだわりも出てくるものですよね。</p>
+<p>実はWixでは、CSSやJavascriptを追加することでデフォルトにはない独自のデザインや機能のカスタマイズが可能となります。</p>
+<p>そこで今回は、テキストのデザインを例に、CSSを活用してWixサイトのデザインをワンランクアップさせる方法をご紹介していきます！</p>
+<p>初心者の方でも簡単にコピペで実装できるよう、具体例をあげて解説していくので、ぜひ最後までご覧ください！</p>
+<h2 id="rtoc-1">CSSを活用するメリット・デメリット</h2>
+<p>まずは、WixでCSSを活用する際のメリット・デメリットについて見ていきましょう。</p>
+<h3 id="rtoc-2">メリット</h3>
+<p><strong>①オリジナルデザインにできる</strong></p>
+<p>CSSを使用することで、Wixのテンプレートでは提供されていない独自のデザインを作成できます。</p>
+<p>例えば、テキストであれば配色・影・マーカー線、ボタンであれば見た目・ホバー時のアニメーションなどです。</p>
+<p>デフォルトの機能のみで作成した他のWixユーザーとは、一線を画すオリジナルデザインが実現可能となります。</p>
+<p><strong>②デザインの統一、効率化につながる</strong></p>
+<p>CSSを書く時は、テキストやボタンの要素に「クラス」という名称を設定する必要があります。（後述で詳しく解説します。）</p>
+<p>同名のクラスを付与したテキストやボタンなどの要素は、全く同じデザインになるため、サイト全体に散らばった要素のデザインを統一することができます。</p>
+<p>例えば、全ての見出しやボタンのスタイルを一括で設定・修正できるため、デザインの統一・効率化が期待できます。</p>
+<p><strong>③読み込み速度の向上</strong></p>
+<p>よくWixは「サイト表示速度が遅い、重い」と言われていますが、CSSを活用することで読み込み速度の向上が狙えます。</p>
+<p>というのも、デフォルトの機能では理想のデザインを実現するのが難しい場合に、イラストレーターやキャンバを使用してPNGファイル（画像）で配置することも多いからです。</p>
+<p>Wixは画像が多いと重くなってしまう傾向があるため、CSSを活用して表示速度を上げることはSEO対策の観点からも重要な部分になります。</p>
+<p><strong>👇WixのSEO対策についてご興味がある方はこちらの記事もご覧ください！</strong></p>
+<figure><div>
+<p class="p-post__card"><a href="920.html">【2024年最新】WixがSEOに弱いって本当？上位表示を目指す方法</a></p>
+</div></figure>
+<h3 id="rtoc-3">デメリット</h3>
+<p><strong>①Wix無料版はカスタマイズできない</strong></p>
+<p>Wixの無料プランでは、カスタムCSSを追加することができません。</p>
+<p>カスタムCSSの使用は、有料プラン（プレミアムプラン）にアップグレードする必要がありますが、WixSTUDIOであれば無料版でもCSS・Javascriptともにカスタマイズ可能となっております。</p>
+<p>これからWixを使い始める方は、WixSTUDOからスタートするのが良いかもしれません。</p>
+<p><strong>👇WixとWixSTUDOの違いはこちらの記事で解説しています！</strong></p>
+<figure><div>
+<p class="p-post__card"><a href="892.html">【2024年最新】ノーコードツールの代表格！WixとWixSTUDIOどう違う？</a></p>
+</div></figure>
+<p><strong>②初心者はやや難しい</strong></p>
+<p>HTMLやCSSの基礎知識がない初心者の方にとっては、CSSの編集や作成はやや難しいと感じる可能性があります。</p>
+<p>とはいえ、現在はサンプルと共にコードを提供しているサイトや、ChatGPTを活用してCSSを書いてもらうこともできるので、「コピペで実装できれば良い！」という方にとってはカラーの変更方法などが理解できれば十分だと思います。</p>
+<p><strong>③なんでもできるわけではない</strong></p>
+<p>CSSを活用しても、全てのデザイン変更が可能になるわけではありません。</p>
+<p>直接HTMLタグを挿入・変更する機能は提供されていないので、装飾の際によく使われる「spanタグ」（行の中の一部分のまとまりをグルーピングするもの）は構造上、使用できません。（別のWixのコード（Velo）を使用すれば可能ですが難しい内容になってしまうため、今回は割愛します。）</p>
+<p>また、動的な機能追加などは、CSSだけでは実現できないことがあります。</p>
+<h2 id="rtoc-4">デフォルトで変更可能な範囲</h2>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/default.png" alt="" /></figure>
+<p>①色：文字のカラーを変更します。</p>
+<p>②太字：文字の太さを変更します。</p>
+<p>③斜体：文字を傾斜させます。</p>
+<p>④下線：文字の下に線を引きます。（色は文字色に順ずる・太さ変更不可）</p>
+<p>⑤取り消し線：文字の中心に線を引きます。（色は文字色に順ずる・太さ変更不可）</p>
+<p>⑥ハイライト：背景色を変更します。</p>
+<p>⑦配置：左揃え、中央揃え、右揃え、均等割付で配置できます。</p>
+<p>⑧書式設定：箇条書き、番号付きリストで配置できます。（左寄せ、右寄せなど配置変更可）</p>
+<p>⑨方向：文字列の方向を選択できます。（横と縦）</p>
+<h2 id="rtoc-5">CSS実装方法について</h2>
+<p>いよいよ本題のCSS実装の方法についてですが、今回は無料版でCSSのカスタマイズができるWixSTUDIOをモデルに解説していきます。</p>
+<p>まずはデザインエディターを開きます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/6-1.png" alt="" /></figure>
+<p>①左のメニューバーの一番下にある「｛｝」マークをクリックします。</p>
+<p>②「コードでサイトの機能を拡張」というウィンドウが現れるので「コーディングを開始」という青いボタンを選択します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/7-1.png" alt="" /></figure>
+<p>③画面下部に「HOME」と書かれたタブが出現します。ここはVeloのコードを入力するページです。</p>
+<p>④今回はCSS追加なので「ページコード」のタブの「CSS」から「global.cssを追加」を選択します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/8-1.png" alt="" /></figure>
+<p>⑤CSSを入力するタブが出現しました。</p>
+<p>テキストを追加しCSSを加えてみます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/9-1.png" alt="" /></figure>
+<p>⑥グレーの文字で入力されている個所は不要なので削除してOKです。</p>
+<p>⑦右側の「CSSクラス」にある「カスタムクラス」にクラス名を付与しCSSを入力していきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/980056a4f20127c15d45d33c1bbac175.png" alt="" /></figure>
+<p>⑧今回は「text01」というクラス名を設定し背景の色を変えてみます。</p>
+<p>※要素をマウスでクリックし任意のクラス名を付けますが、その際必ず選択された状態になっているかを確認してください。</p>
+<p>（セクションやコンテナなど、全く関係のない箇所が選択されている場合があるため）</p>
+<p>⑨CSSを入力すると背景が黒色に変化しました。</p>
+<p>CSSの追加方法がわかったところで、次項ではデフォルトでは実装できないデザインをご紹介していきます。</p>
+<h2 id="rtoc-6">見出しデザイン７選</h2>
+<h3 id="rtoc-7">マーカー</h3>
+<figure><img loading="lazy" width="1280" height="384" src="https://syncpiece.com/wp-content/uploads/2-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  background: linear-gradient(transparent 50%, #FF62C4 50%);
+}</code></pre></div>
+<p>マーカーの太さは「transparent 50%」 の部分の％の値になるので、％小さくすると細く、大きくすると太く変化します。</p>
+<p>「#FF62C4 50%」の＃の部分はカラーコード、％は透明度を指します。</p>
+<h3 id="rtoc-8">影を付ける</h3>
+<figure><img loading="lazy" width="2000" height="600" src="https://syncpiece.com/wp-content/uploads/4-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  text-shadow: 3px 3px #FF62C4;
+}</code></pre></div>
+<p>「text-shadow: 3px 3px」のpxの値についてですが、一つ目の「3px」が水平方向のズレ、二つ目の「3px」は垂直方向のズレです。</p>
+<p>上記の例であれば黒の文字を開始点0と考え、値を大きくすればするほど、縦横方向に大きくずれていきます。</p>
+<h3 id="rtoc-9">バイカラー</h3>
+<figure><img loading="lazy" width="1280" height="384" src="https://syncpiece.com/wp-content/uploads/3-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  background: linear-gradient(#4D9BC1 50%, #FF62C4 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}</code></pre></div>
+<p>「#4D9BC1 50%, #FF62C4 50%」カラーの％を変更することで割合が変わります。</p>
+<h3 id="rtoc-10">グラデーション</h3>
+<figure><img loading="lazy" width="1280" height="384" src="https://syncpiece.com/wp-content/uploads/5-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  background: linear-gradient(to right, #00a1e5, #FF62C4);
+  background: -webkit-linear-gradient(to right, #00a1e5, #FF62C4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}</code></pre></div>
+<p>グラデーションの方向を変更したい場合は「to right」の部分を変更します。</p>
+<p>左方向へのグラデーション：「to left」</p>
+<p>下方向へのグラデーション：「to bottom」</p>
+<p>斜め方向（左上から右下）へのグラデーション：「to bottom」</p>
+<p>斜め方向（左下から右上）へのグラデーション：「to top right」</p>
+<h3 id="rtoc-11">反射</h3>
+<figure><img loading="lazy" width="1280" height="384" src="https://syncpiece.com/wp-content/uploads/6-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  -webkit-box-reflect: below -10px -webkit-linear-gradient(top,rgba(0,0,0,0),rgba(0,0,0,0) 10%,rgba(0,0,0,.6));
+  margin-bottom: calc(1em + 20px);
+}</code></pre></div>
+<p>ここでのカラー指定は「rgba値」を活用しています。</p>
+<p>デフォルトの文字色を変更することで文字とグラデーションのカラーが変わります。</p>
+<h3 id="rtoc-12">ネオン風</h3>
+<figure><img loading="lazy" width="1280" height="384" src="https://syncpiece.com/wp-content/uploads/7-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  text-shadow: 2px 2px 10px #FF62C4, -2px 2px 10px #FF62C4, 2px -2px 10px #FF62C4, -2px -2px 10px #FF62C4;;
+}</code></pre></div>
+<p>右下、左下、右上、左上の四方向に下記の値を設定しています。</p>
+<p>水平方向：影をテキストから水平方向にどれだけずらすかを指定します。</p>
+<p>垂直方向：影をテキストから垂直方向にどれだけずらすかを指定します。</p>
+<p>ぼかしの半径：影をどれだけぼかすかを指定します。値が大きいほど影がぼやけます。</p>
+<p>影の色：影の色を指定します。</p>
+<h3 id="rtoc-13">枠文字</h3>
+<figure><img loading="lazy" width="1280" height="384" src="https://syncpiece.com/wp-content/uploads/8-1280x384.png" alt="" /></figure>
+<div><pre><code>.text01 {
+  -webkit-text-stroke: 2px #FF62C4;
+}</code></pre></div>
+<p>デフォルトの文字色を白に設定します。「px」で線の太さが変更できます。</p>
+<p>※文字色はデフォルト機能の設定が優先されるので、上手く色が反映されない場合は設定されているカラーを確認してみてください。</p>
+<h2 id="rtoc-14">まとめ</h2>
+<p>今回はWixでCSSを編集してデフォルトでは実現できないデザインをご紹介させていただきました！</p>
+<p>WixのカスタマイズはCSSのみならず、Javascriptが使用したりiframe（HTML タグの一つで、他の HTML ページを現在のページ内に埋め込むために使用されるものです。）を活用すると更にデザインの幅は広がります。</p>
+<p>CSSを追加してもマウス操作で引き延ばしができたり、文字の中央揃えや縦書きなど元々の機能も合わせて使用できるので、両者を上手く活用してサイトを格上げしてみてください！</p>
+<p>Syncpiece株式会社はwebサイト制作を支援しております。</p>
+<p>ご興味のある方は実績ページを是非ご覧ください。</p>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="920.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1130.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

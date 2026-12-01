@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4でコンバージョンが表示されない原因11個と確認する順番｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="GA4でコンバージョンが表示されない原因11個と確認する順番｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">GA4でコンバージョンが表示されない原因11個と確認する順番</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2026-11-13">2026.11.13</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1200" height="630" src="https://syncpiece.com/wp-content/uploads/sp003-eyecatch.png" alt="GA4でコンバージョンが表示されない原因11個と確認する順番" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">まず確認：「コンバージョン」は今「キーイベント」という名前です</a></li>
+            <li><a href="#rtoc-2">最初に切り分ける：イベントはGA4に届いているか</a><ul><li><a href="#rtoc-3">リアルタイムレポートで見る</a></li><li><a href="#rtoc-4">テストするときの3つの注意</a></li></ul></li>
+            <li><a href="#rtoc-5">【届いていない場合】サイト側の原因</a><ul><li><a href="#rtoc-6">原因1：計測コードが入っていない・一部のページにしかない</a></li><li><a href="#rtoc-7">原因2：フォームが「送信完了ページ」に移動しない</a></li><li><a href="#rtoc-8">原因3：Contact Form 7のフォームを作り直して、IDが変わった</a></li><li><a href="#rtoc-9">原因4：キャッシュで古いJavaScriptが読まれている</a></li><li><a href="#rtoc-10">原因5：測定IDが違う</a></li></ul></li>
+            <li><a href="#rtoc-11">【届いているのに出ない場合】GA4側の原因</a><ul><li><a href="#rtoc-12">原因6：まだ反映されていない</a></li><li><a href="#rtoc-13">原因7：キーイベントに登録していない（星がついていない）</a></li><li><a href="#rtoc-14">原因8：「コードなしで作成」で作ってしまった</a></li><li><a href="#rtoc-15">原因9：内部トラフィックの除外が効きすぎ／効いていない</a></li><li><a href="#rtoc-16">原因10：拡張計測の「フォームの操作」と二重になっている</a></li><li><a href="#rtoc-17">原因11：データ保持期間が2か月のまま</a></li><li><a href="#rtoc-18">そのほか：広告ブロッカー・Cookieの同意</a></li></ul></li>
+            <li><a href="#rtoc-19">よくあるつまずきと、この記事の原因の対応</a></li>
+            <li><a href="#rtoc-20">自分で直す？任せる？の分け方</a></li>
+            <li><a href="#rtoc-21">まとめ</a></li>
+            <li><a href="#rtoc-22">次に読む記事</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>「問い合わせフォームをGA4のコンバージョンに設定したのに、いつまでたっても0のまま」<br>「テストで送信したはずなのに、レポートに出てこない」</p>
+<p>GA4の設定画面は項目が多く、どこで止まっているのか分かりにくいですよね。</p>
+<p><strong>結論から言うと、まず「イベントがGA4に届いているか」をリアルタイムレポートで確認してください。</strong> </p>
+<p>届いていなければサイト側（計測コード・フォーム）の問題、届いているのに出なければGA4側（反映待ち・設定）の問題です。この2つに分けるだけで、調べる場所が半分になります。</p>
+<p>この記事では、考えられる原因を11個、確認する順番どおりに並べました。</p>
+<p>制作や保守のご相談でよく聞くつまずきも入れています。</p>
+<figure><img loading="lazy" width="1200" height="959" src="https://syncpiece.com/wp-content/uploads/sp003-flow.png" alt="GA4でコンバージョンが表示されないときの切り分けフロー" /></figure>
+<h2 id="rtoc-1">まず確認：「コンバージョン」は今「キーイベント」という名前です</h2>
+<p>GA4では2024年3月から、「コンバージョン」が <strong>「キーイベント」</strong> という名前に変わりました。</p>
+<p>Google広告のコンバージョンと区別するための変更です。</p>
+<figure><img loading="lazy" width="1200" height="574" src="https://syncpiece.com/wp-content/uploads/sp003-rename.png" alt="GA4のコンバージョンはキーイベントに名称変更" /></figure>
+<ul>
+<li>出典：<a target="_blank" rel="noopener" href="https://webtan.impress.co.jp/n/2024/03/25/46732">Google アナリティクス4の「コンバージョン」は「キーイベント」に名称変更（Web担当者Forum、2024-03-25）</a></li>
+<li>公式の説明：<a target="_blank" rel="noopener" href="https://support.google.com/analytics/answer/13965727?hl=ja">［GA4］イベントとキーイベント（Google アナリティクス ヘルプ）</a></li>
+</ul>
+<p>古い解説記事の「コンバージョン」という画面が見つからない場合は、<strong>管理 → データの表示 → キーイベント</strong> を探してください。</p>
+<p>レポートの列名も「キーイベント」になっています。</p>
+<p>設定済みのものは名前が変わっただけなので、作り直す必要はありません。</p>
+<h2 id="rtoc-2">最初に切り分ける：イベントはGA4に届いているか</h2>
+<h3 id="rtoc-3">リアルタイムレポートで見る</h3>
+<ol>
+<li>問い合わせフォームからテスト送信する</li>
+<li>GA4の <strong>レポート → リアルタイム</strong> を開く</li>
+<li>「イベント数（イベント名）」のカードに、問い合わせのイベント（例：<code>generate_lead</code>）が出るか見る</li>
+</ol>
+<p>件数の少ないイベントは、カードの2ページ目に回っていることがあります。</p>
+<p>カード右下の「＞」も押してみてください。</p>
+<p>より詳しく見たい場合は、<strong>管理 → DebugView</strong> も使えます（Googleタグアシスタントなどで「デバッグモード」をオンにしたアクセスだけが表示されます）。</p>
+<h3 id="rtoc-4">テストするときの3つの注意</h3>
+<p>ここを外すと、ちゃんと動いているのに「届いていない」と勘違いします。</p>
+<p>実際、ここでつまずいたという話はとてもよく聞きます。</p>
+<figure><img loading="lazy" width="1200" height="497" src="https://syncpiece.com/wp-content/uploads/sp003-test.png" alt="GA4でテスト送信するときの3つの注意" /></figure>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>注意</th><th>理由</th></tr></thead><tbody><tr><td><strong>シークレットウィンドウで送信する</strong></td><td>WordPressのSite Kitは、初期設定で<strong>ログイン中のユーザーを計測しません</strong>。管理画面にログインしたままのブラウザで送信しても、GA4には届きません</td></tr><tr><td><strong>会社の回線ではなく、スマホの4G/5Gで送信する</strong></td><td>「内部トラフィックの除外」を有効にしていると、会社の回線からのアクセスは除外されます。リアルタイムにも出ません</td></tr><tr><td><strong>送信した日を記録して、集計から外す</strong></td><td>テスト送信も1件と数えられます。「この日はテスト」と決めておかないと、効果を比べるときに数字がずれます</td></tr></tbody></table></div></div>
+<p><strong>イベントが出ない → 下の「届いていない場合」へ。出る → 「届いているのに出ない場合」へ。</strong></p>
+<h2 id="rtoc-5">【届いていない場合】サイト側の原因</h2>
+<h3 id="rtoc-6">原因1：計測コードが入っていない・一部のページにしかない</h3>
+<p>GA4のタグ（<code>G-</code> から始まる測定ID）が、フォームのあるページに出力されているか確認します。</p>
+<p>ページを開いて右クリック →「ページのソースを表示」→ <code>G-</code> で検索してください。</p>
+<p>テーマの更新やプラグインの入れ替えで、タグが消えていることがあります。</p>
+<h3 id="rtoc-7">原因2：フォームが「送信完了ページ」に移動しない</h3>
+<p>Contact Form 7など多くのフォームは、送信してもページが切り替わらず、同じページにメッセージが出るだけです。</p>
+<p>そのため、「完了ページのURLが表示されたら1件」という数え方ができません。</p>
+<p>この場合は、<strong>送信に成功したときだけイベントを送るコード</strong>が必要です。</p>
+<p>Contact Form 7なら、送信成功時に発生する <code>wpcf7mailsent</code> というイベントを使います（参考：<a target="_blank" rel="noopener" href="https://contactform7.com/tracking-form-submissions-with-google-analytics/">Contact Form 7 公式「Tracking form submissions with Google Analytics」</a>）。</p>
+<p>設定の手順は<a href="1519.html">「Contact Form 7の問い合わせをGA4で計測する方法」</a>で詳しく解説しています。</p>
+<h3 id="rtoc-8">原因3：Contact Form 7のフォームを作り直して、IDが変わった</h3>
+<p>計測コードの中で「フォームID ◯◯のときだけ送る」のように、IDを決め打ちしていることがあります。</p>
+<p>フォームを複製したり作り直したりするとIDが変わるので、<strong>ある日を境に計測が止まります</strong>。</p>
+<p>フォームを触った日と、数字が止まった日が同じなら、これを疑ってください。</p>
+<h3 id="rtoc-9">原因4：キャッシュで古いJavaScriptが読まれている</h3>
+<p>計測コードをJavaScriptのファイルに書き足した場合、ブラウザやサーバーに<strong>古いファイルが残っていて、新しいコードが動かない</strong>ことがあります。</p>
+<p>制作や保守のご相談でも、「修正したのに計測コードが動かない」原因がこれだった、ということはよくあります。</p>
+<p>テーマのCSS・JSの読み込みに、更新日のバージョン番号を付けておくと防げます。</p>
+<h3 id="rtoc-10">原因5：測定IDが違う</h3>
+<p>GA4のプロパティを作り直した、テスト用と本番用がある、などの場合、サイトに入っている測定IDが、今見ているプロパティと違うことがあります。</p>
+<p><strong>管理 → データストリーム</strong> の測定IDと、ページのソースの <code>G-</code> を見比べてください。</p>
+<h2 id="rtoc-11">【届いているのに出ない場合】GA4側の原因</h2>
+<h3 id="rtoc-12">原因6：まだ反映されていない</h3>
+<p>リアルタイムには出ても、通常のレポートや探索に出るまでには時間がかかります。</p>
+<p>一般に<strong>24〜48時間ほど</strong>と言われています。設定した当日に0でも、まずは2日待ってみてください。</p>
+<h3 id="rtoc-13">原因7：キーイベントに登録していない（星がついていない）</h3>
+<p>イベントが届いているだけでは、「キーイベント（コンバージョン）」としては数えられません。</p>
+<p><strong>管理 → データの表示 → イベント</strong> で該当のイベントを探し、<strong>「キーイベントとしてマークを付ける」（星）をオン</strong>にします。イベントがこの一覧に出てくるまでにも、最大1日ほどかかります。</p>
+<h3 id="rtoc-14">原因8：「コードなしで作成」で作ってしまった</h3>
+<p>キーイベントを新しく作る画面には「コードなしで作成」と「コードを使用して作成」があります。</p>
+<ul>
+<li><strong>コードなしで作成</strong>：「このページが表示されたら」などの条件で、GA4の中で新しいイベントを作る方法</li>
+<li><strong>コードを使用して作成</strong>：サイトから送っているイベント名をそのまま登録する方法</li>
+</ul>
+<p>送信成功時にイベントを送っているなら、<strong>「コードを使用して作成」</strong>を選びます。</p>
+<p>「コードなし」で問い合わせページの表示を条件にしてしまうと、<strong>ページを開いただけで1件</strong>と数えられ、数字が実際より多くなります。</p>
+<p>問い合わせの数が急に多くなったときは、まずここを疑ってください。</p>
+<h3 id="rtoc-15">原因9：内部トラフィックの除外が効きすぎ／効いていない</h3>
+<p>社内のアクセスを除外する設定は、2段階になっています。</p>
+<figure><img loading="lazy" width="1200" height="567" src="https://syncpiece.com/wp-content/uploads/sp003-filter.png" alt="GA4で社内アクセスを除外する2段階の設定" /></figure>
+<ol>
+<li><strong>データストリーム → タグ設定 → 内部トラフィックの定義</strong> で、会社のIPアドレスを登録する</li>
+<li><strong>管理 → データの収集と修正 → データフィルタ</strong> で、フィルタを「テスト」から <strong>「有効」</strong> にする</li>
+</ol>
+<p>IPを登録しただけでは、フィルタは「テスト」状態のままで<strong>除外されていません</strong>。</p>
+<p>反対に、有効にした後は、会社の回線からのテスト送信がすべて除外されます（だからテストはスマホの4G/5Gで行います）。なお、除外されたデータはあとから戻せません。</p>
+<h3 id="rtoc-16">原因10：拡張計測の「フォームの操作」と二重になっている</h3>
+<p>データストリームの「拡張計測機能」には、フォームの操作を自動で計測する機能があります。</p>
+<p>ただ、Contact Form 7のようにページが切り替わらないフォームでは、<strong>送信に成功していなくても計測されることがある</strong>ため、オフにしておくのがおすすめです。</p>
+<p>自作のイベントと合わせて二重に数えられていないかも確認してください。</p>
+<h3 id="rtoc-17">原因11：データ保持期間が2か月のまま</h3>
+<p><strong>管理 → データの収集と修正 → データの保持</strong> の初期値は「2か月」です。</p>
+<p>このままだと、「探索」レポートで2か月より前のデータが見られません。</p>
+<p>「先月までは出ていたのに、過去の数字が消えた」という場合はここを見て、<strong>14か月</strong>に変えてください（変える前のデータは戻りません）。</p>
+<h3 id="rtoc-18">そのほか：広告ブロッカー・Cookieの同意</h3>
+<p>閲覧者が広告ブロッカーを使っている場合や、Cookieの同意バナーで「拒否」を選んだ場合は、イベントが送られません。</p>
+<p>全員分を数えることはできない前提で、<strong>「増えたか減ったか」の比較に使う</strong>と考えてください。</p>
+<h2 id="rtoc-19">よくあるつまずきと、この記事の原因の対応</h2>
+<p>「GA4は入っているのに、問い合わせを数えられていない」のは、珍しいことではありません。</p>
+<p>制作や保守のご相談でよく見かけるつまずきを、この記事の原因と対応させると次のとおりです。</p>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>よくあるつまずき</th><th>この記事の原因</th></tr></thead><tbody><tr><td>フォームが完了ページに移動しない作りで、送信を計測していない</td><td>原因2</td></tr><tr><td>修正したのに、古いJavaScriptが残っていて計測コードが動かない</td><td>原因4</td></tr><tr><td>キーイベントの作り方・計測方法が整理されていない</td><td>原因7・8・10</td></tr><tr><td>社内のIPを登録しただけで、フィルタが「テスト」のまま</td><td>原因9</td></tr><tr><td>データの保持期間が2か月のまま</td><td>原因11</td></tr></tbody></table></div></div>
+<p>なかでも多いのが、<strong>管理画面にログインしたままテストして、リアルタイムに何も出ない</strong>というケースです。</p>
+<p>設定は正しく動いていても、ログイン中の管理者のアクセスが計測から外れていることがあります（Site Kitの初期設定など）。</p>
+<p>テストはシークレットウィンドウで行い、送信後1〜2分ほどリアルタイムを見てください。</p>
+<div class="box"><p><strong>「どこで止まっているか分からない」なら、無料で診断します</strong><br>GA4・Search Console・問い合わせフォームの計測が正しく動いているか、札幌のWeb制作会社 Syncpiece 株式会社がまとめて確認し、直すべき点をお伝えします。<br>URLだけでお申し込みいただけます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br>※ ご相談の種類に「ホームページ無料診断を希望」が選ばれた状態でフォームが開きます。</p></div>
+<h2 id="rtoc-20">自分で直す？任せる？の分け方</h2>
+<div class="tw"><div class="p-post__table"><table><thead><tr><th>状況</th><th>おすすめ</th></tr></thead><tbody><tr><td>リアルタイムにはイベントが出ていて、レポートに出ないだけ</td><td><strong>自分で直せます</strong>。原因6〜8を確認して、2日待ってください</td></tr><tr><td>GA4の管理画面を触ったことがあり、30分ほど時間が取れる</td><td><strong>自分で直せます</strong>。この記事の順番どおりに確認してください</td></tr><tr><td>リアルタイムにも何も出ない</td><td>計測コード・フォーム・テーマのどこかの問題です。原因を探すのに半日かかることもあります。<strong>任せたほうが早い</strong>です</td></tr><tr><td>フォームが複数ある、問い合わせの種類ごとに分けて数えたい</td><td>設計が必要です。<strong>任せたほうが確実</strong>です</td></tr><tr><td>計測より先に、「そもそも問い合わせが来ない」のが悩み</td><td>計測以外の原因もあります。まず<a href="1518.html">「ホームページから問い合わせが来ない原因は5つ」</a>をご覧ください</td></tr></tbody></table></div></div>
+<p>計測は、それ自体が成果を生むものではありません。「どのページから問い合わせが来たか」が分かって、はじめて改善ができます。</p>
+<p>止まっている時間がそのまま「比べられない期間」になるので、早めに直すのがおすすめです。</p>
+<h2 id="rtoc-21">まとめ</h2>
+<ul>
+<li>まずリアルタイムで「届いているか」を見て、サイト側とGA4側に分ける</li>
+<li>テストはシークレットウィンドウ・スマホ回線で。ログイン中や社内回線は計測されないことがある</li>
+<li>届いているなら、反映待ち（24〜48時間）・キーイベントの星・「コードを使用して作成」を確認</li>
+</ul>
+<div class="box"><p><strong>GA4の設定、まとめて確認しませんか？</strong><br>札幌のWeb制作会社 Syncpiece株式会社 では、GA4・Search Console・Googleマップの設定から、表示速度・問い合わせ導線まで、ホームページを無料で診断しています。<br>改善点をまとめてお伝えするので、ご自身で直していただくこともできます。<br><a class="btn" href="../contact.html?example=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%84%A1%E6%96%99%E8%A8%BA%E6%96%AD%E3%82%92%E5%B8%8C%E6%9C%9B">ホームページ無料診断を申し込む</a><br><a class="btn" href="tel:0112529481">電話で相談する 011-252-9481</a><br>ホームページ制作について詳しく → <a href="../service-web.html">https://syncpiece.com/webdesign</a></p></div>
+<h2 id="rtoc-22">次に読む記事</h2>
+<ul>
+<li><a href="1519.html">Contact Form 7の問い合わせをGA4で計測する方法</a></li>
+<li><a href="1521.html">Contact Form 7のメールが届かないときの原因と対処法</a></li>
+<li><a href="1518.html">ホームページに問い合わせが来ない原因（柱記事）</a></li>
+<li><a href="1522.html">ホームページの改善ポイント</a></li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1519.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1522.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>

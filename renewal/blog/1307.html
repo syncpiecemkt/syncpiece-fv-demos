@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【マウスアニメーション】Wixでマウスと連動したアニメーションの活用方法について｜Syncpiece</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="【マウスアニメーション】Wixでマウスと連動したアニメーションの活用方法について｜Syncpieceのブログ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zuo3mxb.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/service.css">
+<link rel="stylesheet" href="../css/page.css">
+</head>
+<body class="is-service is-page">
+
+<header class="l-header" id="js-header">
+  <a class="l-header__logo" href="../index-particle.html"><img src="../img/header-logo.png" alt="Syncpiece" width="180" height="40"></a>
+  <button class="l-header__burger" id="js-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-nav"><span></span><span></span></button>
+  <nav class="l-header__nav" id="js-nav" data-lenis-prevent-touch aria-label="グローバルナビゲーション">
+    <ul>
+      <li class="l-header__has-sub">
+        <a href="../index-particle.html#service">SERVICE</a>
+        <div class="l-header__sub"><ul>
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul></div>
+      </li>
+      <li><a href="../works.html">WORKS</a></li>
+      <li><a href="../company.html">COMPANY</a></li>
+      <li><a href="../blog.html">BLOG</a></li>
+      <li><a href="../contact.html">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <article>
+  <header class="p-post-head">
+    <div class="p-post-head__inner">
+      <p class="c-page-hero__label"><a href="../blog.html">BLOG</a></p>
+      <h1 class="p-post-head__title">【マウスアニメーション】Wixでマウスと連動したアニメーションの活用方法について</h1>
+      <p class="p-post-head__meta"><a class="p-post-head__cat" href="../blog.html?cat=column">コラム</a><time datetime="2024-07-17">2024.07.17</time></p>
+    </div>
+  </header>
+
+  <div class="p-post c-light">
+    <div class="p-post__inner">
+      <figure class="p-post__top"><img width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/title0717.png" alt="" /></figure>
+      <aside class="p-post__side">
+        <details class="p-post__toc" id="js-toc" open data-lenis-prevent>
+          <summary>目次</summary>
+          <ol>
+            <li><a href="#rtoc-1">アニメーション実装手順</a><ul><li><a href="#rtoc-2">必要素材の準備</a></li><li><a href="#rtoc-3">顔のアニメーション</a></li><li><a href="#rtoc-4">目のアニメーション</a></li></ul></li>
+            <li><a href="#rtoc-5">まとめ</a></li>
+          </ol>
+        </details>
+      </aside>
+      <div class="p-post__body">
+<p>Wixのアニメーション特集の第２弾といたしまして、今回はマウス操作と連動したアニメーションの活用方法についてご紹介していきます！</p>
+<p>Wixの操作自体はそこまで複雑ではないため、初心者の方でも簡単に実装できる内容となっております。</p>
+<p>ちなみに、前回はスクロールと連動したWixのアニメーションについてご紹介させていただきました。</p>
+<figure><div>
+<p class="p-post__card"><a href="1271.html">【横スクロール】Wixでスクロールと連動したアニメーションを実装する方法</a></p>
+</div></figure>
+<p>スクロールバーでの操作ではなくマウスホイールを動かすと、横方向にスクロールしていくアニメーションとなっています。</p>
+<p>👇デモサイトはこちらからご覧いただけます。</p>
+<p><a target="_blank" rel="noopener" href="https://ueda127.wixstudio.io/template-test/blank-7" title="【スクロールデモサイト】"><strong>【横スクロールデモサイト】</strong></a></p>
+<h2 id="rtoc-1">アニメーション実装手順</h2>
+<p>今回はWixSTUDIOを使用して、このトイプードルちゃんのお顔と目を動かしていこうと思います。</p>
+<p>完成形は以下の通りです。</p>
+<figure><video height="910" width="1920" controls src="https://syncpiece.com/wp-content/uploads/1b4d8cd58c6aecdd19b00ecdf1534442.mp4"></video></figure>
+<h3 id="rtoc-2">必要素材の準備</h3>
+<p>まず必要になるのがトイプードルちゃんのパーツ画像です。</p>
+<p>一枚の画像では実装できないため、少々いたたまれない気持ちになりますが、下記のように分割していきます。</p>
+<p>（今回はPhotoshopを使用して画像を切り抜きました。切り抜きの方法は<a target="_blank" rel="noopener" href="https://creativecloud.adobe.com/ja/learn/photoshop/web/crop-using-select-mask-tips" title="こちらから">こちらから</a>ご確認いただけます。）</p>
+<p>①体の部分</p>
+<p>②お顔の部分</p>
+<p>③目のパーツ</p>
+<p>④動きを付ける目の瞳孔部分</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/07171img.png" alt="" /></figure>
+<h3 id="rtoc-3">顔のアニメーション</h3>
+<p>見やすくなるように背景にコンテナを配置しておきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/0717img2.png" alt="" /></figure>
+<p>今回はお顔と目だけが動くようにしたいのでパーツごとにアニメーションを設定していきますが、トイプードルちゃん全体を動かしたい場合は、コンテナにアニメーションを設定し背景を透過させてください。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/07174.png" alt="" /></figure>
+<p>⑤配置を整えたら重ね順を調整します。</p>
+<p>この後目の動きを設定しますが、目の範囲からはみ出た時に、瞳孔パーツが表示されてしまうとおかしなことになるので、お顔の下になるよう配置しておきます。</p>
+<p>⑥カミナリマークから「マウスエフェクト」を選択し追加していきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/07175.png" alt="" /></figure>
+<p>⑦数種類のアニメーションがありますが、今回は「エアリー」を使用していきます。</p>
+<p>下の青文字「アニメーションを調整」を選択します。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/07176.png" alt="" /></figure>
+<p>⑧今回の例だと、移動距離や角度が大きいと胴体とのつなぎ目が露出してしまうので、動きの範囲を小さめに設定しておきます。（20°、20px）</p>
+<p>縦横方向の指定もできるため、可動域を縦のみ、横のみといった設定も可能です。</p>
+<p>これらは使用する画像やアニメーションのイメージで適宜変更してみてください。</p>
+<h3 id="rtoc-4">目のアニメーション</h3>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/07179.png" alt="" /></figure>
+<p>⑨目の瞳孔パーツにアニメーションを付けていきます。</p>
+<p>カミナリマークから再度「マウスエフェクト」を選択し追加していきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/071710.png" alt="" /></figure>
+<p>⑩今回はマウスカーソルを目で追ってもらうイメージなので「追跡」を選択し、下の青文字「アニメーションを調整」から詳細を設定していきます。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/071711.png" alt="" /></figure>
+<p>⑪こちらも目の範囲がそこまで大きくないので、移動距離を小さめに設定します。（20px）</p>
+<p>マウスカーソルと反対方向に移動させることも可能です。</p>
+<figure><img loading="lazy" width="1280" height="670" src="https://syncpiece.com/wp-content/uploads/071712.png" alt="" /></figure>
+<p>⑫反対側のパーツも同じ設定を行います。</p>
+<p>設定はこちらで完成です！</p>
+<p><a target="_blank" rel="noopener" href="https://ueda127.wixstudio.io/template-test/blank-8" title="👉【デモサイトはこちらからご確認いただけます】">👉<strong>【デモサイトはこちらからご確認いただけます】</strong></a></p>
+<h2 id="rtoc-5">まとめ</h2>
+<p>今回はマウスアニメーションについて解説していきました！</p>
+<p>画像編集に慣れていない方は、切り抜いて分割する作業が山場になるかと思いますが、それさえ終わればWixSTUDIOでの設定は比較的簡単だと思います。</p>
+<p>いくつかの画像を組み合わせることによって、よりダイナミックな動きを実現することができるのでぜひ活用してみてください！</p>
+<p>Syncpiece株式会社ではWeb制作やSEO対策の支援も行っております。</p>
+<p>詳細は下記バナーから実績ページにてご確認ください。</p>
+      </div>
+    </div>
+  </div>
+  </article>
+
+  <nav class="p-post-nav" aria-label="記事の移動">
+    <a href="1271.html"><span class="c-label">PREV</span><span class="p-post-nav__title">前の記事へ</span></a>
+    <a href="../blog.html"><span class="c-label">BLOG</span><span class="p-post-nav__title">お知らせトップ</span></a>
+    <a href="1340.html"><span class="c-label">NEXT</span><span class="p-post-nav__title">次の記事へ</span></a>
+  </nav>
+
+</main>
+
+<footer class="l-footer">
+  <div class="l-footer__inner">
+    <a class="l-footer__logo" href="../index-particle.html"><img src="../img/footer-syncpiece_fix.png" alt="Syncpiece" width="300" height="300" loading="lazy"></a>
+    <div class="l-footer__menus">
+      <nav class="l-footer__nav" aria-label="フッターメニュー">
+        <p class="l-footer__nav-label">menu</p>
+        <ul class="l-footer__main">
+          <li><a href="../works.html">WORKS</a></li>
+          <li><a href="../company.html">COMPANY</a></li>
+          <li><a href="../blog.html">BLOG</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="l-footer__nav" aria-label="サービス">
+        <p class="l-footer__nav-head"><a href="../index-particle.html#service">SERVICE</a></p>
+        <ul class="l-footer__sub">
+          <li><a href="../service-web.html">WEB&amp;EC</a></li>
+          <li><a href="../service-branding.html">BRANDING&amp;GRAPHIC</a></li>
+          <li><a href="../service-xr.html">XR&amp;EXPERIENCE</a></li>
+          <li><a href="../service-marketing.html">DIGITAL MARKETING</a></li>
+          <li><a href="#">BUSINESS SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="l-footer__bottom">
+    <small class="l-footer__copy">©Syncpiece All Rights Reserved.</small>
+    <ul class="l-footer__links">
+      <li><a href="#">PRIVACY POLICY</a></li>
+      <li><a href="#top" id="js-totop">BACK TO TOP</a></li>
+    </ul>
+    <a class="l-footer__group" href="#" target="_blank" rel="noopener">
+      <span class="l-footer__group-label">GROUP WEBSITE</span>
+      <span class="l-footer__group-logo">SYNC</span>
+      <span class="c-btn__arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/page.js"></script>
+</body>
+</html>
